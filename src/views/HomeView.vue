@@ -1,5 +1,6 @@
 <script setup>
 import { inject, ref } from 'vue'
+import { HouseHeart } from 'lucide-vue-next'
 import SiteHead from '../components/SiteHead.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import BuildFooter from '../components/BuildFooter.vue'
@@ -19,6 +20,15 @@ function openLearn() {
 
 <template>
   <section class="home">
+    <a
+      class="icon-button home-portal"
+      href="/"
+      aria-label="返回應用主頁"
+      title="返回應用主頁"
+    >
+      <HouseHeart :size="22" aria-hidden="true" />
+    </a>
+
     <div class="home-head">
       <SiteHead>
         <template #aside>
@@ -43,6 +53,7 @@ function openLearn() {
 
 <style scoped>
 .home {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -51,8 +62,37 @@ function openLearn() {
   gap: 32px;
 }
 
+.icon-button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.icon-button:hover {
+  background: var(--tint);
+}
+
+.icon-button:active {
+  transform: scale(0.97);
+}
+
+.home-portal {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
 .home-head {
-  margin-top: 8vh;
+  margin-top: max(48px, 8vh);
 }
 
 .home-actions {

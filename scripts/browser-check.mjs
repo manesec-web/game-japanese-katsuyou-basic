@@ -906,6 +906,55 @@ try {
   const footerBox = await page.locator('.footer-link').boundingBox()
   check('footer control is at least 36px tall', footerBox.height >= 35.9, `height=${footerBox.height}`)
 
+  const homePortal = await page.evaluate(() => {
+    const link = document.querySelector('.home-portal')
+    const col = document.querySelector('.column')
+    const title = document.querySelector('.site-title')
+    const toggle = document.querySelector('.theme-toggle')
+    if (!link || !col || !title || !toggle) return null
+    const rect = link.getBoundingClientRect()
+    const colRect = col.getBoundingClientRect()
+    const colStyle = getComputedStyle(col)
+    const titleRect = title.getBoundingClientRect()
+    const toggleRect = toggle.getBoundingClientRect()
+    const overlaps = (a, b) =>
+      a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+    return {
+      count: document.querySelectorAll('.home-portal').length,
+      tag: link.tagName,
+      href: link.getAttribute('href'),
+      label: link.getAttribute('aria-label'),
+      hasSvg: Boolean(link.querySelector('svg')),
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      topDelta: Math.abs(rect.top - colRect.top - parseFloat(colStyle.paddingTop)),
+      rightDelta: Math.abs(colRect.right - rect.right - parseFloat(colStyle.paddingRight)),
+      overlapsTitle: overlaps(rect, titleRect),
+      overlapsToggle: overlaps(rect, toggleRect),
+    }
+  })
+  check(
+    'home shows the top-right HouseHeart link to /',
+    Boolean(homePortal) &&
+      homePortal.count === 1 &&
+      homePortal.tag === 'A' &&
+      homePortal.href === '/' &&
+      homePortal.label === '返回應用主頁' &&
+      homePortal.hasSvg,
+    JSON.stringify(homePortal),
+  )
+  check(
+    'home portal sits in the top-right corner at 48x48 without overlap',
+    Boolean(homePortal) &&
+      homePortal.width === 48 &&
+      homePortal.height === 48 &&
+      homePortal.topDelta <= 1 &&
+      homePortal.rightDelta <= 1 &&
+      !homePortal.overlapsTitle &&
+      !homePortal.overlapsToggle,
+    JSON.stringify(homePortal),
+  )
+
   if (WANT_SHOTS) {
     fs.mkdirSync(SHOT_DIR, { recursive: true })
     await page.screenshot({ path: path.join(SHOT_DIR, 'home.png') })
@@ -4777,6 +4826,10 @@ try {
     'the loading screen carries no theme switch',
     (await lightThemePage.locator('.theme-toggle').count()) === 0,
   )
+  check(
+    'the loading screen carries no home portal link',
+    (await lightThemePage.locator('.home-portal').count()) === 0,
+  )
   await lightThemePage.waitForSelector('.home-actions', { timeout: 40000 })
   const lightTokens = await readTokens(lightThemePage)
   check(
@@ -4860,6 +4913,10 @@ try {
     'the toggle leaves the corner once a run starts',
     (await lightThemePage.locator('.theme-toggle').count()) === 0,
   )
+  check(
+    'the home portal link is absent outside home',
+    (await lightThemePage.locator('.home-portal').count()) === 0,
+  )
   await lightThemeContext.close()
 
   // A phone in dark mode, with no stored choice: the media query paints dark
@@ -4900,6 +4957,18 @@ try {
   check(
     'an explicit light choice wins on a dark OS',
     (await readTokens(darkThemePage))['--column'] === '#fbf7ef',
+  )
+  await darkThemePage.route(`http://localhost:${PORT}/`, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Hub</title><h1>Hub</h1>' }),
+  )
+  await Promise.all([
+    darkThemePage.waitForURL(`http://localhost:${PORT}/`, { timeout: 5000 }),
+    darkThemePage.locator('.home-portal').click(),
+  ])
+  check(
+    'clicking the home portal link navigates to /',
+    new URL(darkThemePage.url()).pathname === '/',
+    darkThemePage.url(),
   )
   await darkThemeContext.close()
 
