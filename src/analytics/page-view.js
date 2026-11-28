@@ -1,11 +1,16 @@
-// Analytics rules: the two Google IDs, the per-screen title and the dataLayer /
-// GA4 page view entry. Pure — no DOM and no storage access.
+// Analytics rules: the two Google IDs, local-host opt-out, the per-screen
+// title and the dataLayer / GA4 page view entry. Pure — no DOM and no storage
+// access.
 //
 // Two IDs are needed because a GTM container alone does not report an SPA's
 // screen changes to Analytics: its own page view fires once at load, and its
 // enhanced-measurement page view only follows browser history changes, which
 // this site does not make. gtag.js, loaded with the GA4 measurement ID that
 // lives inside the container, is what reports one page view per screen.
+//
+// Both GTM and GA4 are disabled when running on localhost or 127.0.0.1 so
+// local development and automated checks do not load external tag scripts or
+// send analytics hits.
 
 // Both IDs live in src/config/analytics.js; this module only validates what
 // that file exports, so an empty string can switch either one off.
@@ -13,6 +18,7 @@
 // `GTM-` plus 4 to 12 letters or digits; `G-` plus 6 to 20 letters or digits.
 const CONTAINER_ID_PATTERN = /^GTM-[A-Z0-9]{4,12}$/
 const MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{6,20}$/
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1'])
 
 export const SITE_TITLE = '大家の動詞轉型練習'
 
@@ -67,6 +73,25 @@ export function screenPageLocation(href, screen) {
   if (typeof href !== 'string' || href === '') return ''
   const base = href.split('#')[0]
   return screen ? `${base}#/${screen}` : base
+}
+
+// Extract a lowercased hostname from a URL or host string; '' when unreadable.
+export function hostnameOf(value) {
+  if (typeof value !== 'string') return ''
+  const trimmed = value.trim()
+  if (trimmed === '') return ''
+  if (trimmed.includes('://')) {
+    try {
+      return new URL(trimmed).hostname.toLowerCase()
+    } catch {
+      return ''
+    }
+  }
+  return trimmed.split('/')[0].split(':')[0].toLowerCase()
+}
+
+export function isLocalAnalyticsHost(value) {
+  return LOCAL_HOSTS.has(hostnameOf(value))
 }
 
 // The dataLayer / GA4 entry for one screen.

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { createGtm, GTAG_SCRIPT_URL, GTM_SCRIPT_URL } from './gtm.js'
 
-function fakeDom(href = 'https://example.com/game-japanese-katsuyou-basic/') {
+function fakeDom(
+  href = 'https://example.com/game-japanese-katsuyou-basic/',
+  { hostname, withGtag = true } = {},
+) {
   const scripts = []
   const gtagCalls = []
   const doc = {
@@ -20,11 +23,12 @@ function fakeDom(href = 'https://example.com/game-japanese-katsuyou-basic/') {
       }
     },
   }
-  const win = {
-    location: { href },
-    gtag(...args) {
+  const location = hostname === undefined ? { href } : { href, hostname }
+  const win = { location }
+  if (withGtag) {
+    win.gtag = (...args) => {
       gtagCalls.push(args)
-    },
+    }
   }
   return { win, doc, scripts, gtagCalls }
 }
@@ -156,5 +160,59 @@ describe('per-screen tracking', () => {
     expect(gtm.load('GTM-W7387LLQ')).toBe(false)
     expect(gtm.loadTag('G-NFDK8SXY0M')).toBe(false)
     expect(gtm.screen('home')).toBe(false)
+  })
+})
+
+describe('local host guard', () => {
+  for (const [label, href, hostname] of [
+    ['localhost with hostname', 'http://localhost:5173/game-japanese-katsuyou-basic/', 'localhost'],
+    ['localhost from href only', 'http://localhost:5173/game-japanese-katsuyou-basic/', undefined],
+    ['127.0.0.1 with hostname', 'http://127.0.0.1:5199/game-japanese-katsuyou-basic/', '127.0.0.1'],
+    ['127.0.0.1 from href only', 'http://127.0.0.1:5199/game-japanese-katsuyou-basic/', undefined],
+  ]) {
+    it(`loads nothing and pushes nothing on ${label}`, () => {
+      const { win, doc, scripts } = fakeDom(href, { hostname, withGtag: false })
+      const gtm = createGtm({ window: win, document: doc })
+      expect(gtm.load('GTM-W7387LLQ')).toBe(false)
+      expect(gtm.loadTag('G-NFDK8SXY0M')).toBe(false)
+      expect(gtm.screen('loading')).toBe(false)
+      expect(gtm.screen('home')).toBe(false)
+      expect(gtm.screen('picker')).toBe(false)
+      expect(scripts).toHaveLength(0)
+      expect(win.dataLayer).toBeUndefined()
+      expect(win.gtag).toBeUndefined()
+    })
+  }
+
+  it('still skips calling a pre-existing gtag on localhost and 127.0.0.1', () => {
+    for (const [href, hostname] of [
+      ['http://localhost:5173/game-japanese-katsuyou-basic/', 'localhost'],
+      ['http://127.0.0.1:5199/game-japanese-katsuyou-basic/', '127.0.0.1'],
+    ]) {
+      const { win, doc, scripts, gtagCalls } = fakeDom(href, { hostname, withGtag: true })
+      const gtm = createGtm({ window: win, document: doc })
+      expect(gtm.load('GTM-W7387LLQ')).toBe(false)
+      expect(gtm.loadTag('G-NFDK8SXY0M')).toBe(false)
+      expect(gtm.screen('home')).toBe(false)
+      expect(gtm.screen('picker')).toBe(false)
+      expect(scripts).toHaveLength(0)
+      expect(win.dataLayer).toBeUndefined()
+      expect(gtagCalls).toHaveLength(0)
+    }
+  })
+
+  it('still loads on a production host whose query string mentions localhost', () => {
+    const { win, doc, scripts, gtagCalls } = fakeDom(
+      'https://manesec-web.github.io/game-japanese-katsuyou-basic/?from=localhost',
+      { hostname: 'manesec-web.github.io' },
+    )
+    const gtm = createGtm({ window: win, document: doc })
+    expect(gtm.load('GTM-W7387LLQ')).toBe(true)
+    expect(gtm.loadTag('G-NFDK8SXY0M')).toBe(true)
+    gtm.screen('home')
+    expect(gtm.screen('picker')).toBe(true)
+    expect(scripts).toHaveLength(2)
+    expect(win.dataLayer.map((entry) => entry.screen_name).filter(Boolean)).toEqual(['home', 'picker'])
+    expect(gtagCalls.at(-1)[0]).toBe('event')
   })
 })

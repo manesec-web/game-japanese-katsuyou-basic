@@ -7,8 +7,10 @@
 // sends the landing page view, but it does not report this SPA's screen
 // changes, so gtag.js is loaded as well with the GA4 measurement ID, configured
 // with `send_page_view: false`. Every screen change then sends one GA4 page
-// view. An empty ID loads nothing.
+// view. An empty ID loads nothing, and localhost / 127.0.0.1 skip loading
+// analytics altogether.
 import {
+  isLocalAnalyticsHost,
   normalizeContainerId,
   normalizeMeasurementId,
   pageViewPayload,
@@ -25,6 +27,15 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
   // GA4's page_view window. Every later screen change reports itself.
   let landed = false
 
+  function isDisabledHost() {
+    const loc = win?.location
+    if (!loc) return false
+    if (typeof loc.hostname === 'string' && loc.hostname !== '') {
+      return isLocalAnalyticsHost(loc.hostname)
+    }
+    return isLocalAnalyticsHost(loc.href)
+  }
+
   function dataLayer() {
     if (!win) return null
     if (!win.dataLayer) win.dataLayer = []
@@ -38,8 +49,9 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
     return true
   }
 
-  // Load one container, once. An invalid ID loads nothing.
+  // Load one container, once. An invalid ID or local host loads nothing.
   function load(containerId) {
+    if (isDisabledHost()) return false
     const id = normalizeContainerId(containerId)
     if (!id || !doc || !doc.head) return false
     if (loaded.has(id)) return false
@@ -58,6 +70,7 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
   // page views after it. gtag queues through dataLayer until its script runs,
   // so `config` may be pushed right away, like the official snippet.
   function loadTag(measurementId) {
+    if (isDisabledHost()) return false
     const id = normalizeMeasurementId(measurementId)
     if (!id) return false
     const layer = dataLayer()
@@ -82,6 +95,7 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
   // One page view for a screen: the dataLayer entry always, and a GA4 event
   // once gtag.js is configured and the screen is not the landing one.
   function screen(screenName) {
+    if (isDisabledHost()) return false
     const href = win?.location?.href ?? ''
     const payload = pageViewPayload(screenName, href)
     push(payload)

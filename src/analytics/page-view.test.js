@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   SCREEN_TITLES,
   SITE_TITLE,
+  hostnameOf,
+  isLocalAnalyticsHost,
   isValidContainerId,
   isValidMeasurementId,
   normalizeContainerId,
@@ -113,5 +115,43 @@ describe('page view payload', () => {
     expect(pageViewPayload('home', 'https://example.com/x/').page_location).toBe(
       'https://example.com/x/#/home',
     )
+  })
+})
+
+describe('local analytics host', () => {
+  it('recognises localhost and 127.0.0.1 hostnames and URLs', () => {
+    for (const value of [
+      'localhost',
+      'LOCALHOST',
+      '  localhost  ',
+      '127.0.0.1',
+      'localhost:5173',
+      '127.0.0.1:5199',
+      'http://localhost:5173/game-japanese-katsuyou-basic/',
+      'http://127.0.0.1:5199/game-japanese-katsuyou-basic/',
+      'https://localhost/',
+      'https://127.0.0.1/',
+    ]) {
+      expect(isLocalAnalyticsHost(value)).toBe(true)
+    }
+    expect(hostnameOf('http://LocalHost:5173/path')).toBe('localhost')
+    expect(hostnameOf('127.0.0.1:5199/path')).toBe('127.0.0.1')
+  })
+
+  it('does not disable production hosts or non-local inputs', () => {
+    for (const value of [
+      'https://manesec-web.github.io/game-japanese-katsuyou-basic/',
+      'https://example.com/',
+      'https://localhost.example.com/',
+      'https://example.com/?from=localhost',
+      '127.0.0.2',
+      '',
+      null,
+      undefined,
+      42,
+    ]) {
+      expect(isLocalAnalyticsHost(value)).toBe(false)
+    }
+    expect(hostnameOf('http://[invalid')).toBe('')
   })
 })

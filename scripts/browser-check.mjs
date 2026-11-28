@@ -670,7 +670,11 @@ try {
 
   let dictRequests = 0
   let lessonFileRequests = 0
+  let analyticsRequests = 0
   const dictResponses = []
+  page.on('request', (req) => {
+    if (req.url().includes('googletagmanager.com')) analyticsRequests += 1
+  })
   await page.route('**/dict/lesson_*.json', async (route) => {
     lessonFileRequests += 1
     await route.continue()
@@ -780,47 +784,38 @@ try {
   )
   await page.waitForSelector('.home-actions', { timeout: 30000 })
 
-  // Google Analytics. The container script is a third-party request, so it can
-  // be unreachable offline; the local dataLayer queue is what the site controls
-  // and what GTM would consume, so every screen report is checked here.
+  // Google Analytics is disabled on localhost and 127.0.0.1, so neither the
+  // GTM container nor the GA4 measurement tag is loaded and dataLayer stays absent.
   const analyticsInit = await page.evaluate(() => ({
-    layer: Array.isArray(window.dataLayer) ? window.dataLayer : [],
+    hasDataLayer: 'dataLayer' in window,
     container: document.querySelector('script[data-gtm-id]')?.getAttribute('data-gtm-id') ?? null,
-  }))
-  check(
-    'analytics loads the configured GTM container once',
-    GTM_ID ? analyticsInit.container === GTM_ID : analyticsInit.container === null,
-    `${GTM_ID}|${analyticsInit.container}`,
-  )
-  check('analytics pushes the GTM start entry first', analyticsInit.layer[0]?.event === 'gtm.js', JSON.stringify(analyticsInit.layer[0] ?? null))
-  const analyticsViews = analyticsInit.layer.filter((entry) => entry.event === 'page_view')
-  check(
-    'analytics reports the loading and home screens',
-    analyticsViews.map((entry) => entry.screen_name).join(',') === 'loading,home',
-    JSON.stringify(analyticsViews.map((entry) => entry.screen_name)),
-  )
-  check(
-    'the home page view carries the site title and its own page URL',
-    analyticsViews.at(-1)?.page_title === '大家の動詞轉型練習' &&
-      String(analyticsViews.at(-1)?.page_location).endsWith('#/home'),
-    JSON.stringify(analyticsViews.at(-1) ?? null),
-  )
-  // The GA4 measurement tag is loaded from the setting and configured to leave
-  // the initial page view to the GTM container, so only the site's own screen
-  // events are page views after it.
-  const gtagState = await page.evaluate(() => ({
-    script: document.querySelector('script[data-gtag-id]')?.getAttribute('data-gtag-id') ?? null,
+    gtagScript: document.querySelector('script[data-gtag-id]')?.getAttribute('data-gtag-id') ?? null,
     gtag: typeof window.gtag,
   }))
   check(
-    'analytics loads the configured GA4 measurement tag',
-    GA4_ID ? gtagState.script === GA4_ID : gtagState.script === null,
-    `${GA4_ID}|${gtagState.script}`,
+    'analytics skips loading the GTM container on localhost',
+    analyticsInit.container === null,
+    `${GTM_ID}|${analyticsInit.container}`,
   )
   check(
-    'the GA4 tag exposes the gtag queue',
-    GA4_ID ? gtagState.gtag === 'function' : gtagState.gtag === 'undefined',
-    gtagState.gtag,
+    'analytics skips loading the GA4 measurement tag on localhost',
+    analyticsInit.gtagScript === null,
+    `${GA4_ID}|${analyticsInit.gtagScript}`,
+  )
+  check(
+    'analytics does not create window.gtag on localhost',
+    analyticsInit.gtag === 'undefined',
+    analyticsInit.gtag,
+  )
+  check(
+    'analytics does not create window.dataLayer on localhost',
+    !analyticsInit.hasDataLayer,
+    String(analyticsInit.hasDataLayer),
+  )
+  check(
+    'no Google Tag script requests are made on localhost',
+    analyticsRequests === 0,
+    `requests=${analyticsRequests}`,
   )
 
   check('reaches home after boot', true)
@@ -1080,20 +1075,19 @@ try {
   await page.locator('.home-actions button', { hasText: '字典' }).click()
   await page.waitForSelector('.chip-grid', { timeout: 5000 })
   check('picker shows 50 lesson chips', (await page.locator('.chip-grid .chip').count()) === 50)
-  const pickerViews = await page.evaluate(() =>
-    (window.dataLayer ?? []).filter((entry) => entry.event === 'page_view').map((entry) => entry.screen_name),
-  )
-  check('opening the picker reports its screen', pickerViews.at(-1) === 'picker', JSON.stringify(pickerViews))
-  // The browser URL does not change: a screen is reported, not routed. The
-  // page view names the screen in its fragment instead.
-  const pickerLocation = await page.evaluate(() => {
-    const entry = (window.dataLayer ?? []).filter((e) => e.event === 'page_view').at(-1)
-    return entry?.page_location ?? null
-  })
+  const pickerAnalytics = await page.evaluate(() => ({
+    hasDataLayer: 'dataLayer' in window,
+    gtag: typeof window.gtag,
+  }))
   check(
-    'the picker page view names the screen in its URL fragment',
-    String(pickerLocation).endsWith('#/picker'),
-    String(pickerLocation),
+    'screen changes do not push to dataLayer on localhost',
+    !pickerAnalytics.hasDataLayer && pickerAnalytics.gtag === 'undefined',
+    JSON.stringify(pickerAnalytics),
+  )
+  check(
+    'no Google Tag requests are made after screen changes on localhost',
+    analyticsRequests === 0,
+    `requests=${analyticsRequests}`,
   )
   check(
     'a screen change leaves the browser URL alone',

@@ -39,9 +39,10 @@ const deeplinkBase =
 console.log('[deeplink] parse', deeplinkBase, store.deepLink ?? 'no deeplink')
 
 // The Analytics IDs are repo config (src/config/analytics.js), not settings: a
-// developer edits that file and redeploys. An empty ID loads nothing. The GTM
-// container is loaded once and gtag.js carries the per-screen page views. The
-// browser URL is not changed: a screen is reported, not routed.
+// developer edits that file and redeploys. An empty ID loads nothing, and
+// localhost / 127.0.0.1 skip loading analytics. The GTM container is loaded once
+// and gtag.js carries the per-screen page views. The browser URL is not
+// changed: a screen is reported, not routed.
 const analytics = createGtm()
 analytics.load(GTM_ID)
 analytics.loadTag(GA4_ID)

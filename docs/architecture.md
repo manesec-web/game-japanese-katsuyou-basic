@@ -156,8 +156,8 @@ Live Pages site verified 2026-11-14: HTTP 200; `vol.bin` answers `application/oc
 | Layer | Responsibility |
 |---|---|
 | Config | `src/config/analytics.js`: `GTM_ID` / `GA4_ID` — the one file a developer edits; an empty string disables an ID |
-| Pure rules | `src/analytics/page-view.js`: `GTM-`/`G-` validation + trim/uppercase, per-screen title, `#/<screen>` page location, `page_view` payload |
-| Adapter | `src/analytics/gtm.js`: standard GTM snippet (dataLayer, `gtm.start`, one async `gtm.js` script) and gtag.js with `send_page_view: false`; pushes the dataLayer entry and the GA4 `page_view` per screen change |
+| Pure rules | `src/analytics/page-view.js`: `GTM-`/`G-` validation + trim/uppercase, `localhost`/`127.0.0.1` local-host check, per-screen title, `#/<screen>` page location, `page_view` payload |
+| Adapter | `src/analytics/gtm.js`: skips loading and tracking on `localhost` / `127.0.0.1`; standard GTM snippet (dataLayer, `gtm.start`, one async `gtm.js` script) and gtag.js with `send_page_view: false`; pushes the dataLayer entry and the GA4 `page_view` per screen change |
 | Settings | none — `game-japanese-katsuyou-basic-settings` has no analytics section; `src/storage/settings.js` drops a stale section from revision-40 storage on load |
 | Entry | `src/main.js`: imports `GTM_ID` / `GA4_ID`, loads the container and the measurement tag once, watches `session.screen` |
 
