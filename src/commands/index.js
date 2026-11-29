@@ -12,6 +12,7 @@ import { specs as readerRuleSpecs } from './reader-rule.js'
 import { specs as themeSpecs } from './theme.js'
 import { specs as urlSpecs } from './url.js'
 import { specs as linkSpecs } from './link.js'
+import { specs as drawingSpecs } from './drawing.js'
 
 export function allSpecs(deps = {}) {
   return [
@@ -29,5 +30,6 @@ export function allSpecs(deps = {}) {
     ...themeSpecs(deps),
     ...urlSpecs(deps),
     ...linkSpecs(deps),
+    ...drawingSpecs(),
   ]
 }

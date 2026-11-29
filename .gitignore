@@ -4,5 +4,6 @@ node_modules/
 output/
 dist/
 *.local
+.reference
 .DS_Store
 *.pi/

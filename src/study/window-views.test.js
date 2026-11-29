@@ -6,6 +6,15 @@ const settings = { from: 'masu-form', showGroup: true, showReading: true, defaul
 
 function verb(name, group = '1') {
   return {
+    drawing: [
+      {
+        id: 'v_001',
+        word: name.dict,
+        reading: name.reading,
+        canvas: { width: 400, height: 300 },
+        steps: [{ type: 'line', x1: 40, y1: 200, x2: 360, y2: 200 }],
+      },
+    ],
     'dictionary-form': { vol: name.dict, japanese: name.reading, chinese: name.gloss, group },
     'masu-form': { vol: name.masu, japanese: name.masuReading ?? name.reading, chinese: name.gloss, group },
   }
@@ -123,5 +132,12 @@ describe('readerEntries', () => {
     const before = readerEntries(dictItems(20), windowSlots(20, 8, READER_WINDOW), settings).map((entry) => entry.key)
     const after = readerEntries(dictItems(20), windowSlots(20, 9, READER_WINDOW), settings).map((entry) => entry.key)
     expect(after.slice(0, READER_WINDOW - 1)).toEqual(before.slice(1))
+  })
+
+  it('attaches the resolved drawing for populated slots and null for empty slots', () => {
+    const entries = readerEntries(dictItems(3), windowSlots(3, 0, READER_WINDOW), settings)
+    expect(entries[0].drawing).toBeNull()
+    expect(entries[CURRENT_SLOT].drawing).toMatchObject({ word: '辞0', canvas: { width: 400, height: 300 } })
+    expect(entries[CURRENT_SLOT + 1].drawing).toMatchObject({ word: '辞1' })
   })
 })

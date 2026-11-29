@@ -12,6 +12,7 @@ import { usePagingWindow } from '../ui/paging-window.js'
 import { readerEntries } from '../study/window-views.js'
 import { audioState, sentenceAudioTarget, wordAudioTarget } from '../study/reader-audio.js'
 import CopyLink from '../components/CopyLink.vue'
+import WordWhiteboard from '../components/WordWhiteboard.vue'
 
 const store = inject('store')
 const session = store.session
@@ -326,6 +327,12 @@ function openRule(formId) {
           :style="{ transform: `translateX(calc(${entry.offset}% + ${entry.gap}px))` }"
         >
           <template v-if="entry.forms.length">
+            <WordWhiteboard
+              v-if="entry.drawing"
+              :drawing="entry.drawing"
+              :active="entry.current"
+              :replay-seq="entry.current ? session.drawing.replay : 0"
+            />
             <section
               v-for="form in entry.forms"
               :key="form.id"
@@ -544,7 +551,7 @@ function openRule(formId) {
   background: none;
 }
 
-.form-block:first-child {
+.form-block:first-of-type {
   border-top: 0;
   padding-top: 4px;
 }

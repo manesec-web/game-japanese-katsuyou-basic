@@ -2,6 +2,86 @@
   "lesson_21": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_123",
+            "word": "思う",
+            "reading": "おもう",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "想；認為；覺得",
+            "mnemonic": "腦袋冒出思想泡泡，心裡這樣認為",
+            "example": {
+              "jp": "そうだと思う。",
+              "zh": "我覺得是這樣。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 175,
+                "d": 52,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 140,
+                "d": 14,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 182,
+                "cy": 118,
+                "d": 20,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 260,
+                "cy": 95,
+                "d": 88,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "text": "心中想法",
+                "x": 260,
+                "y": 95,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 128,
+                "y1": 155,
+                "x2": 205,
+                "y2": 110,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "text": "思う＝想・認為",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "思う",
           "group": "1",
@@ -379,6 +459,94 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_124",
+            "word": "言う",
+            "reading": "いう",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "說；講；告訴",
+            "mnemonic": "嘴巴說出對話框，把話傳達給對方",
+            "example": {
+              "jp": "本当のことを言う。",
+              "zh": "說實話。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 155,
+                "d": 46,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 165,
+                "y": 75,
+                "w": 145,
+                "h": 65,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 165,
+                "y1": 120,
+                "x2": 132,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 165,
+                "y1": 135,
+                "x2": 132,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 175,
+                "d": 40,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 245,
+                "y1": 145,
+                "x2": 288,
+                "y2": 165,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "開口說話！",
+                "x": 237,
+                "y": 107,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "言う＝說・講",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "言う",
           "group": "1",
@@ -756,6 +924,96 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_125",
+            "word": "足りる",
+            "reading": "たりる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "足夠；夠",
+            "mnemonic": "水量剛好達到標準線，這樣就足夠了",
+            "example": {
+              "jp": "お金が足りる。",
+              "zh": "錢夠了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 115,
+                "y": 80,
+                "w": 95,
+                "h": 130,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 115,
+                "y": 105,
+                "w": 95,
+                "h": 105,
+                "color": "#2563eb",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 105,
+                "x2": 230,
+                "y2": 105,
+                "color": "#16a34a"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 135,
+                "d": 56,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 278,
+                "y1": 136,
+                "x2": 290,
+                "y2": 148,
+                "color": "#16a34a"
+              },
+              {
+                "type": "line",
+                "x1": 290,
+                "y1": 148,
+                "x2": 312,
+                "y2": 122,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "達到標準",
+                "x": 285,
+                "y": 78,
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "足りる＝足夠",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "足りる",
           "group": "2",
@@ -1085,6 +1343,94 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_126",
+            "word": "勝つ",
+            "reading": "かつ",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "贏；獲勝",
+            "mnemonic": "站上第一名頒獎台，舉起獎盃獲勝",
+            "example": {
+              "jp": "試合に勝つ。",
+              "zh": "贏得比賽。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 155,
+                "y": 160,
+                "w": 90,
+                "h": 50,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 100,
+                "d": 52,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 126,
+                "x2": 200,
+                "y2": 160,
+                "color": "#d97706"
+              },
+              {
+                "type": "arrow",
+                "x1": 110,
+                "y1": 155,
+                "x2": 110,
+                "y2": 85,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 290,
+                "y1": 155,
+                "x2": 290,
+                "y2": 85,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "No.1",
+                "x": 200,
+                "y": 185,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "勝！",
+                "x": 200,
+                "y": 100,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "勝つ＝獲勝",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "勝つ",
           "group": "1",
@@ -1462,6 +1808,105 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_127",
+            "word": "負ける",
+            "reading": "まける",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "輸；落敗",
+            "mnemonic": "比數落後垂頭喪氣，這場比賽輸了",
+            "example": {
+              "jp": "試合に負ける。",
+              "zh": "輸掉比賽。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 85,
+                "y": 65,
+                "w": 120,
+                "h": 65,
+                "color": "#1e293b",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "text": "1 : 5 輸",
+                "x": 145,
+                "y": 98,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 270,
+                "cy": 115,
+                "d": 36,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 270,
+                "y1": 133,
+                "x2": 270,
+                "y2": 195,
+                "color": "#1e293b"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    245,
+                    165
+                  ],
+                  [
+                    270,
+                    145
+                  ],
+                  [
+                    295,
+                    165
+                  ]
+                ],
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 145,
+                "x2": 145,
+                "y2": 205,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "低頭落敗",
+                "x": 270,
+                "y": 68,
+                "size": 16,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "text": "負ける＝輸",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "負ける",
           "group": "2",
@@ -1839,6 +2284,103 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_128",
+            "word": "ある",
+            "reading": "ある",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "舉行；舉辦（祭典等）",
+            "mnemonic": "翻開日曆掛起紅燈籠，這天有祭典舉行",
+            "example": {
+              "jp": "お祭りがある。",
+              "zh": "有祭典舉行。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 80,
+                "w": 95,
+                "h": 100,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 115,
+                "d": 46,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 115,
+                "d": 46,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 220,
+                "y1": 72,
+                "x2": 345,
+                "y2": 72,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 215,
+                "y": 165,
+                "w": 130,
+                "h": 42,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 175,
+                "y1": 130,
+                "x2": 215,
+                "y2": 130,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "祭典日",
+                "x": 122,
+                "y": 130,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "祭",
+                "x": 255,
+                "y": 115,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "ある＝舉行・舉辦",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "ある",
           "group": "0",
@@ -2184,6 +2726,98 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_129",
+            "word": "役に立つ",
+            "reading": "やくにたつ",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "有用；有幫助；起作用",
+            "mnemonic": "關鍵時刻字典派上用場，解決疑問真有用",
+            "example": {
+              "jp": "辞書が役に立つ。",
+              "zh": "字典很有用。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 80,
+                "y": 95,
+                "w": 75,
+                "h": 110,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "text": "辞書",
+                "x": 117,
+                "y": 150,
+                "size": 18,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 165,
+                "y1": 145,
+                "x2": 235,
+                "y2": 145,
+                "color": "#16a34a"
+              },
+              {
+                "type": "circle",
+                "cx": 290,
+                "cy": 125,
+                "d": 64,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 274,
+                "y": 160,
+                "w": 32,
+                "h": 22,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "text": "派上用場！",
+                "x": 290,
+                "y": 65,
+                "size": 17,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "？→！",
+                "x": 290,
+                "y": 125,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "役に立つ＝有用",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "役に立つ",
           "group": "1",

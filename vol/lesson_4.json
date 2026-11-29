@@ -2,6 +2,122 @@
   "lesson_4": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_002",
+            "word": "起きる",
+            "reading": "おきる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "起床；起來",
+            "mnemonic": "鬧鐘六點響起，人從床上坐起來。",
+            "example": {
+              "jp": "六時に起きる。",
+              "zh": "六點起床。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 175,
+                "w": 190,
+                "h": 30,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 155,
+                "w": 45,
+                "h": 20,
+                "color": "#94a3b8",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 100,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 155,
+                "y1": 117,
+                "x2": 145,
+                "y2": 175,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 152,
+                "y1": 135,
+                "x2": 195,
+                "y2": 115,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 125,
+                "y1": 150,
+                "x2": 125,
+                "y2": 95,
+                "color": "#16a34a"
+              },
+              {
+                "type": "circle",
+                "cx": 310,
+                "cy": 125,
+                "d": 54,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    282,
+                    92
+                  ],
+                  [
+                    310,
+                    76
+                  ],
+                  [
+                    338,
+                    92
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 310,
+                "y": 125,
+                "text": "6:00",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 240,
+                "text": "起床！",
+                "size": 18,
+                "color": "#16a34a"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "起きる",
           "group": "2",
@@ -379,6 +495,123 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_003",
+            "word": "寝る",
+            "reading": "ねる",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "睡覺；就寢",
+            "mnemonic": "夜空月亮升起，蓋上棉被呼呼大睡。",
+            "example": {
+              "jp": "十一時に寝る。",
+              "zh": "十一點睡覺。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    290,
+                    65
+                  ],
+                  [
+                    325,
+                    85
+                  ],
+                  [
+                    305,
+                    120
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    290,
+                    65
+                  ],
+                  [
+                    305,
+                    92
+                  ],
+                  [
+                    305,
+                    120
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 200,
+                "x2": 320,
+                "y2": 200,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 170,
+                "w": 50,
+                "h": 28,
+                "color": "#94a3b8",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 152,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 158,
+                "w": 170,
+                "h": 42,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 185,
+                "y": 110,
+                "text": "Zzz...",
+                "size": 18,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 310,
+                "y": 148,
+                "text": "23:00",
+                "size": 15,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 195,
+                "y": 240,
+                "text": "晚安就寢",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "寝る",
           "group": "2",
@@ -756,6 +989,106 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_004",
+            "word": "働く",
+            "reading": "はたらく",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "工作；上班",
+            "mnemonic": "「人」加上「動」力，在辦公桌前努力工作。",
+            "example": {
+              "jp": "銀行で働く。",
+              "zh": "在銀行工作。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 240,
+                "y": 65,
+                "w": 105,
+                "h": 145,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 165,
+                "w": 135,
+                "h": 18,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 120,
+                "y": 125,
+                "w": 55,
+                "h": 38,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 100,
+                "d": 32,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 116,
+                "x2": 95,
+                "y2": 165,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 135,
+                "x2": 125,
+                "y2": 152,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 292,
+                "y": 115,
+                "text": "人＋動",
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 292,
+                "y": 155,
+                "text": "BANK",
+                "size": 15,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 240,
+                "text": "努力上班",
+                "size": 18,
+                "color": "#d97706"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "働く",
           "group": "1",
@@ -1133,6 +1466,103 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_005",
+            "word": "休む",
+            "reading": "やすむ",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "休息；請假",
+            "mnemonic": "「人」靠在「木」樹蔭下乘涼休息。",
+            "example": {
+              "jp": "家で休む。",
+              "zh": "在家休息。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 210,
+                "x2": 350,
+                "y2": 210,
+                "color": "#16a34a"
+              },
+              {
+                "type": "rect",
+                "x": 215,
+                "y": 120,
+                "w": 26,
+                "h": 90,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 228,
+                "cy": 90,
+                "d": 96,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 175,
+                "cy": 148,
+                "d": 30,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 178,
+                "y1": 163,
+                "x2": 195,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 195,
+                "y1": 205,
+                "x2": 145,
+                "y2": 208,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 228,
+                "y": 90,
+                "text": "人＋木",
+                "size": 18,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 95,
+                "text": "樹下乘涼",
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 242,
+                "text": "休息放假",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "休む",
           "group": "1",
@@ -1510,6 +1940,115 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_006",
+            "word": "勉強する",
+            "reading": "べんきょうする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "念書；用功；學習",
+            "mnemonic": "打開書本拿起筆，燈泡亮起專心用功。",
+            "example": {
+              "jp": "毎日勉強する。",
+              "zh": "每天念書。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 195,
+                "x2": 345,
+                "y2": 195,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 95,
+                "y": 130,
+                "w": 80,
+                "h": 60,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 175,
+                "y": 130,
+                "w": 80,
+                "h": 60,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 148,
+                "x2": 160,
+                "y2": 148,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 190,
+                "y1": 148,
+                "x2": 240,
+                "y2": 148,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 285,
+                "y1": 115,
+                "x2": 245,
+                "y2": 170,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 175,
+                "cy": 75,
+                "d": 44,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 172,
+                "text": "ABC",
+                "size": 15,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 215,
+                "y": 172,
+                "text": "あいう",
+                "size": 15,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "用功念書",
+                "size": 18,
+                "color": "#2563eb"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "勉強する",
           "group": "3",
@@ -1887,6 +2426,106 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_007",
+            "word": "終わる",
+            "reading": "おわる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "結束；完了",
+            "mnemonic": "進度條跑到百分百，舉起終點旗幟結束。",
+            "example": {
+              "jp": "授業が終わる。",
+              "zh": "課結束了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 105,
+                "w": 210,
+                "h": 34,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 67,
+                "y": 107,
+                "w": 206,
+                "h": 30,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 305,
+                "y1": 70,
+                "x2": 305,
+                "y2": 190,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 305,
+                "y": 70,
+                "w": 48,
+                "h": 34,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    180
+                  ],
+                  [
+                    145,
+                    200
+                  ],
+                  [
+                    185,
+                    155
+                  ]
+                ],
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 170,
+                "y": 122,
+                "text": "100%",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 329,
+                "y": 87,
+                "text": "END",
+                "size": 14,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "全部結束",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "終わる",
           "group": "1",

@@ -7,6 +7,7 @@ import { formName } from '../dict/forms.js'
 import { windowGap, windowOffset, slotKey, CURRENT_SLOT } from '../ui/window.js'
 import { backTags, frontTags } from './card-tags.js'
 import { orderedFormEntries } from './reader-forms.js'
+import { resolveDrawing } from './whiteboard.js'
 
 // The frame both views share: where the slot sits and which item it holds.
 // `slots` is the row itself — the state the views keep between turns — so this
@@ -53,10 +54,11 @@ export function cardEntries(items, slots, settings) {
 export function readerEntries(items, slots, settings) {
   return frames(items, slots).map((frame) => {
     const item = frame.item
-    if (!item) return { ...frame, forms: [] }
+    if (!item) return { ...frame, drawing: null, forms: [] }
     return {
       ...frame,
       lesson: item.lesson,
+      drawing: resolveDrawing(item.verb),
       forms: orderedFormEntries(item.verb, settings.defaultForm, {
         skipErrorUsage: settings.skipErrorUsage,
         displayForms: settings.displayForms,

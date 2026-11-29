@@ -2,6 +2,96 @@
   "lesson_25": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_154",
+            "word": "考える",
+            "reading": "かんがえる",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "思考；考慮；想",
+            "mnemonic": "托著下巴盯著腦海的思考泡泡，認真「考」量",
+            "example": {
+              "jp": "明日の予定を考える。",
+              "zh": "思考明天的計劃。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 145,
+                "d": 52,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 185,
+                "x2": 105,
+                "y2": 172,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 150,
+                "cy": 115,
+                "d": 12,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 175,
+                "cy": 98,
+                "d": 18,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 95,
+                "d": 82,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "text": "? !",
+                "x": 255,
+                "y": 95,
+                "size": 20,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "動腦想一想",
+                "x": 265,
+                "y": 165,
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "考える (思考)",
+                "x": 200,
+                "y": 235,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "考える",
           "group": "2",
@@ -379,6 +469,95 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_155",
+            "word": "着く",
+            "reading": "つく",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "到達；抵達",
+            "mnemonic": "電車一路行駛，終於穩穩停靠在「駅」終點站",
+            "example": {
+              "jp": "電車は八時に駅に着く。",
+              "zh": "電車八點到車站。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 180,
+                "x2": 355,
+                "y2": 180,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 125,
+                "w": 110,
+                "h": 50,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 185,
+                "y1": 150,
+                "x2": 245,
+                "y2": 150,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 260,
+                "y": 75,
+                "w": 70,
+                "h": 48,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 295,
+                "y1": 123,
+                "x2": 295,
+                "y2": 180,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "text": "駅",
+                "x": 295,
+                "y": 99,
+                "size": 18,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "抵達!",
+                "x": 215,
+                "y": 120,
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "着く (到達)",
+                "x": 200,
+                "y": 230,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "着く",
           "group": "1",
@@ -724,6 +903,109 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_156",
+            "word": "留学する",
+            "reading": "りゅうがくする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "留學",
+            "mnemonic": "搭機飛越地球到國外「留」下來求「学」，就是留學",
+            "example": {
+              "jp": "来年ドイツに留学する。",
+              "zh": "明年去德國留學。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 275,
+                "cy": 130,
+                "d": 88,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 231,
+                "y1": 130,
+                "x2": 319,
+                "y2": 130,
+                "color": "#16a34a"
+              },
+              {
+                "type": "rect",
+                "x": 248,
+                "y": 62,
+                "w": 54,
+                "h": 14,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    75,
+                    165
+                  ],
+                  [
+                    140,
+                    80
+                  ],
+                  [
+                    225,
+                    110
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 205,
+                "y1": 100,
+                "x2": 232,
+                "y2": 114,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 155,
+                "w": 45,
+                "h": 40,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "text": "出國讀書",
+                "x": 140,
+                "y": 65,
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "留学する",
+                "x": 200,
+                "y": 235,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "留学する",
           "group": "3",
@@ -1101,6 +1383,87 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_157",
+            "word": "取る",
+            "reading": "とる",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "拿；取；（歲數）增長",
+            "mnemonic": "伸手從書架上把想要的書「拿」下來，握在手裡",
+            "example": {
+              "jp": "棚の上から本を取る。",
+              "zh": "從架上拿書。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 110,
+                "x2": 200,
+                "y2": 110,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 110,
+                "y": 60,
+                "w": 34,
+                "h": 50,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 110,
+                "x2": 75,
+                "y2": 195,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 152,
+                "y1": 85,
+                "x2": 245,
+                "y2": 135,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 255,
+                "y": 125,
+                "w": 36,
+                "h": 50,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "text": "伸手拿!",
+                "x": 265,
+                "y": 90,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "取る (拿/取)",
+                "x": 200,
+                "y": 230,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "取る",
           "group": "1",

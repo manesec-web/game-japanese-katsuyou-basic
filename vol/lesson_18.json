@@ -2,6 +2,117 @@
   "lesson_18": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_102",
+            "word": "洗う",
+            "reading": "あらう",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "洗；清洗",
+            "mnemonic": "水龍頭嘩啦流，沖泡泡洗乾淨",
+            "example": {
+              "jp": "毎朝顔を洗う。",
+              "zh": "每天早上洗臉。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 110,
+                "y": 185,
+                "w": 180,
+                "h": 50,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 75,
+                "x2": 145,
+                "y2": 75,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 145,
+                "y1": 75,
+                "x2": 145,
+                "y2": 100,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    108
+                  ],
+                  [
+                    140,
+                    130
+                  ],
+                  [
+                    148,
+                    152
+                  ],
+                  [
+                    142,
+                    175
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 170,
+                "d": 36,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 145,
+                "d": 18,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 115,
+                "x2": 200,
+                "y2": 148,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "水柱沖洗",
+                "x": 265,
+                "y": 75,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "洗う＝洗淨",
+                "x": 200,
+                "y": 252,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "洗う",
           "group": "1",
@@ -379,6 +490,105 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_103",
+            "word": "弾く",
+            "reading": "ひく",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "彈（鋼琴等）；彈奏",
+            "mnemonic": "手指按下黑白琴鍵，彈出美妙音符",
+            "example": {
+              "jp": "ピアノを弾く。",
+              "zh": "彈鋼琴。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 145,
+                "w": 250,
+                "h": 75,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 115,
+                "y": 145,
+                "w": 22,
+                "h": 42,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 165,
+                "y": 145,
+                "w": 22,
+                "h": 42,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 145,
+                "w": 22,
+                "h": 42,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 150,
+                "y1": 95,
+                "x2": 150,
+                "y2": 138,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 270,
+                "cy": 85,
+                "d": 18,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 279,
+                "y1": 85,
+                "x2": 279,
+                "y2": 50,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "按下琴鍵♪",
+                "x": 150,
+                "y": 68,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "弾く＝彈奏",
+                "x": 200,
+                "y": 248,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "弾く",
           "group": "1",
@@ -756,6 +966,116 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_104",
+            "word": "歌う",
+            "reading": "うたう",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "唱；唱歌",
+            "mnemonic": "拿起麥克風開口高歌，旋律飄出來",
+            "example": {
+              "jp": "楽しく歌う。",
+              "zh": "開心地唱歌。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 110,
+                "d": 40,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 130,
+                "x2": 115,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 155,
+                "x2": 165,
+                "y2": 140,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 172,
+                "cy": 130,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    195,
+                    105
+                  ],
+                  [
+                    225,
+                    90
+                  ],
+                  [
+                    255,
+                    105
+                  ],
+                  [
+                    285,
+                    90
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 135,
+                "d": 16,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 303,
+                "y1": 135,
+                "x2": 303,
+                "y2": 100,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "拿麥克風♪",
+                "x": 245,
+                "y": 60,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "歌う＝唱歌",
+                "x": 200,
+                "y": 248,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "歌う",
           "group": "1",
@@ -1133,6 +1453,107 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_105",
+            "word": "集める",
+            "reading": "あつめる",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "收集；聚集",
+            "mnemonic": "把四面八方的東西收到同一個盒子裡",
+            "example": {
+              "jp": "切手を集める。",
+              "zh": "收集郵票。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 55,
+                "w": 40,
+                "h": 32,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 310,
+                "y": 55,
+                "w": 40,
+                "h": 32,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 175,
+                "w": 40,
+                "h": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 155,
+                "y": 115,
+                "w": 90,
+                "h": 70,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 96,
+                "y1": 82,
+                "x2": 150,
+                "y2": 120,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 304,
+                "y1": 82,
+                "x2": 250,
+                "y2": 120,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 96,
+                "y1": 182,
+                "x2": 150,
+                "y2": 160,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "四處集中",
+                "x": 200,
+                "y": 68,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "集める＝收集",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "集める",
           "group": "2",
@@ -1510,6 +1931,109 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_106",
+            "word": "捨てる",
+            "reading": "すてる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "丟掉；捨棄",
+            "mnemonic": "畫出一道拋物線，把垃圾丟進桶裡",
+            "example": {
+              "jp": "ゴミを捨てる。",
+              "zh": "丟垃圾。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 135,
+                "w": 75,
+                "h": 85,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 135,
+                "x2": 320,
+                "y2": 135,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 105,
+                "d": 28,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    122,
+                    98
+                  ],
+                  [
+                    185,
+                    55
+                  ],
+                  [
+                    248,
+                    85
+                  ],
+                  [
+                    272,
+                    125
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 258,
+                "y1": 100,
+                "x2": 272,
+                "y2": 128,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 220,
+                "x2": 340,
+                "y2": 220,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "text": "拋進垃圾桶",
+                "x": 135,
+                "y": 60,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "捨てる＝丟掉",
+                "x": 200,
+                "y": 248,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "捨てる",
           "group": "2",
@@ -1887,6 +2411,94 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_107",
+            "word": "換える",
+            "reading": "かえる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "交換；變換；更換",
+            "mnemonic": "舊燈泡換下，新燈泡替換上去",
+            "example": {
+              "jp": "電球を換える。",
+              "zh": "換燈泡。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 130,
+                "d": 52,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 90,
+                "y1": 115,
+                "x2": 120,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 115,
+                "x2": 90,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 130,
+                "d": 52,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 148,
+                "y1": 105,
+                "x2": 252,
+                "y2": 105,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 252,
+                "y1": 155,
+                "x2": 148,
+                "y2": 155,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "舊換新",
+                "x": 200,
+                "y": 70,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "換える＝更換",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "換える",
           "group": "2",
@@ -2264,6 +2876,107 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_108",
+            "word": "運転する",
+            "reading": "うんてんする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "駕駛；開車",
+            "mnemonic": "手握方向盤，發動車子向前駕駛",
+            "example": {
+              "jp": "車を運転する。",
+              "zh": "開車。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 85,
+                "y": 125,
+                "w": 190,
+                "h": 60,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 125,
+                "y": 85,
+                "w": 105,
+                "h": 40,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 125,
+                "cy": 192,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 235,
+                "cy": 192,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 195,
+                "cy": 108,
+                "d": 22,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 285,
+                "y1": 155,
+                "x2": 345,
+                "y2": 155,
+                "color": "#2563eb"
+              },
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 212,
+                "x2": 350,
+                "y2": 212,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "text": "握方向盤前進",
+                "x": 200,
+                "y": 55,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "運転する＝開車",
+                "x": 200,
+                "y": 248,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "運転する",
           "group": "3",
@@ -2641,6 +3354,106 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_109",
+            "word": "予約する",
+            "reading": "よやくする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "預約；預訂",
+            "mnemonic": "在行事曆圈好日期，提前訂好座位",
+            "example": {
+              "jp": "店を予約する。",
+              "zh": "預約餐廳。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 95,
+                "y": 65,
+                "w": 135,
+                "h": 140,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 102,
+                "x2": 230,
+                "y2": 102,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 162,
+                "cy": 152,
+                "d": 44,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 148,
+                "y1": 152,
+                "x2": 158,
+                "y2": 164,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 158,
+                "y1": 164,
+                "x2": 178,
+                "y2": 140,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 255,
+                "y": 115,
+                "w": 90,
+                "h": 48,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 215,
+                "y1": 145,
+                "x2": 250,
+                "y2": 140,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "訂位席",
+                "x": 300,
+                "y": 139,
+                "size": 17,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "予約する＝預約",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "予約する",
           "group": "3",
@@ -3018,6 +3831,108 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_110",
+            "word": "見学する",
+            "reading": "けんがくする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "參觀見習；參觀",
+            "mnemonic": "戴上眼鏡走進工廠，邊看邊學習",
+            "example": {
+              "jp": "工場を見学する。",
+              "zh": "參觀工廠。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 115,
+                "w": 120,
+                "h": 90,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 70,
+                "y1": 115,
+                "x2": 110,
+                "y2": 85,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 85,
+                "x2": 130,
+                "y2": 115,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 120,
+                "w": 42,
+                "h": 28,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 295,
+                "y": 120,
+                "w": 42,
+                "h": 28,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 277,
+                "y1": 134,
+                "x2": 295,
+                "y2": 134,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 230,
+                "y1": 135,
+                "x2": 195,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "邊看邊學",
+                "x": 285,
+                "y": 78,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "見学する＝參觀",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "見学する",
           "group": "3",
@@ -3395,6 +4310,102 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_111",
+            "word": "できる",
+            "reading": "できる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "會；能夠；可以；完成",
+            "mnemonic": "舉起雙手比大勾，表示「我會、能做到」",
+            "example": {
+              "jp": "水泳ができる。",
+              "zh": "會游泳。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 125,
+                "cy": 105,
+                "d": 36,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 125,
+                "y1": 123,
+                "x2": 125,
+                "y2": 195,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 125,
+                "y1": 145,
+                "x2": 90,
+                "y2": 110,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 125,
+                "y1": 145,
+                "x2": 160,
+                "y2": 110,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 265,
+                "cy": 135,
+                "d": 80,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 240,
+                "y1": 138,
+                "x2": 258,
+                "y2": 158,
+                "color": "#16a34a"
+              },
+              {
+                "type": "line",
+                "x1": 258,
+                "y1": 158,
+                "x2": 292,
+                "y2": 114,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "OK！做得到",
+                "x": 265,
+                "y": 65,
+                "size": 17,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "できる＝會・能夠",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "できる",
           "group": "2",

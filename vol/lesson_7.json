@@ -2,6 +2,103 @@
   "lesson_7": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_022",
+            "word": "切る",
+            "reading": "きる",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "剪；切",
+            "mnemonic": "剪刀喀擦合攏，把紙張一分為二切開。",
+            "example": {
+              "jp": "紙を切る。",
+              "zh": "剪紙。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 95,
+                "w": 95,
+                "h": 105,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 195,
+                "y": 95,
+                "w": 95,
+                "h": 105,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 182,
+                "y1": 75,
+                "x2": 182,
+                "y2": 215,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 182,
+                "y1": 155,
+                "x2": 295,
+                "y2": 120,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 182,
+                "y1": 140,
+                "x2": 295,
+                "y2": 175,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 115,
+                "d": 26,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 180,
+                "d": 26,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 182,
+                "y": 55,
+                "text": "刀",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 240,
+                "text": "剪斷切開",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "切る",
           "group": "0",
@@ -379,6 +476,113 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_023",
+            "word": "送る",
+            "reading": "おくる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "寄送；送",
+            "mnemonic": "貼好郵票的信封，沿著路線寄送給朋友。",
+            "example": {
+              "jp": "手紙を送る。",
+              "zh": "寄信。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 105,
+                "w": 115,
+                "h": 75,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 105,
+                "x2": 122,
+                "y2": 145,
+                "color": "#2563eb"
+              },
+              {
+                "type": "line",
+                "x1": 122,
+                "y1": 145,
+                "x2": 180,
+                "y2": 105,
+                "color": "#2563eb"
+              },
+              {
+                "type": "rect",
+                "x": 150,
+                "y": 113,
+                "w": 22,
+                "h": 22,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 142,
+                "x2": 265,
+                "y2": 142,
+                "color": "#16a34a"
+              },
+              {
+                "type": "rect",
+                "x": 275,
+                "y": 100,
+                "w": 70,
+                "h": 85,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 122,
+                "y": 162,
+                "text": "郵件",
+                "size": 15,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 230,
+                "y": 115,
+                "text": "寄出",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 310,
+                "y": 142,
+                "text": "朋友家",
+                "size": 16,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "寄送禮物信件",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "送る",
           "group": "1",
@@ -756,6 +960,102 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_024",
+            "word": "あげる",
+            "reading": "あげる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "給；送給",
+            "mnemonic": "我把花束往外遞出去，送給對面的朋友。",
+            "example": {
+              "jp": "花をあげる。",
+              "zh": "送花。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 135,
+                "d": 54,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 135,
+                "d": 54,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 125,
+                "y1": 150,
+                "x2": 275,
+                "y2": 150,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 100,
+                "d": 36,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 118,
+                "x2": 200,
+                "y2": 146,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 135,
+                "text": "我",
+                "size": 18,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 135,
+                "text": "朋友",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 185,
+                "text": "送出去 →",
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "給・送給別人",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "あげる",
           "group": "2",
@@ -1133,6 +1433,111 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_025",
+            "word": "もらう",
+            "reading": "もらう",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "接受；得到",
+            "mnemonic": "朋友送來的禮物，被「我」開心地收進懷裡。",
+            "example": {
+              "jp": "花をもらう。",
+              "zh": "收到花。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 135,
+                "d": 54,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 135,
+                "d": 54,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 125,
+                "y1": 150,
+                "x2": 275,
+                "y2": 150,
+                "color": "#d97706"
+              },
+              {
+                "type": "rect",
+                "x": 178,
+                "y": 85,
+                "w": 44,
+                "h": 40,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 85,
+                "x2": 200,
+                "y2": 125,
+                "color": "#d97706"
+              },
+              {
+                "type": "line",
+                "x1": 178,
+                "y1": 105,
+                "x2": 222,
+                "y2": 105,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 135,
+                "text": "朋友",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 135,
+                "text": "我",
+                "size": 18,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 185,
+                "text": "→ 收進來",
+                "size": 17,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "得到・收下",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "もらう",
           "group": "1",
@@ -1510,6 +1915,114 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_026",
+            "word": "貸す",
+            "reading": "かす",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "借（出）；借給",
+            "mnemonic": "把書借出去給朋友，之後還會還回來。",
+            "example": {
+              "jp": "本を貸す。",
+              "zh": "借書給人。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 105,
+                "w": 64,
+                "h": 64,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 280,
+                "y": 105,
+                "w": 64,
+                "h": 64,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "rect",
+                "x": 175,
+                "y": 75,
+                "w": 50,
+                "h": 40,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 130,
+                "y1": 137,
+                "x2": 268,
+                "y2": 137,
+                "color": "#dc2626"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    268,
+                    175
+                  ],
+                  [
+                    200,
+                    200
+                  ],
+                  [
+                    130,
+                    175
+                  ]
+                ],
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 87,
+                "y": 137,
+                "text": "我",
+                "size": 18,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 312,
+                "y": 137,
+                "text": "朋友",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 160,
+                "text": "借出 →",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "把東西借給人",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "貸す",
           "group": "1",
@@ -1887,6 +2400,115 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_027",
+            "word": "借りる",
+            "reading": "かりる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "借（入）；向人借",
+            "mnemonic": "向朋友把書借進來使用，之後記得還。",
+            "example": {
+              "jp": "本を借りる。",
+              "zh": "向人借書。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 105,
+                "w": 64,
+                "h": 64,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "rect",
+                "x": 280,
+                "y": 105,
+                "w": 64,
+                "h": 64,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 175,
+                "y": 75,
+                "w": 50,
+                "h": 40,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 130,
+                "y1": 137,
+                "x2": 268,
+                "y2": 137,
+                "color": "#2563eb"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    268,
+                    175
+                  ],
+                  [
+                    200,
+                    200
+                  ],
+                  [
+                    130,
+                    175
+                  ]
+                ],
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 87,
+                "y": 137,
+                "text": "朋友",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 312,
+                "y": 137,
+                "text": "我",
+                "size": 18,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 160,
+                "text": "→ 借入",
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "向別人借進來",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "借りる",
           "group": "2",
@@ -2264,6 +2886,96 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_028",
+            "word": "教える",
+            "reading": "おしえる",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "教；告訴",
+            "mnemonic": "老師站在黑板前，把知識傳授給學生。",
+            "example": {
+              "jp": "日本語を教える。",
+              "zh": "教日語。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 55,
+                "w": 170,
+                "h": 90,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 175,
+                "d": 30,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 135,
+                "y1": 165,
+                "x2": 175,
+                "y2": 115,
+                "color": "#d97706"
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 175,
+                "x2": 275,
+                "y2": 175,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 310,
+                "cy": 175,
+                "d": 30,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 150,
+                "y": 100,
+                "text": "あいう",
+                "size": 18,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 235,
+                "y": 148,
+                "text": "教 →",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "講解教授",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "教える",
           "group": "2",
@@ -2641,6 +3353,116 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_029",
+            "word": "習う",
+            "reading": "ならう",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "學習；學",
+            "mnemonic": "小鳥展開「羽」毛反覆練習，跟著老師學。",
+            "example": {
+              "jp": "日本語を習う。",
+              "zh": "學日語。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 95,
+                "w": 72,
+                "h": 80,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 150,
+                "y1": 135,
+                "x2": 230,
+                "y2": 135,
+                "color": "#2563eb"
+              },
+              {
+                "type": "rect",
+                "x": 245,
+                "y": 95,
+                "w": 90,
+                "h": 85,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    165,
+                    70
+                  ],
+                  [
+                    190,
+                    52
+                  ],
+                  [
+                    215,
+                    70
+                  ]
+                ],
+                "color": "#16a34a"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    190,
+                    70
+                  ],
+                  [
+                    215,
+                    52
+                  ],
+                  [
+                    240,
+                    70
+                  ]
+                ],
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 101,
+                "y": 135,
+                "text": "示範",
+                "size": 17,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 290,
+                "y": 137,
+                "text": "模仿",
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "跟隨學習",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "習う",
           "group": "1",
@@ -3018,6 +3840,125 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_030",
+            "word": "かける",
+            "reading": "かける",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "打（電話）；撥（電話）",
+            "mnemonic": "拿起手機按下通話鍵，電波連到朋友那邊。",
+            "example": {
+              "jp": "電話をかける。",
+              "zh": "打電話。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 80,
+                "y": 75,
+                "w": 78,
+                "h": 130,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 90,
+                "y": 90,
+                "w": 58,
+                "h": 85,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 119,
+                "cy": 190,
+                "d": 18,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    178,
+                    110
+                  ],
+                  [
+                    198,
+                    135
+                  ],
+                  [
+                    178,
+                    160
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    205,
+                    95
+                  ],
+                  [
+                    230,
+                    135
+                  ],
+                  [
+                    205,
+                    175
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 260,
+                "y": 95,
+                "w": 68,
+                "h": 105,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 119,
+                "y": 132,
+                "text": "CALL",
+                "size": 15,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 294,
+                "y": 147,
+                "text": "嘟嘟...",
+                "size": 15,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "撥打電話",
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "かける",
           "group": "2",

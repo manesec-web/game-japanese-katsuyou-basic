@@ -42,6 +42,9 @@ export function createSession() {
     // its transient visual state ('downloading' | 'playing'), and `hint` is the
     // transient 「該音頻暫時無法播放」 toast text.
     audio: { verified: {}, states: {}, hint: null },
+    // Whiteboard replay sequence counter: incrementing triggers an animated
+    // redraw of the current dictionary word's Rough.js whiteboard.
+    drawing: { replay: 0 },
     // 單詞目錄 one-shot search prefill, set by a URL deep link and consumed by
     // the view on mount. `prefill` is the raw query (romaji/kana/kanji) or null.
     toc: { prefill: null },

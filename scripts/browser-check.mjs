@@ -1459,6 +1459,75 @@ try {
   await page.waitForSelector('.reader-body', { timeout: 5000 })
   await iconGlyphs(page, 'dictionary')
   check('reader title is 字典', (await readerTitle(page)) === '字典', await readerTitle(page))
+  await wait(450)
+  const wbInfo = await page.evaluate(() => {
+    const cur = document.querySelector('.reader-page--current')
+    const wb = cur?.querySelector('.whiteboard')
+    const svg = wb?.querySelector('.whiteboard-svg')
+    const btn = wb?.querySelector('.whiteboard-replay')
+    const firstForm = cur?.querySelector('.form-block')
+    if (!wb || !svg || !btn || !firstForm) return null
+    const wbRect = wb.getBoundingClientRect()
+    const formRect = firstForm.getBoundingClientRect()
+    const btnRect = btn.getBoundingClientRect()
+    const paths = [...svg.querySelectorAll('path')]
+    return {
+      aboveFirstForm: wbRect.bottom <= formRect.top + 1,
+      viewBox: svg.getAttribute('viewBox'),
+      aspectOk: Math.abs(wbRect.width / wbRect.height - 4 / 3) < 0.05,
+      pathCount: paths.length,
+      usesCssTokens: paths.some((p) => (p.getAttribute('stroke') || '').startsWith('var(--wb-')),
+      replayLabel: btn.getAttribute('aria-label'),
+      replayText: btn.textContent.trim(),
+      replayHasSvg: Boolean(btn.querySelector('svg')),
+      replayBottomRight:
+        btnRect.right <= wbRect.right &&
+        btnRect.bottom <= wbRect.bottom &&
+        btnRect.left > wbRect.left + wbRect.width / 2 &&
+        btnRect.top > wbRect.top + wbRect.height / 2,
+    }
+  })
+  check(
+    'whiteboard sits above first form block with 400x300 SVG and Rough.js paths',
+    Boolean(wbInfo?.aboveFirstForm) &&
+      wbInfo?.viewBox === '0 0 400 300' &&
+      wbInfo?.aspectOk &&
+      wbInfo?.pathCount > 0 &&
+      wbInfo?.usesCssTokens,
+    JSON.stringify(wbInfo),
+  )
+  check(
+    'whiteboard replay button is icon-only at bottom-right with aria-label 重播',
+    wbInfo?.replayLabel === '重播' &&
+      wbInfo?.replayText === '' &&
+      wbInfo?.replayHasSvg &&
+      wbInfo?.replayBottomRight,
+    JSON.stringify(wbInfo),
+  )
+  await wait(600)
+  const pathsBeforeReplay = await page.locator('.reader-page--current .whiteboard-svg path').count()
+  await page.locator('.reader-page--current .whiteboard-replay').click()
+  const pathsRightAfterReplay = await page.locator('.reader-page--current .whiteboard-svg path').count()
+  await wait(500)
+  const pathsAfterReplay = await page.locator('.reader-page--current .whiteboard-svg path').count()
+  check(
+    'clicking whiteboard replay restarts sequential step drawing',
+    pathsRightAfterReplay <= pathsBeforeReplay && pathsAfterReplay > pathsRightAfterReplay,
+    `before=${pathsBeforeReplay}, immediate=${pathsRightAfterReplay}, after=${pathsAfterReplay}`,
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('.reader-page--current .whiteboard-replay').click()
+  await wait(40)
+  const reducedNodes = await page.evaluate(() => ({
+    paths: document.querySelectorAll('.reader-page--current .whiteboard-svg path').length,
+    texts: document.querySelectorAll('.reader-page--current .whiteboard-svg .wb-text.wb-text--visible').length,
+  }))
+  check(
+    'reduced motion renders all whiteboard steps immediately',
+    reducedNodes.paths > pathsAfterReplay && reducedNodes.texts > 0,
+    JSON.stringify(reducedNodes),
+  )
+  await page.emulateMedia({ reducedMotion: null })
   check('reader lists all 15 forms', (await page.locator('.reader-page--current .form-block').count()) === 15, String(await page.locator('.reader-page--current .form-block').count()))
   check('every form has three sentence pairs', (await page.locator('.reader-page--current .form-block .sentence').count()) === 45)
   check('exactly one form block is the default', (await page.locator('.reader-page--current .form-block--default').count()) === 1)
@@ -4803,7 +4872,7 @@ try {
   const readTokens = (target) =>
     target.evaluate(() => {
       const style = getComputedStyle(document.documentElement)
-      const names = ['--ink', '--column', '--line', '--tint', '--tooltip']
+      const names = ['--ink', '--column', '--line', '--tint', '--tooltip', '--wb-bg', '--wb-ink']
       const tokens = {}
       for (const name of names) tokens[name] = style.getPropertyValue(name).trim()
       tokens.scheme = style.colorScheme
@@ -4839,8 +4908,11 @@ try {
   )
   check(
     'the light palette is the shipped one',
-    lightTokens['--ink'] === '#24213a' && lightTokens.scheme === 'light',
-    `${lightTokens['--ink']} ${lightTokens.scheme}`,
+    lightTokens['--ink'] === '#24213a' &&
+      lightTokens['--wb-bg'] === '#f4efe4' &&
+      lightTokens['--wb-ink'] === '#1e293b' &&
+      lightTokens.scheme === 'light',
+    `${lightTokens['--ink']} ${lightTokens['--wb-bg']} ${lightTokens.scheme}`,
   )
   const toggleBox = await lightThemePage.evaluate(() => {
     const button = document.querySelector('.theme-toggle')
@@ -4884,7 +4956,11 @@ try {
   const darkTokens = await readTokens(lightThemePage)
   check(
     'the toggle paints the dark theme',
-    darkTokens.attr === 'dark' && darkTokens['--column'] === '#1b1824' && darkTokens.scheme === 'dark',
+    darkTokens.attr === 'dark' &&
+      darkTokens['--column'] === '#1b1824' &&
+      darkTokens['--wb-bg'] === '#221e2e' &&
+      darkTokens['--wb-ink'] === '#f1ede6' &&
+      darkTokens.scheme === 'dark',
     JSON.stringify(darkTokens),
   )
   check(

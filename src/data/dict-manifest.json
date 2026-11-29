@@ -10,7 +10,7 @@
     {
       "lesson": 2,
       "file": "lesson_2.json",
-      "sha256": "f2c66b630ab0805cd5877063235aa6cf918fd438820b55268bf3a8c5faad05dc"
+      "sha256": "ac75f5c34dc17f1a21f39066ae72e10caedecb993081025f46502033e8796967"
     },
     {
       "lesson": 3,
@@ -20,22 +20,22 @@
     {
       "lesson": 4,
       "file": "lesson_4.json",
-      "sha256": "20d918ba1b8f0c00e2ae9015ed541bbf7ad462237b878db6ec58e164918bb452"
+      "sha256": "ecb06bd573bf3a19e4f5fcc7e63a210b375112d0560914cce9d1fd9a4c66486f"
     },
     {
       "lesson": 5,
       "file": "lesson_5.json",
-      "sha256": "2147e89cbd07c74e6260ce9370ea59c571d99365c61952a4878966b38d1369a5"
+      "sha256": "03680f33d75d089cc26b332a6262a57637c4b751885b8fd275a538ec0add4663"
     },
     {
       "lesson": 6,
       "file": "lesson_6.json",
-      "sha256": "de628fc986f9dbeb5a6c5161682c8b7964ff40ac3b8a70957d2b077dbeb48327"
+      "sha256": "581bd514fb044554e2cfe9cff0a47f35ea5c43eac718998bbbc58e0cddc16bed"
     },
     {
       "lesson": 7,
       "file": "lesson_7.json",
-      "sha256": "e750cb5b5e0148517233f6200e87342f81d64ea55fcf0442e1fa6e6bdfa375b9"
+      "sha256": "e7007eea80e58d00253f2f3ad99536442156b8051460a956c4e2eeba690d8e05"
     },
     {
       "lesson": 8,
@@ -45,17 +45,17 @@
     {
       "lesson": 9,
       "file": "lesson_9.json",
-      "sha256": "9c9308680a19d447cc40f4e09e82675b84d119f16053c8795df38163b859772f"
+      "sha256": "5f9cacb06504305b2ebf6f9b2622c41ac654443ddd0ac82d18ce3ebf41bf6e96"
     },
     {
       "lesson": 10,
       "file": "lesson_10.json",
-      "sha256": "4d3b056294391b20dca06fbe240ac0af9be3da1dd61d35adda6eb6b650db6f7a"
+      "sha256": "8fae5c0d014972f328db6e1ebf560bd42a4f62e1fefccbb03d82ae71c14a90eb"
     },
     {
       "lesson": 11,
       "file": "lesson_11.json",
-      "sha256": "957e44aba0fae3c5a5d46923ea1480b76fc3476301355cb3c9cad7bde77fd2cd"
+      "sha256": "5cfd523e69712631086f0f0a0d3385aefc1b5838b01219193fe1626b42f998ab"
     },
     {
       "lesson": 12,
@@ -65,192 +65,192 @@
     {
       "lesson": 13,
       "file": "lesson_13.json",
-      "sha256": "92deb01d15e7e36070fc9cc9ce3a9192de88a122b1a0bee2ba897e9040dd21e2"
+      "sha256": "96db80c90d8c4c54ba292d667a1ad47c3e072bd2eccad1b0d344e8e751b97534"
     },
     {
       "lesson": 14,
       "file": "lesson_14.json",
-      "sha256": "3186d9d5d2a1e7e36d0332bf9e6f87f5d7a4fa18739af6c23635380cf53f29af"
+      "sha256": "4f8a688eeea796b6ce315a11c4c50e175e8d2d0481ae1d47719abbb3f8db9fcc"
     },
     {
       "lesson": 15,
       "file": "lesson_15.json",
-      "sha256": "1bf404b3f8ec8eaef2d36c8724449403a5aa4b9603364097eca409041425111a"
+      "sha256": "aa989aaedc17a8fe55b0c940bf0b57a6990de56846f54a617418323499a61787"
     },
     {
       "lesson": 16,
       "file": "lesson_16.json",
-      "sha256": "761408dad14223dd1eec027a0925a8b7514aee16d3f24fc58f87216bbd8862dd"
+      "sha256": "687ad16a4e610b6e33adcc89a703692d95dfd9976be6767ea5d1f83c5676604e"
     },
     {
       "lesson": 17,
       "file": "lesson_17.json",
-      "sha256": "111f6718bfb8d23cfba52b474a5007589ce6f81fa9b97f27282d97fc522f15f8"
+      "sha256": "bd026833a921705a587c21ecbed2b3d7538b26e1f728cf337ff898ba89b160d8"
     },
     {
       "lesson": 18,
       "file": "lesson_18.json",
-      "sha256": "9898924bfe44d2492cd2a9172e91f65b912d1dce9bd3b222f1eba7c669515654"
+      "sha256": "20470ce6d1d37131230e2a52edde706d95648f2a710a2d41973da390c3f07d98"
     },
     {
       "lesson": 19,
       "file": "lesson_19.json",
-      "sha256": "b6425a6d1942e2797f7420ffb1f26c989427c97c73179b5e7917bc64c0f55ec7"
+      "sha256": "04d0a5bfccf01710a97df1c4c43c7dbae3fcd39cb44bdc7da0ef08ac40c0b6f9"
     },
     {
       "lesson": 20,
       "file": "lesson_20.json",
-      "sha256": "c6e92d3b96d288dc249400898ac8e2a5c0e6f6f8873acafd29a1640f33f5e0c4"
+      "sha256": "027aeeacc02afe430db9608d593e18b14c34a9e06e612e273986b11b7184107f"
     },
     {
       "lesson": 21,
       "file": "lesson_21.json",
-      "sha256": "2ccd7b0ef347493be3422fb42f8edee89b4d36facfc1f5d1ab71250886bcf4ce"
+      "sha256": "fb3a8316147c0ff962cc2d2ef55c34244ce7e965ca5b5c106b0fdb354e0af321"
     },
     {
       "lesson": 22,
       "file": "lesson_22.json",
-      "sha256": "a490b7fb0ea14f0145818f65b906426a39ddba5aec0916f8fa70b757d32da30a"
+      "sha256": "e4a49919d9004a359b376a5e0839deb063c82a9851dc5e254efa909a81ecbf2e"
     },
     {
       "lesson": 23,
       "file": "lesson_23.json",
-      "sha256": "707cdcc829fa2fe3d48cea54ae63e40908477c7f0159f2b82a4bab5335845aa5"
+      "sha256": "90b61ddac9249053e259f02cec2d19d05f8ae2c1caee0a70b9450bb061f96fe7"
     },
     {
       "lesson": 24,
       "file": "lesson_24.json",
-      "sha256": "9ed96ddf1e8547732c91a1f740d1b9ab4f43da2f0c653ed5adfdc22f58f5fd99"
+      "sha256": "a5bb70f338b8ed8047a4588bcf6df46798f110e0a957dfdbd70df9989c4ba1d4"
     },
     {
       "lesson": 25,
       "file": "lesson_25.json",
-      "sha256": "2f32fac19c7b852a235da45276e2696eac19693474d03354aae87c49cb7cd62e"
+      "sha256": "e6f28dcc99ab74aca856032f72b4e4063aeb64b04246e14b641650841cd06636"
     },
     {
       "lesson": 26,
       "file": "lesson_26.json",
-      "sha256": "bb0402972c83dd3479c374164a67be1f8ee5ac92483687d8733c7f53a209ec0c"
+      "sha256": "76e7aaa7f34e024f3fa51699a0ab19f03c8fa3413010d5ae75ecdea673872571"
     },
     {
       "lesson": 27,
       "file": "lesson_27.json",
-      "sha256": "0c1caf00ce2abe027fc32910d7fa98dd0a2f509d7cd70f35a666855b0c649a38"
+      "sha256": "6d95f53eea732fd0509aa31bcfb98ad81037ed7cd40f409846370dd4b85ea3f5"
     },
     {
       "lesson": 28,
       "file": "lesson_28.json",
-      "sha256": "bb56e94229fe369913afb76a3b3af156ae6ab53297dfb41cc48139f8e1b1b2b0"
+      "sha256": "6adbb729eb42961bedeaeda37830319000bb13c74352a3cbf36158d12e092b77"
     },
     {
       "lesson": 29,
       "file": "lesson_29.json",
-      "sha256": "43f399e87b8dc05a608b2edeaa689d917e4dee035fa20a4aabafdf9cd5245719"
+      "sha256": "b3a15ce64c6666bd91f425499e4eb1bdc3faf8428b08e612db2732cf0bb803c7"
     },
     {
       "lesson": 30,
       "file": "lesson_30.json",
-      "sha256": "f2de109f2ec3beb1f50d2e97dcc8d9bc940853994f29dd23249f4fa50467501d"
+      "sha256": "5652ea22e18e8eca9b2b2fe29ec1abfd2408511abb985118bfc0399704a99a5e"
     },
     {
       "lesson": 31,
       "file": "lesson_31.json",
-      "sha256": "afd34fa0495070eb4d2b7a0f667d80611570b692c5c09cbaab6b2594cfdc6937"
+      "sha256": "c649894f99cf887a602d3a693b52ad66b6a34ca8ec7f129d6d54f455d4f92ee5"
     },
     {
       "lesson": 32,
       "file": "lesson_32.json",
-      "sha256": "d43458ba5ec0722bf9c1dc7b588633ab89de6e49e38dfc278171e0b5d32644cb"
+      "sha256": "9954ef4ea81af4d2bb6274c5e2bf28521f5900759cf7e4ef98277f61ed6140e1"
     },
     {
       "lesson": 33,
       "file": "lesson_33.json",
-      "sha256": "791d76e4549b41c33ab1a74658983e2feb1be5516f050c4e0716a0252f793568"
+      "sha256": "8a12545f6d2f96273518b6f8426bec09e65d8b1c433fea35fc57baa99bfd6cfe"
     },
     {
       "lesson": 34,
       "file": "lesson_34.json",
-      "sha256": "2ceb03bd4c8df596a1df8f6ca9ace94151ea723b79f65f6b55c9ebd1204e5cbf"
+      "sha256": "2f18b66424acdf4ca9e1ed80210fed5abe85d7df991a1f98ca3b8fa10fa6097d"
     },
     {
       "lesson": 35,
       "file": "lesson_35.json",
-      "sha256": "153c2d8265b7a00114594446422f10a393d6c87fa21682d8341f473b42ea428c"
+      "sha256": "75f698b47df4caec0703feda88843fc058e3464b5b6540024276637f564af416"
     },
     {
       "lesson": 36,
       "file": "lesson_36.json",
-      "sha256": "34db0788bf858d9fa52f20929ba66098f2c9ea41075f141d992df08f0cedd921"
+      "sha256": "21da498f10a7f2ee1ea968e30669c191d8d8fc136a05275266cdbbf4506cefd4"
     },
     {
       "lesson": 37,
       "file": "lesson_37.json",
-      "sha256": "8ba3d47042abdc9e82a937a5d4cdebeec09892b3081a87e65b8db645b10a106b"
+      "sha256": "5c8a91f5b8253b667c5a57e2faf48841c463ae57f134af25b898905dff9872c6"
     },
     {
       "lesson": 38,
       "file": "lesson_38.json",
-      "sha256": "3c929948165063a0ee7948ba9c244d07249800dfa5753b41b7adefe1360f13a2"
+      "sha256": "e461116dacaa3986c0e95d5d9c7b88b6487f4cf963ec28cce75873048f09af43"
     },
     {
       "lesson": 39,
       "file": "lesson_39.json",
-      "sha256": "f4f89113182fd1631643cce229a9f321d70f79e2db5de6f3b05a1c8a3f0ffae9"
+      "sha256": "f89d0a13b149ba66957362f738187db961e75314145a0a721144121f424efdd8"
     },
     {
       "lesson": 40,
       "file": "lesson_40.json",
-      "sha256": "0056d444c7c3d22ecf8f4e8d0a4e2613da7d4a5c789497000b1ccebde5c136e2"
+      "sha256": "738b100161777dc2ba2fbdb04d10c105c4269ce6cb90827f555f9353d844a718"
     },
     {
       "lesson": 41,
       "file": "lesson_41.json",
-      "sha256": "406366c67bf41c27f67e5a2f9db6ecc88e6e8f5488edb553e52035a7ba57afb9"
+      "sha256": "3795329a363277d5009c21332d06843ed1a0172f872465a23cdb1368f1914cbc"
     },
     {
       "lesson": 42,
       "file": "lesson_42.json",
-      "sha256": "60033af120ff17d6ea8933c5e789231e4e125894b890674267e82f7a21c33928"
+      "sha256": "43201a58bfa4a652fbe32f386c8561f1ed6a41c945317afb0cd4942f518b2a60"
     },
     {
       "lesson": 43,
       "file": "lesson_43.json",
-      "sha256": "a6fde7f0b02eac5294d9c5870cf541dab75ca1ea2a6ef7d48f27b292a7e0305a"
+      "sha256": "32f5608a4e8a7bccc72e0822092843de4efca173be51e84125b8debfba62e04f"
     },
     {
       "lesson": 44,
       "file": "lesson_44.json",
-      "sha256": "205d7882769196b30c401b4f3e31b716e9c25535e48906012d23b9fab414da6d"
+      "sha256": "3c7b4b5ae150557e09e42efc5891429ee9f56bc0c39340a396b4999df733f289"
     },
     {
       "lesson": 45,
       "file": "lesson_45.json",
-      "sha256": "deb678a546e70e6857e991e676743626843011cb924c03a49a74f2809fa6f8c4"
+      "sha256": "557436c5015425a5d937f334e1899159e941614caad26cd7c1d2218ec2e50abe"
     },
     {
       "lesson": 46,
       "file": "lesson_46.json",
-      "sha256": "a808e337a24999dc0fb9c91dd28d5a044191fc8a96a94ae90b0aaea5e1867f3c"
+      "sha256": "934eac8afa217eeccc42752eaa8ec67f3d93527319d65d234aa6d3f134d9dd5a"
     },
     {
       "lesson": 47,
       "file": "lesson_47.json",
-      "sha256": "5c99ddb2ab043150fd93235d7cf7870b83024b128e088eb612d88bc167d1fe44"
+      "sha256": "6383edaa8bf6b7b010d5c2679e70afa92ffe8e1832ea4737671341d5fa606032"
     },
     {
       "lesson": 48,
       "file": "lesson_48.json",
-      "sha256": "11c63b509151ee6f470022bd0a20b29319bf57cae23fe086cc556d22c86ca7ee"
+      "sha256": "f0eef1ea7c4028455b15ae1282e571aac2eaefc47d7d675830557dfb78c682d7"
     },
     {
       "lesson": 49,
       "file": "lesson_49.json",
-      "sha256": "02eb32a8e3f1679626dca027988ba434f95e9409c0c3dae19aee43e1a7308bd5"
+      "sha256": "01e99c6e77a8d0ebb105dd1e06fffcf71d80955c55463e6b27f7b5491259ebed"
     },
     {
       "lesson": 50,
       "file": "lesson_50.json",
-      "sha256": "a29637ce4e3bb7b141a5a6a2a5280e3b0317def80daf5acf5a2e19acef2405c8"
+      "sha256": "d4c5c89cc276a871afbd44f472ccfa5c86b4b6eb6c83f98edf26deb0082d1537"
     }
   ]
 }

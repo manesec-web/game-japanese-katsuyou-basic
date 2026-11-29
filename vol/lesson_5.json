@@ -2,6 +2,110 @@
   "lesson_5": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_008",
+            "word": "行く",
+            "reading": "いく",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "去；前往",
+            "mnemonic": "人離開起點，朝遠方學校大步走去。",
+            "example": {
+              "jp": "学校へ行く。",
+              "zh": "去學校。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 205,
+                "x2": 350,
+                "y2": 205,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 125,
+                "d": 30,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 140,
+                "x2": 85,
+                "y2": 175,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 175,
+                "x2": 68,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 175,
+                "x2": 105,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 125,
+                "y1": 155,
+                "x2": 245,
+                "y2": 155,
+                "color": "#2563eb"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 115,
+                "w": 80,
+                "h": 90,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 160,
+                "text": "學校",
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 185,
+                "y": 125,
+                "text": "前往 →",
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 195,
+                "y": 238,
+                "text": "從這裡出發",
+                "size": 16,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "行く",
           "group": "0",
@@ -379,6 +483,110 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_009",
+            "word": "来る",
+            "reading": "くる",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "來；到來",
+            "mnemonic": "朋友從遠處朝著「我」的家門走過來。",
+            "example": {
+              "jp": "友達が来る。",
+              "zh": "朋友來了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 205,
+                "x2": 350,
+                "y2": 205,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 115,
+                "w": 80,
+                "h": 90,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 270,
+                "y1": 155,
+                "x2": 150,
+                "y2": 155,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 125,
+                "d": 30,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 315,
+                "y1": 140,
+                "x2": 315,
+                "y2": 175,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 315,
+                "y1": 175,
+                "x2": 298,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 315,
+                "y1": 175,
+                "x2": 332,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 160,
+                "text": "我・家",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 210,
+                "y": 125,
+                "text": "← 到來",
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 205,
+                "y": 238,
+                "text": "朝我走過來",
+                "size": 16,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "来る",
           "group": "0",
@@ -756,6 +964,104 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_010",
+            "word": "帰る",
+            "reading": "かえる",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "回家；回去",
+            "mnemonic": "太陽下山，沿著路回到溫暖的家。",
+            "example": {
+              "jp": "家に帰る。",
+              "zh": "回家。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 310,
+                "cy": 80,
+                "d": 46,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 125,
+                "x2": 120,
+                "y2": 75,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 75,
+                "x2": 175,
+                "y2": 125,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 125,
+                "w": 90,
+                "h": 80,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 108,
+                "y": 160,
+                "w": 26,
+                "h": 45,
+                "color": "#d97706",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 295,
+                "y1": 175,
+                "x2": 180,
+                "y2": 175,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 140,
+                "d": 26,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 105,
+                "text": "家",
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 245,
+                "y": 218,
+                "text": "回家啦",
+                "size": 18,
+                "color": "#2563eb"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "帰る",
           "group": "0",

@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { highlightSegments, sentenceParts } from './highlight.js'
+import { FORM_IDS } from '../dict/forms.js'
 
 const withoutHighlight = (segments) =>
   segments.filter((segment) => !segment.highlight).map((segment) => segment.text).join('')
@@ -95,7 +96,9 @@ describe('vol/ sentences contain the form word', () => {
       const raw = JSON.parse(fs.readFileSync(path.join(volDir, file), 'utf8'))
       const payload = raw[`lesson_${file.match(/\d+/)[0]}`]
       for (const verb of payload.vols) {
-        for (const [formId, data] of Object.entries(verb)) {
+        for (const formId of FORM_IDS) {
+          const data = verb[formId]
+          if (!data) continue
           forms += 1
           if (data.error_usage === true) {
             expect(data.sentence ?? [], `${file} ${formId} ${data.vol}`).toEqual([])

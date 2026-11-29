@@ -2,6 +2,103 @@
   "lesson_19": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_112",
+            "word": "登る",
+            "reading": "のぼる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "登；爬（山）",
+            "mnemonic": "沿著山坡一路向上，登頂插旗",
+            "example": {
+              "jp": "山に登る。",
+              "zh": "爬山。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 210,
+                "x2": 200,
+                "y2": 70,
+                "color": "#16a34a"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 70,
+                "x2": 335,
+                "y2": 210,
+                "color": "#16a34a"
+              },
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 210,
+                "x2": 335,
+                "y2": 210,
+                "color": "#16a34a"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 70,
+                "x2": 200,
+                "y2": 42,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 200,
+                "y": 42,
+                "w": 28,
+                "h": 18,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 95,
+                "y1": 195,
+                "x2": 145,
+                "y2": 142,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 152,
+                "y1": 135,
+                "x2": 188,
+                "y2": 96,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "爬上山頂",
+                "x": 295,
+                "y": 95,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "登る＝攀登",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "登る",
           "group": "1",
@@ -379,6 +476,89 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_113",
+            "word": "泊まる",
+            "reading": "とまる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "住；住宿（飯店）",
+            "mnemonic": "夜晚月亮出來了，在飯店過夜住宿",
+            "example": {
+              "jp": "ホテルに泊まる。",
+              "zh": "住飯店。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 80,
+                "y": 80,
+                "w": 165,
+                "h": 135,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 105,
+                "y": 145,
+                "w": 115,
+                "h": 42,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 105,
+                "y": 128,
+                "w": 32,
+                "h": 17,
+                "color": "#1e293b",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 300,
+                "cy": 90,
+                "d": 40,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "text": "HOTEL",
+                "x": 162,
+                "y": 102,
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "過夜Zzz",
+                "x": 300,
+                "y": 145,
+                "size": 16,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "text": "泊まる＝住宿",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "泊まる",
           "group": "1",
@@ -756,6 +936,97 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_114",
+            "word": "掃除する",
+            "reading": "そうじする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "打掃；清掃",
+            "mnemonic": "拿掃把左右揮動，把地板灰塵掃乾淨",
+            "example": {
+              "jp": "部屋を掃除する。",
+              "zh": "打掃房間。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 205,
+                "x2": 340,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 185,
+                "y1": 65,
+                "x2": 145,
+                "y2": 165,
+                "color": "#d97706"
+              },
+              {
+                "type": "rect",
+                "x": 115,
+                "y": 165,
+                "w": 60,
+                "h": 35,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 235,
+                "cy": 192,
+                "d": 14,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 265,
+                "cy": 188,
+                "d": 12,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 182,
+                "y1": 175,
+                "x2": 295,
+                "y2": 175,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "掃走灰塵",
+                "x": 265,
+                "y": 95,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "掃除する＝打掃",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "掃除する",
           "group": "3",
@@ -1133,6 +1404,113 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_115",
+            "word": "洗濯する",
+            "reading": "せんたくする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "洗衣服；洗衣",
+            "mnemonic": "衣服丟進滾筒洗衣機，轉一轉洗香香",
+            "example": {
+              "jp": "服を洗濯する。",
+              "zh": "洗衣服。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 80,
+                "w": 115,
+                "h": 130,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 132,
+                "cy": 155,
+                "d": 68,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    112,
+                    155
+                  ],
+                  [
+                    132,
+                    138
+                  ],
+                  [
+                    152,
+                    155
+                  ],
+                  [
+                    132,
+                    172
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "line",
+                "x1": 235,
+                "y1": 85,
+                "x2": 335,
+                "y2": 85,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 255,
+                "y": 105,
+                "w": 60,
+                "h": 75,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 198,
+                "y1": 145,
+                "x2": 248,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "滾筒洗衣",
+                "x": 132,
+                "y": 58,
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "洗濯する＝洗衣",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "洗濯する",
           "group": "3",
@@ -1510,6 +1888,118 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_116",
+            "word": "練習する",
+            "reading": "れんしゅうする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "練習",
+            "mnemonic": "一遍、兩遍、三遍不斷反覆，就是練習",
+            "example": {
+              "jp": "毎日練習する。",
+              "zh": "每天練習。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 110,
+                "w": 110,
+                "h": 75,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    135,
+                    100
+                  ],
+                  [
+                    200,
+                    62
+                  ],
+                  [
+                    265,
+                    100
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 255,
+                "y1": 92,
+                "x2": 270,
+                "y2": 108,
+                "color": "#2563eb"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    265,
+                    195
+                  ],
+                  [
+                    200,
+                    222
+                  ],
+                  [
+                    135,
+                    195
+                  ]
+                ],
+                "color": "#16a34a"
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 200,
+                "x2": 130,
+                "y2": 185,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "text": "反覆做",
+                "x": 200,
+                "y": 148,
+                "size": 18,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "1→2→3次",
+                "x": 200,
+                "y": 52,
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "練習する＝練習",
+                "x": 200,
+                "y": 248,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "練習する",
           "group": "3",
@@ -1887,6 +2377,86 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_117",
+            "word": "なる",
+            "reading": "なる",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "成為；變成",
+            "mnemonic": "小種子長大變成大樹，表示狀態轉變",
+            "example": {
+              "jp": "医者になる。",
+              "zh": "成為醫生。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 150,
+                "d": 36,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 132,
+                "x2": 95,
+                "y2": 110,
+                "color": "#16a34a"
+              },
+              {
+                "type": "arrow",
+                "x1": 135,
+                "y1": 145,
+                "x2": 225,
+                "y2": 145,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 278,
+                "y": 155,
+                "w": 24,
+                "h": 55,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 290,
+                "cy": 115,
+                "d": 80,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "text": "從A變B",
+                "x": 180,
+                "y": 115,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "なる＝成為・變成",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "なる",
           "group": "1",

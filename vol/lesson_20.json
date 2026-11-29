@@ -2,6 +2,88 @@
   "lesson_20": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_118",
+            "word": "要る",
+            "reading": "いる",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "要；需要",
+            "mnemonic": "出國拉行李箱，這張簽證非要不可",
+            "example": {
+              "jp": "ビザが要る。",
+              "zh": "需要簽證。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 105,
+                "w": 95,
+                "h": 105,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 122,
+                "cy": 145,
+                "d": 34,
+                "color": "#dc2626",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 115,
+                "w": 95,
+                "h": 85,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 95,
+                "w": 35,
+                "h": 20,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 178,
+                "y1": 155,
+                "x2": 228,
+                "y2": 155,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "出國必備！",
+                "x": 122,
+                "y": 72,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "要る＝需要",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "要る",
           "group": "0",
@@ -315,6 +397,104 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_119",
+            "word": "調べる",
+            "reading": "しらべる",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "調查；查；查閱",
+            "mnemonic": "拿起放大鏡對著書本細查資料",
+            "example": {
+              "jp": "時間を調べる。",
+              "zh": "查時間。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 90,
+                "y": 80,
+                "w": 125,
+                "h": 130,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 110,
+                "x2": 195,
+                "y2": 110,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 140,
+                "x2": 195,
+                "y2": 140,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 170,
+                "x2": 195,
+                "y2": 170,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 135,
+                "d": 64,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 270,
+                "y1": 158,
+                "x2": 315,
+                "y2": 205,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 210,
+                "y1": 135,
+                "x2": 185,
+                "y2": 135,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "放大細看",
+                "x": 280,
+                "y": 75,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "調べる＝調查",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "調べる",
           "group": "2",
@@ -692,6 +872,94 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_120",
+            "word": "直す",
+            "reading": "なおす",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "修理；改正；修改",
+            "mnemonic": "把壞掉的鐘或寫錯的字改直修好",
+            "example": {
+              "jp": "時計を直す。",
+              "zh": "修理手錶。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 135,
+                "d": 62,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 90,
+                "y1": 120,
+                "x2": 120,
+                "y2": 150,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 150,
+                "y1": 135,
+                "x2": 245,
+                "y2": 135,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 135,
+                "d": 62,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 295,
+                "y1": 135,
+                "x2": 295,
+                "y2": 112,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 295,
+                "y1": 135,
+                "x2": 315,
+                "y2": 135,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "text": "壞了→修好",
+                "x": 200,
+                "y": 72,
+                "size": 17,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "直す＝修理・改正",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "直す",
           "group": "1",
@@ -1069,6 +1337,97 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_121",
+            "word": "修理する",
+            "reading": "しゅうりする",
+            "pitch": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "meaning": "修理",
+            "mnemonic": "拿出大扳手鎖緊螺絲，修好故障機器",
+            "example": {
+              "jp": "車を修理する。",
+              "zh": "修車。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 80,
+                "y": 125,
+                "w": 145,
+                "h": 65,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 112,
+                "cy": 195,
+                "d": 30,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 195,
+                "cy": 195,
+                "d": 30,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 260,
+                "y1": 85,
+                "x2": 325,
+                "y2": 165,
+                "color": "#d97706"
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 80,
+                "d": 28,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 265,
+                "y1": 125,
+                "x2": 225,
+                "y2": 140,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "用扳手修車",
+                "x": 150,
+                "y": 75,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "修理する＝修理",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "修理する",
           "group": "3",
@@ -1446,6 +1805,110 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_122",
+            "word": "電話する",
+            "reading": "でんわする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "打電話",
+            "mnemonic": "拿起手機撥過去，鈴鈴鈴通話連線",
+            "example": {
+              "jp": "友達に電話する。",
+              "zh": "打電話給朋友。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 95,
+                "w": 60,
+                "h": 105,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 95,
+                "w": 60,
+                "h": 105,
+                "color": "#1e293b",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    155,
+                    115
+                  ],
+                  [
+                    180,
+                    145
+                  ],
+                  [
+                    155,
+                    175
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    245,
+                    115
+                  ],
+                  [
+                    220,
+                    145
+                  ],
+                  [
+                    245,
+                    175
+                  ]
+                ],
+                "color": "#16a34a"
+              },
+              {
+                "type": "arrow",
+                "x1": 170,
+                "y1": 145,
+                "x2": 230,
+                "y2": 145,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "text": "鈴鈴鈴♪",
+                "x": 200,
+                "y": 75,
+                "size": 17,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "text": "電話する＝打電話",
+                "x": 200,
+                "y": 245,
+                "size": 18,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "電話する",
           "group": "3",

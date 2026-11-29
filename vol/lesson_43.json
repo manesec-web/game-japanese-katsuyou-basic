@@ -2,6 +2,120 @@
   "lesson_43": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_336",
+            "word": "増える",
+            "reading": "ふえる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "增加；數量變多",
+            "mnemonic": "原本只有一顆，不斷倍增變成一大堆",
+            "example": {
+              "jp": "町の人口が増える。",
+              "zh": "鎮上人口增加。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 100,
+                "w": 80,
+                "h": 105,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 90,
+                "cy": 152,
+                "d": 26,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 142,
+                "y1": 152,
+                "x2": 198,
+                "y2": 152,
+                "color": "#16a34a"
+              },
+              {
+                "type": "rect",
+                "x": 210,
+                "y": 80,
+                "w": 135,
+                "h": 145,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 248,
+                "cy": 122,
+                "d": 24,
+                "color": "#16a34a",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 122,
+                "d": 24,
+                "color": "#16a34a",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 248,
+                "cy": 178,
+                "d": 24,
+                "color": "#16a34a",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 178,
+                "d": 24,
+                "color": "#16a34a",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 90,
+                "y": 75,
+                "size": 16,
+                "text": "1個",
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 170,
+                "y": 128,
+                "size": 16,
+                "text": "+++",
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 278,
+                "y": 56,
+                "size": 18,
+                "text": "變多了！",
+                "color": "#16a34a"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "増える",
           "group": "2",
@@ -331,6 +445,98 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_337",
+            "word": "減る",
+            "reading": "へる",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "減少；變少",
+            "mnemonic": "原本滿滿四塊方塊，越用越少只剩一塊",
+            "example": {
+              "jp": "輸出が大きく減る。",
+              "zh": "出口大幅減少。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 85,
+                "w": 65,
+                "h": 28,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 118,
+                "w": 65,
+                "h": 28,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 151,
+                "w": 65,
+                "h": 28,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 184,
+                "w": 65,
+                "h": 28,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 150,
+                "y1": 145,
+                "x2": 235,
+                "y2": 180,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 255,
+                "y": 184,
+                "w": 65,
+                "h": 28,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 195,
+                "y": 120,
+                "size": 18,
+                "text": "4 → 1",
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 288,
+                "y": 235,
+                "size": 16,
+                "text": "數量變少",
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "減る",
           "group": "0",
@@ -660,6 +866,105 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_338",
+            "word": "上がる",
+            "reading": "あがる",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "上漲；上升；提高",
+            "mnemonic": "價格順著階梯一路往上爬，數字越升越高",
+            "example": {
+              "jp": "野菜の値段が上がる。",
+              "zh": "蔬菜價格上漲。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 55,
+                "x2": 75,
+                "y2": 225,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 225,
+                "x2": 335,
+                "y2": 225,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 100,
+                "y": 185,
+                "w": 45,
+                "h": 40,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 165,
+                "y": 145,
+                "w": 45,
+                "h": 80,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 230,
+                "y": 95,
+                "w": 45,
+                "h": 130,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 110,
+                "y1": 170,
+                "x2": 275,
+                "y2": 68,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 122,
+                "y": 248,
+                "size": 14,
+                "text": "¥100",
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 252,
+                "y": 248,
+                "size": 14,
+                "text": "¥300",
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 175,
+                "y": 62,
+                "size": 18,
+                "text": "價格上漲！",
+                "color": "#dc2626"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "上がる",
           "group": "1",
@@ -1021,6 +1326,105 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_339",
+            "word": "下がる",
+            "reading": "さがる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "下降；下跌；降低",
+            "mnemonic": "曲線從高處一路滑落，數字不斷往下掉",
+            "example": {
+              "jp": "物の値段が下がる。",
+              "zh": "物品價格下降。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 55,
+                "x2": 75,
+                "y2": 225,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 225,
+                "x2": 335,
+                "y2": 225,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 100,
+                "y": 95,
+                "w": 45,
+                "h": 130,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "rect",
+                "x": 165,
+                "y": 145,
+                "w": 45,
+                "h": 80,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 230,
+                "y": 185,
+                "w": 45,
+                "h": 40,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 120,
+                "y1": 72,
+                "x2": 275,
+                "y2": 168,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 122,
+                "y": 248,
+                "size": 15,
+                "text": "高",
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 252,
+                "y": 248,
+                "size": 15,
+                "text": "低",
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 265,
+                "y": 75,
+                "size": 18,
+                "text": "價格下跌",
+                "color": "#2563eb"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "下がる",
           "group": "1",
@@ -1382,6 +1786,124 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_340",
+            "word": "切れる",
+            "reading": "きれる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "斷掉；折斷；耗盡",
+            "mnemonic": "緊繃的繩子受不了拉力，啪一聲從中間斷開",
+            "example": {
+              "jp": "古いひもが切れる。",
+              "zh": "舊繩子斷了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 95,
+                "w": 22,
+                "h": 120,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 328,
+                "y": 95,
+                "w": 22,
+                "h": 120,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    72,
+                    140
+                  ],
+                  [
+                    135,
+                    145
+                  ],
+                  [
+                    175,
+                    165
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    328,
+                    140
+                  ],
+                  [
+                    265,
+                    145
+                  ],
+                  [
+                    225,
+                    165
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "line",
+                "x1": 190,
+                "y1": 115,
+                "x2": 210,
+                "y2": 135,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 210,
+                "y1": 115,
+                "x2": 190,
+                "y2": 135,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 120,
+                "y1": 195,
+                "x2": 78,
+                "y2": 195,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 280,
+                "y1": 195,
+                "x2": 322,
+                "y2": 195,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 75,
+                "size": 18,
+                "text": "啪！斷掉了",
+                "color": "#dc2626"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "切れる",
           "group": "2",
@@ -1711,6 +2233,104 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_341",
+            "word": "とれる",
+            "reading": "とれる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "掉下來；脫落；鬆開",
+            "mnemonic": "大衣上的鈕扣線鬆了，咕嚕一聲脫落下來",
+            "example": {
+              "jp": "ボタンがとれる。",
+              "zh": "鈕扣掉了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 115,
+                "y": 55,
+                "w": 135,
+                "h": 180,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 182,
+                "y1": 55,
+                "x2": 182,
+                "y2": 235,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 165,
+                "cy": 95,
+                "d": 16,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 165,
+                "cy": 140,
+                "d": 16,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 165,
+                "cy": 185,
+                "d": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    175,
+                    188
+                  ],
+                  [
+                    230,
+                    195
+                  ],
+                  [
+                    270,
+                    225
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 285,
+                "cy": 232,
+                "d": 20,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 145,
+                "size": 18,
+                "text": "鈕扣脫落",
+                "color": "#dc2626"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "とれる",
           "group": "2",
@@ -2040,6 +2660,96 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_342",
+            "word": "落ちる",
+            "reading": "おちる",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "掉落；落下",
+            "mnemonic": "架子上的箱子滑出邊緣，直直往下掉到地上",
+            "example": {
+              "jp": "荷物が落ちる。",
+              "zh": "行李掉落。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 85,
+                "w": 150,
+                "h": 18,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 240,
+                "x2": 345,
+                "y2": 240,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 215,
+                "y": 140,
+                "w": 52,
+                "h": 46,
+                "color": "#d97706",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 241,
+                "y1": 85,
+                "x2": 241,
+                "y2": 132,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 241,
+                "y1": 194,
+                "x2": 241,
+                "y2": 232,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 202,
+                "y1": 120,
+                "x2": 202,
+                "y2": 155,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 280,
+                "y1": 120,
+                "x2": 280,
+                "y2": 155,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 165,
+                "size": 18,
+                "text": "往下掉落！",
+                "color": "#dc2626"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "落ちる",
           "group": "2",
@@ -2369,6 +3079,95 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_343",
+            "word": "なくなる",
+            "reading": "なくなる",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "沒有了；用完；消失",
+            "mnemonic": "油表指針歸零到底，箱子裡一滴都不剩",
+            "example": {
+              "jp": "ガソリンがなくなる。",
+              "zh": "汽油用完了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 140,
+                "cy": 145,
+                "d": 110,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 140,
+                "y1": 165,
+                "x2": 102,
+                "y2": 125,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 96,
+                "y": 105,
+                "size": 16,
+                "text": "E",
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 184,
+                "y": 105,
+                "size": 16,
+                "text": "F",
+                "color": "#16a34a"
+              },
+              {
+                "type": "rect",
+                "x": 245,
+                "y": 100,
+                "w": 80,
+                "h": 105,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 250,
+                "y1": 195,
+                "x2": 320,
+                "y2": 195,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 70,
+                "size": 18,
+                "text": "空空如也",
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 230,
+                "size": 16,
+                "text": "用完了",
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "なくなる",
           "group": "1",

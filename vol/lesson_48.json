@@ -2,6 +2,95 @@
   "lesson_48": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_370",
+            "word": "降ろす",
+            "reading": "おろす",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "放下；卸下；讓下車",
+            "mnemonic": "「降」下高處，把貨車上的行李往下卸下來",
+            "example": {
+              "jp": "ここで荷物を降ろす。",
+              "zh": "在這裡卸下行李。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 60,
+                "y": 95,
+                "w": 120,
+                "h": 75,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 185,
+                "d": 26,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 200,
+                "x2": 355,
+                "y2": 200,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 225,
+                "y": 145,
+                "w": 55,
+                "h": 45,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 105,
+                "x2": 252,
+                "y2": 138,
+                "color": "#dc2626"
+              },
+              {
+                "type": "arrow",
+                "x1": 310,
+                "y1": 100,
+                "x2": 310,
+                "y2": 185,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 65,
+                "text": "高→低卸下",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "降ろす＝卸下／放下",
+                "size": 17,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "降ろす",
           "group": "1",
@@ -379,6 +468,99 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_371",
+            "word": "届ける",
+            "reading": "とどける",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "送到；送達；遞交",
+            "mnemonic": "宅配員把包裹親手「送達」到收件人家門口",
+            "example": {
+              "jp": "明日この荷物を届ける。",
+              "zh": "明天送達這件行李。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 125,
+                "w": 55,
+                "h": 50,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 105,
+                "w": 80,
+                "h": 85,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    255,
+                    105
+                  ],
+                  [
+                    305,
+                    65
+                  ],
+                  [
+                    355,
+                    105
+                  ]
+                ],
+                "color": "#16a34a"
+              },
+              {
+                "type": "arrow",
+                "x1": 130,
+                "y1": 150,
+                "x2": 255,
+                "y2": 150,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 192,
+                "cy": 115,
+                "d": 24,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 192,
+                "y": 68,
+                "text": "宅配送達",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "届ける＝送到／遞交",
+                "size": 17,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "届ける",
           "group": "2",
@@ -756,6 +938,108 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_372",
+            "word": "世話をする",
+            "reading": "せわをする",
+            "pitch": [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "meaning": "照顧；照料；關照",
+            "mnemonic": "拿著水壺細心澆花，用心「照料」花草或家人",
+            "example": {
+              "jp": "毎日花の世話をする。",
+              "zh": "每天照顧花草。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 225,
+                "y": 160,
+                "w": 50,
+                "h": 45,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 250,
+                "y1": 160,
+                "x2": 250,
+                "y2": 105,
+                "color": "#16a34a"
+              },
+              {
+                "type": "circle",
+                "cx": 250,
+                "cy": 90,
+                "d": 34,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 85,
+                "y": 95,
+                "w": 55,
+                "h": 42,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 140,
+                "y1": 115,
+                "x2": 185,
+                "y2": 95,
+                "color": "#2563eb"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    190,
+                    100
+                  ],
+                  [
+                    215,
+                    115
+                  ],
+                  [
+                    230,
+                    145
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 130,
+                "y": 62,
+                "text": "細心照料",
+                "size": 16,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "世話をする＝照顧",
+                "size": 17,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "世話をする",
           "group": "3",
@@ -1133,6 +1417,113 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_373",
+            "word": "楽しむ",
+            "reading": "たのしむ",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "享受；以…為樂",
+            "mnemonic": "「楽」字像大鼓與鈴鐺，聽著音符開心「享受」",
+            "example": {
+              "jp": "休日に音楽を楽しむ。",
+              "zh": "假日享受音樂。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 125,
+                "cy": 140,
+                "d": 64,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    108,
+                    145
+                  ],
+                  [
+                    125,
+                    162
+                  ],
+                  [
+                    142,
+                    145
+                  ]
+                ],
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 235,
+                "cy": 160,
+                "d": 20,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 245,
+                "y1": 160,
+                "x2": 245,
+                "y2": 95,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 145,
+                "d": 20,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 305,
+                "y1": 145,
+                "x2": 305,
+                "y2": 80,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 245,
+                "y1": 95,
+                "x2": 305,
+                "y2": 80,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 58,
+                "text": "開心享受",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "楽しむ＝享受",
+                "size": 17,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "楽しむ",
           "group": "1",
@@ -1510,6 +1901,97 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_374",
+            "word": "下ろす",
+            "reading": "おろす",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "提取存款；拿下",
+            "mnemonic": "從銀行帳戶「下」載現金，把存款提領出來",
+            "example": {
+              "jp": "銀行でお金を下ろす。",
+              "zh": "在銀行提款。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 85,
+                "y": 75,
+                "w": 120,
+                "h": 135,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 105,
+                "y": 92,
+                "w": 80,
+                "h": 45,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 165,
+                "x2": 175,
+                "y2": 165,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 245,
+                "y": 145,
+                "w": 75,
+                "h": 42,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 185,
+                "y1": 165,
+                "x2": 240,
+                "y2": 165,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 145,
+                "y": 114,
+                "text": "ATM",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 282,
+                "y": 115,
+                "text": "¥ 提款",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "下ろす＝提取存款",
+                "size": 17,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "下ろす",
           "group": "1",
@@ -1887,6 +2369,86 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_375",
+            "word": "出す",
+            "reading": "だす",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "拿出；寄出；發出",
+            "mnemonic": "用手把信或垃圾從裡面往外推「出」去",
+            "example": {
+              "jp": "寝る前にゴミを出す。",
+              "zh": "睡前把垃圾拿出去。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 95,
+                "w": 120,
+                "h": 115,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 155,
+                "d": 40,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 155,
+                "x2": 265,
+                "y2": 155,
+                "color": "#dc2626"
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 165,
+                "d": 44,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 220,
+                "y": 95,
+                "text": "由內拿出",
+                "size": 16,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 165,
+                "text": "外",
+                "size": 16,
+                "color": "#16a34a"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "出す＝拿出／寄出",
+                "size": 17,
+                "color": "#1e293b"
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "出す",
           "group": "1",

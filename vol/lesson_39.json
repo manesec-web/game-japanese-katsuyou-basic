@@ -2,6 +2,82 @@
   "lesson_39": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_305",
+            "word": "答える",
+            "reading": "こたえる",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "回答；作答；答覆",
+            "mnemonic": "左邊發問「？」，右邊開口回答「はい！」。",
+            "example": {
+              "jp": "質問にすぐ答える。",
+              "zh": "馬上回答問題。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 60,
+                "y": 85,
+                "w": 110,
+                "h": 75,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 122,
+                "text": "質問？",
+                "color": "#2563eb",
+                "size": 17
+              },
+              {
+                "type": "arrow",
+                "x1": 180,
+                "y1": 122,
+                "x2": 225,
+                "y2": 122,
+                "color": "#16a34a",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 85,
+                "w": 110,
+                "h": 75,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 290,
+                "y": 122,
+                "text": "はい！",
+                "color": "#16a34a",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 215,
+                "text": "答える (回答)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "答える",
           "group": "2",
@@ -379,6 +455,99 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_306",
+            "word": "倒れる",
+            "reading": "たおれる",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "倒塌；倒下；病倒",
+            "mnemonic": "直立的柱子突然傾斜，砰一聲倒在地上。",
+            "example": {
+              "jp": "地震で木が倒れる。",
+              "zh": "地震讓樹倒下。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 100,
+                "y": 85,
+                "w": 36,
+                "h": 140,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    148,
+                    95
+                  ],
+                  [
+                    205,
+                    115
+                  ],
+                  [
+                    248,
+                    175
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "arrow",
+                "x1": 230,
+                "y1": 145,
+                "x2": 252,
+                "y2": 182,
+                "color": "#dc2626"
+              },
+              {
+                "type": "rect",
+                "x": 185,
+                "y": 189,
+                "w": 140,
+                "h": 36,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 118,
+                "y": 65,
+                "text": "原本直立",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "倒れる (倒下)",
+                "color": "#dc2626",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "倒れる",
           "group": "2",
@@ -756,6 +925,112 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_307",
+            "word": "焼ける",
+            "reading": "やける",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "烤；燒；燒毀",
+            "mnemonic": "火苗在底下加熱，麵包自動烤成金黃色。",
+            "example": {
+              "jp": "パンがよく焼ける。",
+              "zh": "麵包烤得很好。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 120,
+                "y": 85,
+                "w": 160,
+                "h": 75,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    135,
+                    220
+                  ],
+                  [
+                    155,
+                    185
+                  ],
+                  [
+                    175,
+                    220
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    180,
+                    220
+                  ],
+                  [
+                    200,
+                    180
+                  ],
+                  [
+                    220,
+                    220
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    225,
+                    220
+                  ],
+                  [
+                    245,
+                    185
+                  ],
+                  [
+                    265,
+                    220
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 122,
+                "text": "麵包烤好",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "焼ける (烤熟)",
+                "color": "#dc2626",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "焼ける",
           "group": "2",
@@ -1085,6 +1360,81 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_308",
+            "word": "通る",
+            "reading": "とおる",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "通過；經過；走（路）",
+            "mnemonic": "沿著兩條線畫出的馬路，筆直通過前進。",
+            "example": {
+              "jp": "この道を通る。",
+              "zh": "走這條路。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 100,
+                "x2": 350,
+                "y2": 100,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 190,
+                "x2": 350,
+                "y2": 190,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 75,
+                "y1": 145,
+                "x2": 325,
+                "y2": 145,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 145,
+                "cy": 145,
+                "d": 26,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 72,
+                "text": "道路",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 232,
+                "text": "通る (通過・走)",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "通る",
           "group": "1",
@@ -1462,6 +1812,108 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_309",
+            "word": "死ぬ",
+            "reading": "しぬ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "死；死亡；枯萎",
+            "mnemonic": "花瓣低垂掉落，生命走到終點。",
+            "example": {
+              "jp": "金魚が死ぬ。",
+              "zh": "金魚死了。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 95,
+                "y": 100,
+                "w": 60,
+                "h": 95,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 170,
+                "y1": 148,
+                "x2": 225,
+                "y2": 148,
+                "color": "#94a3b8",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    265,
+                    225
+                  ],
+                  [
+                    275,
+                    175
+                  ],
+                  [
+                    310,
+                    185
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "line",
+                "x1": 295,
+                "y1": 170,
+                "x2": 325,
+                "y2": 200,
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "line",
+                "x1": 325,
+                "y1": 170,
+                "x2": 295,
+                "y2": 200,
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "text",
+                "x": 125,
+                "y": 148,
+                "text": "生氣",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "死ぬ (死亡・枯萎)",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "死ぬ",
           "group": "1",
@@ -1839,6 +2291,99 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_310",
+            "word": "びっくりする",
+            "reading": "びっくりする",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "吃驚；嚇一跳；驚訝",
+            "mnemonic": "突然一聲巨響，人嚇得整個人彈跳起來！",
+            "example": {
+              "jp": "大きな音にびっくりする。",
+              "zh": "被大聲響嚇一跳。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 185,
+                "cy": 115,
+                "d": 42,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 185,
+                "y1": 136,
+                "x2": 185,
+                "y2": 195,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 135,
+                "y1": 195,
+                "x2": 135,
+                "y2": 130,
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "line",
+                "x1": 255,
+                "y1": 70,
+                "x2": 255,
+                "y2": 115,
+                "color": "#d97706",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 132,
+                "d": 10,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 288,
+                "y": 100,
+                "text": "嚇一跳!",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "びっくりする",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "びっくりする",
           "group": "3",
@@ -2200,6 +2745,99 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_311",
+            "word": "がっかりする",
+            "reading": "がっかりする",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "失望；沮喪；灰心",
+            "mnemonic": "看到考卷分數太差，整個人垂頭喪氣往下垮。",
+            "example": {
+              "jp": "点が悪くてがっかりする。",
+              "zh": "分數差而失望。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 75,
+                "w": 75,
+                "h": 95,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 112,
+                "y": 122,
+                "text": "30分",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 150,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 245,
+                "y1": 172,
+                "x2": 245,
+                "y2": 225,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 290,
+                "y1": 115,
+                "x2": 290,
+                "y2": 185,
+                "color": "#94a3b8",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "text",
+                "x": 320,
+                "y": 150,
+                "text": "沮喪",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "がっかり (失望)",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "がっかりする",
           "group": "3",
@@ -2561,6 +3199,92 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_312",
+            "word": "安心する",
+            "reading": "あんしんする",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "安心；放心；寬心",
+            "mnemonic": "聽到平安的消息，心裡的大石頭終於放下。",
+            "example": {
+              "jp": "無事で安心する。",
+              "zh": "平安無事就安心。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 220,
+                "x2": 355,
+                "y2": 220,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 150,
+                "cy": 130,
+                "d": 76,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 150,
+                "y": 130,
+                "text": "安心",
+                "color": "#16a34a",
+                "size": 19
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    225,
+                    110
+                  ],
+                  [
+                    260,
+                    145
+                  ],
+                  [
+                    305,
+                    85
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 165,
+                "text": "鬆一口氣",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "安心する (放心)",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "安心する",
           "group": "3",
@@ -2922,6 +3646,106 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_313",
+            "word": "遅刻する",
+            "reading": "ちこくする",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "遲到",
+            "mnemonic": "時鐘已經過九點了，滿頭大汗狂奔還是遲到。",
+            "example": {
+              "jp": "寝坊して遅刻する。",
+              "zh": "睡過頭而遲到。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 115,
+                "d": 70,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 115,
+                "x2": 115,
+                "y2": 90,
+                "color": "#1e293b",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 115,
+                "x2": 138,
+                "y2": 122,
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "circle",
+                "cx": 250,
+                "cy": 145,
+                "d": 28,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 250,
+                "y1": 159,
+                "x2": 235,
+                "y2": 225,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 270,
+                "y1": 165,
+                "x2": 340,
+                "y2": 165,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 170,
+                "text": "9:15 過時",
+                "color": "#dc2626",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "遅刻する (遲到)",
+                "color": "#dc2626",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "遅刻する",
           "group": "3",
@@ -3299,6 +4123,106 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_314",
+            "word": "喧嘩する",
+            "reading": "けんかする",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "吵架；打架；爭吵",
+            "mnemonic": "兩個人面對面互相大吼，中間火花四射。",
+            "example": {
+              "jp": "兄弟はよく喧嘩する。",
+              "zh": "兄弟常吵架。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 110,
+                "cy": 140,
+                "d": 32,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 156,
+                "x2": 110,
+                "y2": 225,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 290,
+                "cy": 140,
+                "d": 32,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 290,
+                "y1": 156,
+                "x2": 290,
+                "y2": 225,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 180,
+                "y1": 110,
+                "x2": 220,
+                "y2": 150,
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 220,
+                "y1": 110,
+                "x2": 180,
+                "y2": 150,
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 80,
+                "text": "火花衝突!",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "喧嘩する (吵架)",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "喧嘩する",
           "group": "3",
@@ -3676,6 +4600,111 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_315",
+            "word": "離婚する",
+            "reading": "りこんする",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "離婚",
+            "mnemonic": "紅線從中間剪斷，兩個人背對背分開走。",
+            "example": {
+              "jp": "二人は来月離婚する。",
+              "zh": "兩人下個月離婚。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 145,
+                "d": 30,
+                "color": "#2563eb"
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 160,
+                "x2": 120,
+                "y2": 225,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 280,
+                "cy": 145,
+                "d": 30,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 280,
+                "y1": 160,
+                "x2": 280,
+                "y2": 225,
+                "color": "#dc2626"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 95,
+                "x2": 200,
+                "y2": 195,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 100,
+                "y1": 110,
+                "x2": 55,
+                "y2": 110,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 300,
+                "y1": 110,
+                "x2": 345,
+                "y2": 110,
+                "color": "#dc2626"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 72,
+                "text": "分開",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "離婚する (離婚)",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "離婚する",
           "group": "3",
@@ -4053,6 +5082,96 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_316",
+            "word": "ぶつかる",
+            "reading": "ぶつかる",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "撞上；碰撞；碰上",
+            "mnemonic": "車子煞不住，筆直撞上路邊的電線桿。",
+            "example": {
+              "jp": "車が電柱にぶつかる。",
+              "zh": "車撞上電線桿。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 150,
+                "w": 110,
+                "h": 52,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 210,
+                "d": 22,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 160,
+                "cy": 210,
+                "d": 22,
+                "color": "#1e293b"
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 175,
+                "x2": 260,
+                "y2": 175,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "rect",
+                "x": 275,
+                "y": 75,
+                "w": 26,
+                "h": 150,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 245,
+                "y": 125,
+                "text": "咚！撞上",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "ぶつかる (碰撞)",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "ぶつかる",
           "group": "1",
@@ -4414,6 +5533,119 @@
         }
       },
       {
+        "drawing": [
+          {
+            "id": "v_317",
+            "word": "並ぶ",
+            "reading": "ならぶ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "排隊；排列；並排",
+            "mnemonic": "大家在店門口一個接一個排成整齊一列。",
+            "example": {
+              "jp": "店の前に人が並ぶ。",
+              "zh": "店前有人排隊。"
+            },
+            "canvas": {
+              "width": 400,
+              "height": 300
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 100,
+                "w": 75,
+                "h": 125,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 210,
+                "cy": 145,
+                "d": 26,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 210,
+                "y1": 158,
+                "x2": 210,
+                "y2": 225,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 150,
+                "cy": 145,
+                "d": 26,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 150,
+                "y1": 158,
+                "x2": 150,
+                "y2": 225,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 90,
+                "cy": 145,
+                "d": 26,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 90,
+                "y1": 158,
+                "x2": 90,
+                "y2": 225,
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 302,
+                "y": 162,
+                "text": "店門口",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 150,
+                "y": 95,
+                "text": "1  2  3 排隊",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "並ぶ (排隊・並排)",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "dictionary-form": {
           "vol": "並ぶ",
           "group": "1",

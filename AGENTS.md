@@ -1,4 +1,4 @@
-# AGENTS.md — execution plan (revision 40, working tree)
+# AGENTS.md — execution plan (revision 41, working tree)
 
 **Product:** static Vue 3 site for Japanese verb conjugation; source in `src/`, build output `output/`, published via GitHub Pages at https://manesec-web.github.io/game-japanese-katsuyou-basic/ . **Behavior authority:** `docs/spec.md` — read its matching section before building a piece. If the spec does not cover a product behavior, stop and ask. Do not invent a rule. This file is the authoritative how-to-work contract.
 
@@ -8,7 +8,7 @@
 2. The view is thin: `.vue` files hold template and style only; behavior lives in `.js`. A Vue file calls commands and renders state.
 3. Every user-visible action is a command with `id`, `params`, `enabled`, `run`. The view and the tests call the same `dispatch(session, id, params)`; when `enabled` is false, `dispatch` returns `error` and does not call `run`.
 4. A command returns `{ ok: true, result }` or `{ ok: false, error }`. Bad params, empty data and a hash mismatch return `error`; this path must not throw an uncaught exception.
-5. Leave the JSON in `vol/` unchanged — that directory is the dictionary source. **One-time authorized exception (revision 31):** only each form's `chinese` and misleading `note` were edited; `vol`, `group`, `japanese`, `sentence` (including its Chinese translations and notes), `error_usage`, key order, lesson structure and file formatting stayed byte-equivalent, verified against the original bytes before the temporary baseline and validator were removed. This exception does **not** authorize any future edit to `vol/`.
+5. Leave the JSON in `vol/` unchanged — that directory is the dictionary source. **Authorized exceptions:** (a) **revision 31** edited each form's `chinese` and misleading `note` while keeping all other fields byte-equivalent; (b) **revision 41** prepended `"drawing": [ ... ]` (a 1-element array of 400×300 Rough.js memory whiteboard data) as the first key of each of the 386 verb objects across the 46 non-empty lessons, keeping all 15 existing form keys/values deep-equal and updating `src/data/dict-manifest.json`. Do **not** edit `vol/` outside an explicit user request.
 6. Do not add MCP, a backend, or a model call inside the site. The only third-party runtime scripts are the Google Tag Manager container and the GA4 measurement tag of revision 40 (`src/analytics/gtm.js`, IDs in `src/config/analytics.js`); do not add another without a spec entry.
 7. Do not reproduce the blue boxes in the wireframes. Follow the information architecture in `docs/spec.md` and its Look and motion section for visual design.
 8. Text outside the green phone frame is a note to the reader, not a UI control.
@@ -16,7 +16,7 @@
 
 ## History (delivered; not pending work)
 
-T1–T8 are complete. Delivered revisions: **40** Google Analytics page views via repo-config IDs (`src/config/analytics.js`); **39** dark theme; **38** reader → 變形說明 link, scroll memory, table-based 例如 decomposition; **37 / 37b / 37c** 學習 mode, 學習目錄, 變形說明, 選字, 210 generated ordered-pair explanations from real `vol/` forms, 例如 and 小提示; **36** all-form 單詞目錄 with hiragana/romaji search and red highlights; **35** reader Opus audio; **34** locked/disabled 到 chips, 翻卡練習 rename, card pill during drag; **33** download-aware loading bar; **32** single `dict/vol.bin` archive; **31** form-level Chinese gloss data. Earlier revisions 2–30 (motion, paging window, settings, scroll thumbs, title/logo, 單詞目錄, etc.) are also delivered. After revision 40, the storage keys were renamed from `katsuyou-*` to `game-japanese-katsuyou-basic-*` with a one-time migration in the adapters (legacy names kept as `LEGACY_*` constants; see `docs/architecture.md` → Storage migration); the Vite plugin names and the audio-fetch User-Agent strings were left unchanged. Details live in `docs/changelog.md`, `docs/progress.md`, `docs/roadmap.md`; do not reopen tasks without a spec change. Backlog: B1 朗讀 (done rev 35), B2 優化下載文件 (done rev 32–33), **B3 優化UI pending — needs a `docs/spec.md` entry first**.
+T1–T8 are complete. Delivered revisions: **41** 400×300 Rough.js vocabulary memory whiteboards for all 386 verbs (`vol/` `drawing` field, local `roughjs` bundle, `WordWhiteboard.vue`, `whiteboard-player.js`, `drawing.replay` command, dark chalkboard tokens); **40** Google Analytics page views via repo-config IDs (`src/config/analytics.js`); **39** dark theme; **38** reader → 變形說明 link, scroll memory, table-based 例如 decomposition; **37 / 37b / 37c** 學習 mode, 學習目錄, 變形說明, 選字, 210 generated ordered-pair explanations from real `vol/` forms, 例如 and 小提示; **36** all-form 單詞目錄 with hiragana/romaji search and red highlights; **35** reader Opus audio; **34** locked/disabled 到 chips, 翻卡練習 rename, card pill during drag; **33** download-aware loading bar; **32** single `dict/vol.bin` archive; **31** form-level Chinese gloss data. Earlier revisions 2–30 (motion, paging window, settings, scroll thumbs, title/logo, 單詞目錄, etc.) are also delivered. After revision 40, the storage keys were renamed from `katsuyou-*` to `game-japanese-katsuyou-basic-*` with a one-time migration in the adapters (legacy names kept as `LEGACY_*` constants; see `docs/architecture.md` → Storage migration); the Vite plugin names and the audio-fetch User-Agent strings were left unchanged. Details live in `docs/changelog.md`, `docs/progress.md`, `docs/roadmap.md`; do not reopen tasks without a spec change. Backlog: B1 朗讀 (done rev 35), B2 優化下載文件 (done rev 32–33), **B3 優化UI pending — needs a `docs/spec.md` entry first**.
 
 ## Current feature: Google Analytics (revision 40)
 
@@ -54,7 +54,7 @@ output/                   build output, NOT committed; output/dict/vol.bin + out
 ```
 No `public/` directory. `vol/` is packed into `output/dict/vol.bin` and served in dev by a Vite plugin; logo icons come from `docs/logo/` via relative `link` tags. `prebuild` runs both manifest checks, `scripts/generate-rule-content.mjs` and `scripts/fetch-audio.mjs`, so a build needs release network access (GitHub release assets are not CORS-fetchable; the 46 bins are downloaded and sha256-verified at build time, then shipped same-origin).
 
-## Commands (24 ids; all via `dispatch`)
+## Commands (25 ids; all via `dispatch`)
 
 | id | Effect |
 |---|---|
@@ -78,6 +78,7 @@ No `public/` directory. `vol/` is packed into `output/dict/vol.bin` and served i
 | `rule.openFromReader` | Reader's 變形原理: `params.to`, optional `scrollTop`; 從 = 預設顯示形式, 例如 = current verb |
 | `rule.rememberScroll` | Record 變形說明 `scrollTop` before opening 選字 |
 | `theme.toggle` | Flip theme, mark it a user choice, store under `game-japanese-katsuyou-basic-theme` |
+| `drawing.replay` | Increment `session.drawing.replay` to animate-redraw the current reader word's whiteboard |
 
 Screens: `loading`, `home`, `picker`, `reader`, `toc`, `card`, `quiz`, `settings`, `learn`, `rule`, `example`. `picker` and `settings` use `session.mode`: `dict` / `card` / `quiz`. Saved choices live under `localStorage` key `game-japanese-katsuyou-basic-settings` (details in `docs/spec.md` → Saved settings); the theme choice uses `game-japanese-katsuyou-basic-theme`.
 

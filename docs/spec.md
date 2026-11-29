@@ -13,6 +13,19 @@ Each file has this shape:
   "lesson_15": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_001",
+            "word": "立つ",
+            "reading": "たつ",
+            "pitch": [1, 0],
+            "meaning": "站; 站立",
+            "mnemonic": "……",
+            "example": { "jp": "……", "zh": "……" },
+            "canvas": { "width": 400, "height": 300 },
+            "steps": [ ... ]
+          }
+        ],
         "dictionary-form": {
           "vol": "立つ",
           "group": "1",
@@ -30,7 +43,7 @@ Each file has this shape:
 }
 ```
 
-A verb object has exactly these 15 keys, in this order:
+Each verb object starts with `"drawing"` (a 1-element array holding that verb's 400×300 Rough.js memory whiteboard data — meaning, mnemonic, pitch, example, canvas and 6–12 drawing steps — keyed to that verb's lesson gloss rather than its conjugations), followed by these exact 15 form keys, in this order:
 
 | id | On-screen name |
 |---|---|
@@ -131,7 +144,7 @@ Each mode remembers its own lessons and form choices under the `localStorage` ke
 
 ### Dictionary reader
 
-Top: back (to the picker), the title `字典`, a 目錄 button, and a settings gear; the two icon buttons sit at the right edge in that order, 目錄 first, then the gear. The body draws the forms selected in 選擇顯示的類型, with the 預設顯示形式 first and the remaining drawn forms in the canonical order of the table above; 跳過錯誤的單詞 also leaves out `error_usage` forms. With the default settings all 15 are drawn. Each drawn form block shows:
+Top: back (to the picker), the title `字典`, a 目錄 button, and a settings gear; the two icon buttons sit at the right edge in that order, 目錄 first, then the gear. At the very top of each word page — above the first drawn form block — sits a 400×300 Rough.js memory whiteboard illustrating that verb's meaning (not its conjugations), with only an icon-only replay button (`RotateCcw`, `aria-label="重播"`, no text) in its bottom-right corner that runs `drawing.replay` to redraw the steps sequentially. The whiteboard adapts to dark mode as a dark chalkboard via CSS tokens, draws statically on non-current paging-window neighbours, and renders all steps immediately under `prefers-reduced-motion: reduce`. The body below it draws the forms selected in 選擇顯示的類型, with the 預設顯示形式 first and the remaining drawn forms in the canonical order of the table above; 跳過錯誤的單詞 also leaves out `error_usage` forms. With the default settings all 15 are drawn. Each drawn form block shows:
 
 - A small heading with the form name, for example `辭書形` or `ます形`; every block has one. On the same row, to the right of every form except the 預設顯示形式, a `變形原理` button uses the same type as the heading and greys on hover. A press runs `rule.openFromReader`: 變形說明 with 從 = the reader's 預設顯示形式, 到 = that form, 例如 preselected to the word on screen; back returns to the reader at the same scroll position. The 預設顯示形式 block carries a `分享` button in that same spot instead; a press copies the current word's deep-link URL (see URL deep links) and the button briefly reads `已分享`.
 - The word `vol`, centred. When readings are on, apply the ruby rules below so `japanese` sits on the kanji. When the form carries `error_usage`, the word takes the error colour and its base text is struck through twice — two lines in that same error colour, across the kanji and the kana — while the reading above it keeps the colour and is not struck; the strike never changes the colour. With 跳過錯誤的單詞 on, such forms are not drawn at all.
