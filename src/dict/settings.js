@@ -18,6 +18,8 @@ export function makeDefaults() {
       showReading: true,
       // 跳過錯誤的單詞: hide the error_usage forms in the reader.
       skipErrorUsage: false,
+      // 隱藏動畫: hide the 400x300 Rough.js memory whiteboard in the reader.
+      hideAnimation: false,
     },
     card: {
       lessons: [],
@@ -53,6 +55,7 @@ const SCHEMA = {
     displayForms: 'forms',
     showReading: 'boolean',
     skipErrorUsage: 'boolean',
+    hideAnimation: 'boolean',
   },
   card: {
     lessons: 'lessons',

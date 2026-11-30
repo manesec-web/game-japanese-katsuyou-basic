@@ -4,6 +4,7 @@ import { resolveDrawing } from '../study/whiteboard.js'
 export function specs() {
   function replayable(session) {
     if (session.screen !== 'reader' || session.items.length === 0) return false
+    if (session.settings?.dict?.hideAnimation) return false
     const current = session.items[session.index]
     return Boolean(resolveDrawing(current?.verb))
   }

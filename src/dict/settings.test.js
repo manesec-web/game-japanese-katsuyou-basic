@@ -27,6 +27,7 @@ describe('settings defaults', () => {
     const settings = defaultSettings()
     expect(settings.dict.lessons).toEqual([])
     expect(settings.dict.defaultForm).toBe(MASU)
+    expect(settings.dict.hideAnimation).toBe(false)
     expect(settings.card.from).toBe(MASU)
     expect(settings.quiz.from).toBe(MASU)
     expect(settings.card.to).toEqual([DICT])
@@ -45,11 +46,12 @@ describe('settings defaults', () => {
 describe('normalizeSettings', () => {
   it('falls back per-field on invalid values and drops unknown keys', () => {
     const settings = normalizeSettings({
-      dict: { lessons: [2, 1], defaultForm: 'nope', extra: true },
+      dict: { lessons: [2, 1], defaultForm: 'nope', hideAnimation: 'yes', extra: true },
       card: { to: ['ta-form', 'ta-form'], showGroup: 'yes' },
     })
     expect(settings.dict.lessons).toEqual([1, 2])
     expect(settings.dict.defaultForm).toBe(MASU)
+    expect(settings.dict.hideAnimation).toBe(false)
     expect(settings.dict).not.toHaveProperty('extra')
     expect(settings.card.to).toEqual([DICT])
     expect(settings.card.showGroup).toBe(true)
@@ -66,12 +68,14 @@ describe('normalizeSettings', () => {
 describe('settings.patch validation', () => {
   it('accepts a known patch', () => {
     expect(validatePatch({ quiz: { autoSubmit: true } })).toEqual({ ok: true })
+    expect(validatePatch({ dict: { hideAnimation: true } })).toEqual({ ok: true })
   })
 
   it('rejects unknown sections, unknown fields and bad values', () => {
     expect(validatePatch({ nope: {} }).ok).toBe(false)
     expect(validatePatch({ dict: { nope: 1 } }).ok).toBe(false)
     expect(validatePatch({ dict: { defaultForm: 'nope' } }).ok).toBe(false)
+    expect(validatePatch({ dict: { hideAnimation: 'yes' } }).ok).toBe(false)
     expect(validatePatch({ card: { to: [MASU, MASU] } }).ok).toBe(false)
     expect(validatePatch({ dict: { lessons: [1, '2'] } }).ok).toBe(false)
     expect(validatePatch(null).ok).toBe(false)
@@ -79,6 +83,12 @@ describe('settings.patch validation', () => {
 })
 
 describe('applyPatch', () => {
+  it('applies dict.hideAnimation boolean patches', () => {
+    const on = applyPatch(defaultSettings(), { dict: { hideAnimation: true } })
+    expect(on.dict.hideAnimation).toBe(true)
+    const off = applyPatch(on, { dict: { hideAnimation: false } })
+    expect(off.dict.hideAnimation).toBe(false)
+  })
   it('removes the new source form from 到', () => {
     const settings = applyPatch(defaultSettings(), {
       card: { from: DICT },

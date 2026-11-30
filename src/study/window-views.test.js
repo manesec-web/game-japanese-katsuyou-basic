@@ -140,4 +140,12 @@ describe('readerEntries', () => {
     expect(entries[CURRENT_SLOT].drawing).toMatchObject({ word: '辞0', canvas: { width: 400, height: 300 } })
     expect(entries[CURRENT_SLOT + 1].drawing).toMatchObject({ word: '辞1' })
   })
+
+  it('omits drawings across all slots when hideAnimation is true', () => {
+    const entries = readerEntries(dictItems(3), windowSlots(3, 0, READER_WINDOW), {
+      ...settings,
+      hideAnimation: true,
+    })
+    expect(entries.every((entry) => entry.drawing === null)).toBe(true)
+  })
 })

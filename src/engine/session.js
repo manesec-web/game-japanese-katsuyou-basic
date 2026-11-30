@@ -64,6 +64,7 @@ export function createSession() {
       ruleScrollTop: null,
       readerScrollTop: null,
       readerRestore: null,
+      demoReplay: 0,
     },
   }
 }

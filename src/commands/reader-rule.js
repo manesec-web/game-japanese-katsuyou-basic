@@ -68,6 +68,7 @@ export function specs(deps = {}) {
         session.rule.ruleScrollTop = null
         session.rule.readerScrollTop = Number.isFinite(params.scrollTop) ? Math.max(0, params.scrollTop) : null
         session.rule.readerRestore = null
+        session.rule.demoReplay = 0
         session.screen = 'rule'
         return { from: session.rule.from, to: session.rule.to, example: session.rule.example, screen: session.screen }
       },

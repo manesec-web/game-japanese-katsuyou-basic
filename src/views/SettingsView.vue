@@ -242,6 +242,21 @@ function selectAllDisplayForms() {
         </div>
         <p class="row-note">跳過錯誤的詞語，例如：「始まられる」。因為「始まる」是自動詞，所以「〜を始まられる」不成立，跳過這類不成立的動詞。</p>
       </div>
+      <span class="hrule" aria-hidden="true"></span>
+      <div class="row">
+        <span class="row-label">隱藏動畫</span>
+        <button
+          class="switch"
+          :class="{ 'switch--on': settings.hideAnimation }"
+          type="button"
+          role="switch"
+          :aria-checked="settings.hideAnimation"
+          aria-label="隱藏動畫"
+          @click="toggle('hideAnimation')"
+        >
+          <span class="switch-knob"></span>
+        </button>
+      </div>
     </template>
 
     <template v-if="mode === 'card'">

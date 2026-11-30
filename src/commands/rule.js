@@ -26,6 +26,7 @@ export function specs(deps = {}) {
         session.rule.ruleScrollTop = null
         session.rule.readerScrollTop = null
         session.rule.readerRestore = null
+        session.rule.demoReplay = 0
         session.screen = 'rule'
         return { from: session.rule.from, to: session.rule.to, screen: session.screen }
       },
@@ -80,6 +81,16 @@ export function specs(deps = {}) {
           screen: session.screen,
           scrollTop: session.rule.ruleScrollTop,
         }
+      },
+    },
+    {
+      // Replay the Rough.js conjugation animation in 變形說明 → 例如.
+      id: 'rule.replayDemo',
+      params: [],
+      enabled: (session) => session.screen === 'rule' && Boolean(exampleVerb(library, session.rule.example)),
+      run: (session) => {
+        session.rule.demoReplay += 1
+        return { replay: session.rule.demoReplay }
       },
     },
   ]

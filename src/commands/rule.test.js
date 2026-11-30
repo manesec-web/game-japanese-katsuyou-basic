@@ -183,3 +183,37 @@ describe('nav.go for the 學習 screens', () => {
     expect(session.screen).toBe('learn')
   })
 })
+
+describe('rule.replayDemo', () => {
+  it('increments demoReplay when on rule with a valid example and resets on rule.open', () => {
+    const { registry, session } = onLearnSession()
+    registry.dispatch(session, 'rule.open', { to: 'dictionary-form' })
+    registry.dispatch(session, 'nav.go', { screen: 'example' })
+    registry.dispatch(session, 'rule.selectExample', { lesson: 2, index: 0 })
+
+    const r1 = registry.dispatch(session, 'rule.replayDemo', {})
+    expect(r1).toEqual({ ok: true, result: { replay: 1 } })
+    const r2 = registry.dispatch(session, 'rule.replayDemo', {})
+    expect(r2).toEqual({ ok: true, result: { replay: 2 } })
+    expect(session.rule.demoReplay).toBe(2)
+
+    registry.dispatch(session, 'nav.go', { screen: 'learn' })
+    registry.dispatch(session, 'rule.open', { to: 'ta-form' })
+    expect(session.rule.demoReplay).toBe(0)
+  })
+
+  it('is disabled outside rule or when no valid example is selected', () => {
+    const { registry, session } = onLearnSession()
+    expect(registry.dispatch(session, 'rule.replayDemo', {}).ok).toBe(false)
+
+    registry.dispatch(session, 'rule.open', { to: 'dictionary-form' })
+    const noExample = registry.dispatch(session, 'rule.replayDemo', {})
+    expect(noExample.ok).toBe(false)
+    expect(noExample.error.code).toBe('command-disabled')
+
+    session.rule.example = { lesson: 2, index: 99 }
+    const badExample = registry.dispatch(session, 'rule.replayDemo', {})
+    expect(badExample.ok).toBe(false)
+    expect(badExample.error.code).toBe('command-disabled')
+  })
+})

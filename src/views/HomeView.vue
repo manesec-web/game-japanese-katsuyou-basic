@@ -1,6 +1,6 @@
 <script setup>
 import { inject, ref } from 'vue'
-import { HouseHeart } from 'lucide-vue-next'
+import { Grip } from 'lucide-vue-next'
 import SiteHead from '../components/SiteHead.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import BuildFooter from '../components/BuildFooter.vue'
@@ -26,7 +26,7 @@ function openLearn() {
       aria-label="返回應用主頁"
       title="返回應用主頁"
     >
-      <HouseHeart :size="22" aria-hidden="true" />
+      <Grip :size="22" aria-hidden="true" />
     </a>
 
     <div class="home-head">

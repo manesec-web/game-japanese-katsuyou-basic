@@ -64,4 +64,15 @@ describe('drawing.replay', () => {
     expect(result.ok).toBe(false)
     expect(result.error.code).toBe('command-disabled')
   })
+
+  it('is disabled when dict.hideAnimation is enabled', () => {
+    const registry = makeRegistry()
+    const session = createSession()
+    session.screen = 'reader'
+    session.settings.dict.hideAnimation = true
+    session.items = [{ mode: 'dict', lesson: 2, verb: { drawing: sampleDrawing } }]
+    const result = registry.dispatch(session, 'drawing.replay', {})
+    expect(result.ok).toBe(false)
+    expect(result.error.code).toBe('command-disabled')
+  })
 })

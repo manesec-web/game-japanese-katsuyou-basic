@@ -58,7 +58,7 @@ export function readerEntries(items, slots, settings) {
     return {
       ...frame,
       lesson: item.lesson,
-      drawing: resolveDrawing(item.verb),
+      drawing: settings.hideAnimation ? null : resolveDrawing(item.verb),
       forms: orderedFormEntries(item.verb, settings.defaultForm, {
         skipErrorUsage: settings.skipErrorUsage,
         displayForms: settings.displayForms,

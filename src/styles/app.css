@@ -71,10 +71,12 @@
   --wb-blue: #2563eb;
   --wb-green: #16a34a;
   --wb-amber: #d97706;
+  --wb-purple: #7c3aed;
   --wb-fill-yellow: #fef3c7;
   --wb-fill-blue: #dbeafe;
   --wb-fill-red: #fee2e2;
   --wb-fill-green: #dcfce7;
+  --wb-fill-purple: #ede9fe;
   /* Decelerating: the entrance of a turn and the return of a release that
      never crossed the threshold. Its speed at the start is set close to the
      speed an exit carries into the handover, so the pace does not change
@@ -158,10 +160,12 @@
     --wb-blue: #60a5fa;
     --wb-green: #4ade80;
     --wb-amber: #fbbf24;
+    --wb-purple: #c4b5fd;
     --wb-fill-yellow: rgba(251, 191, 36, 0.26);
     --wb-fill-blue: rgba(96, 165, 250, 0.24);
     --wb-fill-red: rgba(248, 113, 113, 0.24);
     --wb-fill-green: rgba(74, 222, 128, 0.24);
+    --wb-fill-purple: rgba(196, 181, 253, 0.22);
   }
 }
 
@@ -219,10 +223,12 @@
   --wb-blue: #60a5fa;
   --wb-green: #4ade80;
   --wb-amber: #fbbf24;
+  --wb-purple: #c4b5fd;
   --wb-fill-yellow: rgba(251, 191, 36, 0.26);
   --wb-fill-blue: rgba(96, 165, 250, 0.24);
   --wb-fill-red: rgba(248, 113, 113, 0.24);
   --wb-fill-green: rgba(74, 222, 128, 0.24);
+  --wb-fill-purple: rgba(196, 181, 253, 0.22);
 }
 
 * {

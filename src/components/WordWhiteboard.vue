@@ -3,55 +3,93 @@ import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
 import { normalizeCanvas } from '../study/whiteboard.js'
 import { createWhiteboardPlayer } from '../ui/whiteboard-player.js'
+import { observeElementVisible } from '../ui/whiteboard-visibility.js'
 import { prefersReducedMotion } from '../ui/motion.js'
 
 const props = defineProps({
   drawing: { type: Object, required: true },
   active: { type: Boolean, default: false },
   replaySeq: { type: Number, default: 0 },
+  replayCommand: { type: String, default: 'drawing.replay' },
+  ariaLabel: { type: String, default: '' },
+  playOnVisible: { type: Boolean, default: false },
 })
 
 const store = inject('store')
+const rootEl = ref(null)
 const svgEl = ref(null)
 let player = null
+let isVisible = !props.playOnVisible
+let pendingPlay = false
+let disconnectVisibility = null
 
 const canvas = computed(() => normalizeCanvas(props.drawing))
 const viewBox = computed(() => `0 0 ${canvas.value.width} ${canvas.value.height}`)
 const boardLabel = computed(() => {
+  if (props.ariaLabel) return props.ariaLabel
+  if (props.drawing?.label) return props.drawing.label
   const word = props.drawing?.word ?? ''
   const meaning = props.drawing?.meaning ?? ''
   return meaning ? `${word} 記憶圖解：${meaning}` : `${word} 記憶圖解`
 })
 
-function draw() {
+function draw({ force = false } = {}) {
   if (!player || !props.drawing) return
-  const animate = props.active && !prefersReducedMotion()
-  player.play(props.drawing, { animate })
+  if (prefersReducedMotion()) {
+    pendingPlay = false
+    player.play(props.drawing, { animate: false })
+    return
+  }
+  if (!props.active) {
+    pendingPlay = false
+    player.play(props.drawing, { animate: false })
+    return
+  }
+  if (!force && props.playOnVisible && !isVisible) {
+    player.clear()
+    pendingPlay = true
+    return
+  }
+  pendingPlay = false
+  player.play(props.drawing, { animate: true })
 }
 
 function replay() {
-  store.send('drawing.replay', {})
+  store.send(props.replayCommand, {})
 }
 
 onMounted(() => {
   if (!svgEl.value) return
   player = createWhiteboardPlayer(svgEl.value)
+  if (props.playOnVisible && rootEl.value) {
+    disconnectVisibility = observeElementVisible(rootEl.value, (visible) => {
+      isVisible = visible
+      if (visible && pendingPlay) draw({ force: true })
+    })
+  }
   draw()
 })
 
 watch(
-  () => [props.drawing, props.active, props.replaySeq],
+  () => [props.drawing, props.active],
   () => draw(),
 )
 
+watch(
+  () => props.replaySeq,
+  () => draw({ force: true }),
+)
+
 onBeforeUnmount(() => {
+  disconnectVisibility?.()
+  disconnectVisibility = null
   player?.clear()
   player = null
 })
 </script>
 
 <template>
-  <div class="whiteboard">
+  <div ref="rootEl" class="whiteboard">
     <svg
       ref="svgEl"
       class="whiteboard-svg"

@@ -19,10 +19,12 @@ export const PALETTE_COLOR_MAP = {
   '#2563eb': 'var(--wb-blue)',
   '#16a34a': 'var(--wb-green)',
   '#d97706': 'var(--wb-amber)',
+  '#7c3aed': 'var(--wb-purple)',
   '#fef3c7': 'var(--wb-fill-yellow)',
   '#dbeafe': 'var(--wb-fill-blue)',
   '#fee2e2': 'var(--wb-fill-red)',
   '#dcfce7': 'var(--wb-fill-green)',
+  '#ede9fe': 'var(--wb-fill-purple)',
 }
 
 export const ALLOWED_PRIMITIVES = ['line', 'rect', 'circle', 'arrow', 'curve', 'text']

@@ -115,8 +115,13 @@ export function createWhiteboardPlayer(svgEl) {
       }
       return
     }
+    const delayMs =
+      Number.isFinite(drawing.stepDelayMs) && drawing.stepDelayMs > 0
+        ? drawing.stepDelayMs
+        : STEP_DELAY_MS
     drawing.steps.forEach((step, idx) => {
-      const id = setTimeout(() => renderStep(step, true), idx * STEP_DELAY_MS)
+      const slot = Number.isFinite(step?.at) && step.at >= 0 ? step.at : idx
+      const id = setTimeout(() => renderStep(step, true), slot * delayMs)
       timers.push(id)
     })
   }

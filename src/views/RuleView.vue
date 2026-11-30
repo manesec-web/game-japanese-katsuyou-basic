@@ -5,9 +5,11 @@ import { FORMS, formName, groupLabel } from '../dict/forms.js'
 import { RULE_CONTENT } from '../data/rule-content.js'
 import { RULE_TIPS, exampleVerb, findRule, ruleTitle, targetFormIds } from '../study/rule.js'
 import { deriveChange } from '../study/rule-demo.js'
+import { buildRuleWhiteboard } from '../study/rule-whiteboard.js'
 import ScrollThumb from '../components/ScrollThumb.vue'
 import { useElementThumb } from '../ui/element-thumb.js'
 import CopyLink from '../components/CopyLink.vue'
+import WordWhiteboard from '../components/WordWhiteboard.vue'
 
 const store = inject('store')
 const session = store.session
@@ -53,6 +55,18 @@ const derived = computed(() => {
     fromId: fromId.value,
     toId: toId.value,
     ending: Array.from(dictReading).slice(-1)[0] ?? '',
+  })
+})
+
+const demoDrawing = computed(() => {
+  if (!example.value || !exampleFrom.value || !exampleTo.value || !derived.value) return null
+  return buildRuleWhiteboard({
+    derived: derived.value,
+    fromVol: exampleFrom.value.vol,
+    toVol: exampleTo.value.vol,
+    fromName: formName(fromId.value),
+    toName: formName(toId.value),
+    group: exampleFrom.value.group,
   })
 })
 
@@ -262,6 +276,16 @@ function segClass(seg) {
           <p v-if="derived && derived.reason" class="example-reason">
             因為 {{ exampleFrom.vol }} 是 {{ groupLabel(exampleFrom.group) }}，所以 {{ derived.reason }}。
           </p>
+
+          <WordWhiteboard
+            v-if="demoDrawing"
+            class="rule-whiteboard"
+            :drawing="demoDrawing"
+            :active="true"
+            :replay-seq="session.rule.demoReplay"
+            replay-command="rule.replayDemo"
+            :play-on-visible="true"
+          />
 
           <div v-if="derived && derived.kind !== 'irregular'" class="example-principle">
             <p class="principle-label">原理：</p>
@@ -642,6 +666,10 @@ function segClass(seg) {
   margin: 12px 0 0;
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.rule-whiteboard {
+  margin: 14px 0 4px;
 }
 
 .example-principle {

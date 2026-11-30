@@ -50,6 +50,7 @@ export function specs(deps = {}) {
           session.rule.ruleScrollTop = null
           session.rule.readerScrollTop = null
           session.rule.readerRestore = null
+          session.rule.demoReplay = 0
           // 例如 is optional. When the link names a verb it must resolve; a link
           // that names no verb keeps the default 選擇單詞作為例子.
           const hasWord = typeof params.word === 'string' && params.word.trim() !== ''

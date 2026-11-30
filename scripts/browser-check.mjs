@@ -934,7 +934,7 @@ try {
     }
   })
   check(
-    'home shows the top-right HouseHeart link to /',
+    'home shows the top-right Grip link to /',
     Boolean(homePortal) &&
       homePortal.count === 1 &&
       homePortal.tag === 'A' &&
@@ -2019,6 +2019,7 @@ try {
   check('settings shows 預設顯示形式', (await page.locator('.row-label').first().textContent()).trim() === '預設顯示形式')
   check('settings shows 選擇顯示的類型', (await page.locator('.row-label', { hasText: '選擇顯示的類型' }).count()) === 1)
   check('settings shows 顯示平假名注音', (await page.locator('.row-label', { hasText: '顯示平假名注音' }).count()) === 1)
+  check('settings shows 隱藏動畫', (await page.locator('.row-label', { hasText: '隱藏動畫' }).count()) === 1)
   // The Analytics IDs are repo config (src/config/analytics.js) and must not
   // appear as user settings or be stored in game-japanese-katsuyou-basic-settings.
   const settingsText = await page.locator('.settings').innerText()
@@ -2670,6 +2671,32 @@ try {
     return { errorWords, words }
   })
   check('跳過錯誤的單詞 removes the error_usage blocks', skipSweep.errorWords === 0 && skipSweep.words > 0, JSON.stringify(skipSweep))
+
+  // 隱藏動畫: turning the switch on hides the dictionary whiteboard and persists
+  // in localStorage; turning it back off restores the whiteboard.
+  await page.locator('.icon-button[aria-label="設定"]').click()
+  await page.waitForSelector('.settings', { timeout: 5000 })
+  await page.locator('.switch[aria-label="隱藏動畫"]').click()
+  const hiddenStored = await page.evaluate(() => {
+    const stored = JSON.parse(localStorage.getItem('game-japanese-katsuyou-basic-settings') || '{}')
+    return stored?.dict?.hideAnimation === true
+  })
+  check('隱藏動畫 persists true in localStorage', hiddenStored)
+  await page.locator('.icon-button[aria-label="返回"]').click()
+  await page.waitForSelector('.reader-body', { timeout: 5000 })
+  check(
+    '隱藏動畫 hides the dictionary reader whiteboard',
+    (await page.locator('.reader-page--current .whiteboard').count()) === 0,
+  )
+  await page.locator('.icon-button[aria-label="設定"]').click()
+  await page.waitForSelector('.settings', { timeout: 5000 })
+  await page.locator('.switch[aria-label="隱藏動畫"]').click()
+  await page.locator('.icon-button[aria-label="返回"]').click()
+  await page.waitForSelector('.reader-body', { timeout: 5000 })
+  check(
+    'turning 隱藏動畫 off restores the dictionary reader whiteboard',
+    (await page.locator('.reader-page--current .whiteboard').count()) === 1,
+  )
 
   // T6 flashcards.
   await page.reload({ waitUntil: 'load' })
@@ -3687,6 +3714,7 @@ try {
   await wait(60)
   check('reduced motion flips instantly', await cardFlipped(page))
   check('reduced motion removes the flip transition', flipDuration === '0s', flipDuration)
+  await page.emulateMedia({ reducedMotion: null })
   // The last card ends the run on a swipe, not only on the button. Its own
   // touch-capable phone context keeps the card run independent and exercises
   // the same pointer path as a finger, not only a desktop mouse.
@@ -4764,6 +4792,65 @@ try {
   check('例如 resolves the two real forms', (await page.locator('.example-pair').textContent()).trim() === '買う → 買わない')
   check('例如 always shows a reason', (await page.locator('.example-reason').textContent()).includes('因為'))
   check('例如 shows 原理', (await page.locator('.example-principle').count()) === 1)
+  await page.locator('.rule-example .whiteboard').scrollIntoViewIfNeeded()
+  await wait(550)
+  const ruleWbInfo = await page.evaluate(() => {
+    const wb = document.querySelector('.rule-example .whiteboard')
+    const svg = wb?.querySelector('.whiteboard-svg')
+    const buttons = [...(wb?.querySelectorAll('button') ?? [])]
+    const btn = wb?.querySelector('.whiteboard-replay')
+    if (!wb || !svg || !btn) return null
+    const wbRect = wb.getBoundingClientRect()
+    const btnRect = btn.getBoundingClientRect()
+    const paths = [...svg.querySelectorAll('path')]
+    return {
+      viewBox: svg.getAttribute('viewBox'),
+      aspectOk: Math.abs(wbRect.width / wbRect.height - 4 / 3) < 0.05,
+      pathCount: paths.length,
+      usesCssTokens: paths.some((p) => (p.getAttribute('stroke') || '').startsWith('var(--wb-')),
+      buttonCount: buttons.length,
+      replayLabel: btn.getAttribute('aria-label'),
+      replayText: btn.textContent.trim(),
+      replayHasSvg: Boolean(btn.querySelector('svg')),
+      replayBottomRight:
+        btnRect.right <= wbRect.right &&
+        btnRect.bottom <= wbRect.bottom &&
+        btnRect.left > wbRect.left + wbRect.width / 2 &&
+        btnRect.top > wbRect.top + wbRect.height / 2,
+    }
+  })
+  check(
+    '例如 whiteboard renders 400x300 Rough.js SVG with single bottom-right 重播 button',
+    ruleWbInfo?.viewBox === '0 0 400 300' &&
+      ruleWbInfo?.aspectOk &&
+      ruleWbInfo?.pathCount > 0 &&
+      ruleWbInfo?.usesCssTokens &&
+      ruleWbInfo?.buttonCount === 1 &&
+      ruleWbInfo?.replayLabel === '重播' &&
+      ruleWbInfo?.replayText === '' &&
+      ruleWbInfo?.replayHasSvg &&
+      ruleWbInfo?.replayBottomRight,
+    JSON.stringify(ruleWbInfo),
+  )
+  await page.locator('.rule-example .whiteboard-replay').click()
+  const rulePathsRightAfterReplay = await page.locator('.rule-example .whiteboard-svg path').count()
+  await wait(550)
+  const rulePathsAfterReplay = await page.locator('.rule-example .whiteboard-svg path').count()
+  check(
+    '例如 whiteboard replay restarts sequential step drawing',
+    rulePathsRightAfterReplay === 0 && rulePathsAfterReplay > rulePathsRightAfterReplay,
+    `immediate=${rulePathsRightAfterReplay}, after=${rulePathsAfterReplay}`,
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('.rule-example .whiteboard-replay').click()
+  await wait(40)
+  const ruleReducedPaths = await page.locator('.rule-example .whiteboard-svg path').count()
+  check(
+    '例如 whiteboard renders all steps immediately under reduced motion',
+    ruleReducedPaths > rulePathsAfterReplay,
+    `after=${rulePathsAfterReplay}, reduced=${ruleReducedPaths}`,
+  )
+  await page.emulateMedia({ reducedMotion: null })
   check('例如 carries no extra notes', (await page.locator('.example-notes').count()) === 0)
   check('變形設置 / 例如 / 小提示 share the section-label style', (await page.locator('.rule-body .section-label').count()) === 3)
   check('a drawn horizontal rule sits above the heading', (await page.locator('.rule-title').evaluate((el) => el.previousElementSibling?.classList.contains('hrule'))) === true)
@@ -4864,6 +4951,30 @@ try {
   check('泳ぎます → 泳ぐ shows ぎ → ぐ', (await page.locator('.principle-change').innerText()).includes('ぎ → ぐ'))
   check('泳ぎます → 泳ぐ has no redundant ＋ ぐ line', (await page.locator('.principle-add-line').count()) === 0)
   check('泳ぎます → 泳ぐ result is 泳ぐ', (await page.locator('.principle-result').innerText()).replace(/\s+/g, '') === '泳ぐ')
+
+  // Irregular verb (する) also renders the 例如 whiteboard without a red strikethrough.
+  await page.locator('.example-pick').click()
+  await page.waitForSelector('.example-row', { timeout: 5000 })
+  await page.locator('button[aria-label="搜尋"]').click()
+  await page.locator('.example-search-input').fill('します')
+  await page.locator('.example-row', { hasText: /^します$/ }).first().click()
+  await page.waitForSelector('.rule-example .whiteboard', { timeout: 5000 })
+  await page.locator('.rule-example .whiteboard').scrollIntoViewIfNeeded()
+  await wait(1100)
+  const irrWb = await page.evaluate(() => {
+    const svg = document.querySelector('.rule-example .whiteboard-svg')
+    if (!svg) return null
+    const paths = [...svg.querySelectorAll('path')]
+    return {
+      pathCount: paths.length,
+      hasRedStrike: paths.some((p) => p.getAttribute('stroke') === 'var(--wb-red)'),
+    }
+  })
+  check(
+    'irregular verb (する) renders 例如 whiteboard with paths and no red strikethrough',
+    Boolean(irrWb) && irrWb.pathCount > 0 && !irrWb.hasRedStrike,
+    JSON.stringify(irrWb),
+  )
 
   // 深色模式. The start screen owns the toggle, the OS preference decides until
   // the user chooses, and the choice lives in localStorage. Home is the start

@@ -41,7 +41,9 @@ describe('whiteboard helpers', () => {
   it('maps the allowed hex palette to CSS custom properties', () => {
     expect(mapBoardColor('#1e293b')).toBe('var(--wb-ink)')
     expect(mapBoardColor('#DC2626')).toBe('var(--wb-red)')
+    expect(mapBoardColor('#7c3aed')).toBe('var(--wb-purple)')
     expect(mapBoardColor('#fef3c7')).toBe('var(--wb-fill-yellow)')
+    expect(mapBoardColor('#ede9fe')).toBe('var(--wb-fill-purple)')
     expect(mapBoardColor('#unknown', 'var(--wb-muted)')).toBe('var(--wb-muted)')
   })
 
