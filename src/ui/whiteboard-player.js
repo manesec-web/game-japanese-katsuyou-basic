@@ -20,7 +20,7 @@ export function createWhiteboardPlayer(svgEl) {
     }
   }
 
-  function animateNode(node) {
+  function animateNode(node, strokeDurationMs = STROKE_DURATION_MS) {
     const paths = node.querySelectorAll ? node.querySelectorAll('path') : []
     paths.forEach((p) => {
       if (typeof p.getTotalLength !== 'function') return
@@ -28,12 +28,12 @@ export function createWhiteboardPlayer(svgEl) {
       p.style.strokeDasharray = String(len)
       p.style.strokeDashoffset = String(len)
       p.getBoundingClientRect()
-      p.style.transition = `stroke-dashoffset ${STROKE_DURATION_MS}ms ease-out`
+      p.style.transition = `stroke-dashoffset ${strokeDurationMs}ms ease-out`
       p.style.strokeDashoffset = '0'
     })
   }
 
-  function renderStep(step, animate) {
+  function renderStep(step, animate, strokeDurationMs = STROKE_DURATION_MS) {
     const opts = {
       stroke: mapBoardColor(step.color, 'var(--wb-ink)'),
       strokeWidth: step.strokeWidth || 2.2,
@@ -102,7 +102,7 @@ export function createWhiteboardPlayer(svgEl) {
 
     if (node) {
       svgEl.appendChild(node)
-      if (animate) animateNode(node)
+      if (animate) animateNode(node, strokeDurationMs)
     }
   }
 
@@ -119,9 +119,13 @@ export function createWhiteboardPlayer(svgEl) {
       Number.isFinite(drawing.stepDelayMs) && drawing.stepDelayMs > 0
         ? drawing.stepDelayMs
         : STEP_DELAY_MS
+    const strokeDurationMs =
+      Number.isFinite(drawing.strokeDurationMs) && drawing.strokeDurationMs > 0
+        ? drawing.strokeDurationMs
+        : STROKE_DURATION_MS
     drawing.steps.forEach((step, idx) => {
       const slot = Number.isFinite(step?.at) && step.at >= 0 ? step.at : idx
-      const id = setTimeout(() => renderStep(step, true), slot * delayMs)
+      const id = setTimeout(() => renderStep(step, true, strokeDurationMs), slot * delayMs)
       timers.push(id)
     })
   }

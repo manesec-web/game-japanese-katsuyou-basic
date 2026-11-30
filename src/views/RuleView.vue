@@ -17,6 +17,8 @@ const session = store.session
 // The two dropdowns are their own scroll containers, each with a drawn thumb.
 const fromOpen = ref(false)
 const toOpen = ref(false)
+const headerRef = ref(null)
+const exampleRef = ref(null)
 const fromListRef = ref(null)
 const toListRef = ref(null)
 const fromThumb = useElementThumb()
@@ -103,16 +105,31 @@ function pickExample() {
   store.send('nav.go', { screen: 'example' })
 }
 
-// One-shot scroll restore. On a fresh entry `ruleScrollTop` is null, so the
-// page starts at the top; after 選字 it holds the position recorded above.
+// One-shot scroll restore. On a fresh entry from 學習目錄 `ruleScrollTop` is
+// null and `scrollToExample` is false, so the page starts at the top. After
+// 選字, `ruleScrollTop` restores the previous scroll position; when opened from
+// the dictionary reader's 變形原理 (`rule.openFromReader`), `scrollToExample`
+// jumps straight to 例如 clear of the sticky top bar.
 function restoreRuleScroll() {
   const top = session.rule.ruleScrollTop
+  const jumpToExample = Boolean(session.rule.scrollToExample)
   session.rule.ruleScrollTop = null
+  session.rule.scrollToExample = false
   // The rule page is long; wait for the tables to mount before scrolling, and
   // clamp to the document's real maximum. nextTick covers the fade-in swap.
   nextTick(() => {
     const max = Math.max(0, (document.documentElement?.scrollHeight ?? 0) - window.innerHeight)
-    window.scrollTo({ top: Number.isFinite(top) ? Math.min(top, max) : 0, behavior: 'auto' })
+    if (Number.isFinite(top)) {
+      window.scrollTo({ top: Math.min(top, max), behavior: 'auto' })
+      return
+    }
+    if (jumpToExample && exampleRef.value) {
+      const headerHeight = headerRef.value?.getBoundingClientRect().height ?? 48
+      const rawTop = exampleRef.value.getBoundingClientRect().top + window.scrollY - headerHeight - 8
+      window.scrollTo({ top: Math.max(0, Math.min(rawTop, max)), behavior: 'auto' })
+      return
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' })
   })
 }
 
@@ -131,7 +148,7 @@ function segClass(seg) {
 
 <template>
   <section class="rule">
-    <header class="bar bar--sticky">
+    <header ref="headerRef" class="bar bar--sticky">
       <button class="icon-button" type="button" aria-label="返回" @click="back"><ArrowLeft :size="22" aria-hidden="true" /></button>
       <h1 class="bar-title">變形說明</h1>
       <span class="bar-spacer"></span>
@@ -261,7 +278,7 @@ function segClass(seg) {
       <p v-else class="rule-missing">該變形的說明尚未完成。</p>
 
       <span class="hrule" aria-hidden="true"></span>
-      <section class="rule-example">
+      <section ref="exampleRef" class="rule-example">
         <p class="section-label">例如</p>
         <button class="example-pick" type="button" @click="pickExample">
           <span>{{ example && exampleFrom ? exampleFrom.vol : '選擇單詞作為例子' }}</span>
@@ -286,24 +303,6 @@ function segClass(seg) {
             replay-command="rule.replayDemo"
             :play-on-visible="true"
           />
-
-          <div v-if="derived && derived.kind !== 'irregular'" class="example-principle">
-            <p class="principle-label">原理：</p>
-            <p class="principle-word" lang="ja">
-              <span>{{ derived.base }}</span>
-              <span v-if="derived.fromChange" class="principle-kana">{{ derived.fromChange }}</span>
-              <span v-if="derived.removed" class="principle-struck">{{ derived.removed }}</span>
-            </p>
-            <p v-if="derived.changeFrom" class="principle-change" lang="ja">{{ derived.changeFrom }} → {{ derived.changeTo }}</p>
-            <p v-if="derived.added" class="principle-add-line" lang="ja">＋ {{ derived.added }}</p>
-            <!-- The result is 語幹 + the (possibly changed) row kana in purple
-                 + the newly attached 語尾 in dark blue, exactly once each. -->
-            <p class="principle-result" lang="ja">
-              <span>{{ derived.base }}</span>
-              <span v-if="derived.toChange" class="principle-kana">{{ derived.toChange }}</span>
-              <span v-if="derived.added" class="principle-added">{{ derived.added }}</span>
-            </p>
-          </div>
 
         </template>
       </section>
@@ -631,6 +630,7 @@ function segClass(seg) {
 .rule-example {
   margin-top: 0;
   padding-top: 0;
+  scroll-margin-top: 56px;
 }
 
 .example-pick {
@@ -670,64 +670,6 @@ function segClass(seg) {
 
 .rule-whiteboard {
   margin: 14px 0 4px;
-}
-
-.example-principle {
-  margin-top: 12px;
-}
-
-.principle-label {
-  margin: 0 0 6px;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-
-.principle-word {
-  margin: 0;
-  font-size: 1.6rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* The changing kana reads in purple. */
-.principle-kana {
-  color: var(--highlight);
-}
-
-/* The removable suffix: error colour and a double strikethrough in that same
-   colour (字體紅色、刪除線紅色), while the unchanged stem keeps its ink. */
-.principle-struck {
-  color: var(--error);
-  text-decoration-line: line-through;
-  text-decoration-style: double;
-}
-
-.principle-change {
-  margin: 8px 0 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-align: center;
-  color: var(--highlight);
-}
-
-/* The added suffix reads in a dark blue, distinct from the purple kana. */
-.principle-add-line {
-  margin: 4px 0 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-align: center;
-  color: var(--link-strong);
-}
-
-.principle-added {
-  color: var(--link-strong);
-}
-
-.principle-result {
-  margin: 8px 0 0;
-  font-size: 1.6rem;
-  font-weight: 600;
-  text-align: center;
 }
 
 .rule-tips {

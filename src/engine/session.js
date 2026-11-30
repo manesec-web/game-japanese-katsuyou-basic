@@ -54,14 +54,17 @@ export function createSession() {
     // `returnTo` names the screen 變形說明 goes back to (學習目錄 or the
     // dictionary reader). The two scroll values are one-shot scroll memories:
     // `ruleScrollTop` is where 選字 was opened from, so returning to 變形說明
-    // lands there instead of at the top; `readerScrollTop` is where 變形原理
-    // was pressed, and `readerRestore` is the consumed copy for the reader.
+    // lands there instead of at the top; `scrollToExample` is a one-shot flag
+    // set by `rule.openFromReader` so jumping from 變形原理 scrolls straight
+    // to 例如; `readerScrollTop` is where 變形原理 was pressed, and
+    // `readerRestore` is the consumed copy for the reader.
     rule: {
       from: 'masu-form',
       to: 'dictionary-form',
       example: null,
       returnTo: 'learn',
       ruleScrollTop: null,
+      scrollToExample: false,
       readerScrollTop: null,
       readerRestore: null,
       demoReplay: 0,

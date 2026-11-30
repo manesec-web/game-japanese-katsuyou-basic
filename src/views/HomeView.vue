@@ -5,9 +5,13 @@ import SiteHead from '../components/SiteHead.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import BuildFooter from '../components/BuildFooter.vue'
 import AboutSheet from '../components/AboutSheet.vue'
+import WordWhiteboard from '../components/WordWhiteboard.vue'
+import { holidayForDate } from '../study/holiday-dates.js'
+import { getHolidayWhiteboard } from '../study/holiday-whiteboards.js'
 
 const store = inject('store')
 const sheetOpen = ref(false)
+const holidayDrawing = getHolidayWhiteboard(holidayForDate(new Date()))
 
 function enter(mode) {
   store.send('nav.go', { screen: 'picker', mode })
@@ -19,7 +23,7 @@ function openLearn() {
 </script>
 
 <template>
-  <section class="home">
+  <section class="home" :class="{ 'home--holiday': Boolean(holidayDrawing) }">
     <a
       class="icon-button home-portal"
       href="/"
@@ -37,6 +41,16 @@ function openLearn() {
           </span>
         </template>
       </SiteHead>
+    </div>
+
+    <div v-if="holidayDrawing" class="home-holiday">
+      <WordWhiteboard
+        :drawing="holidayDrawing"
+        :active="true"
+        :frameless="true"
+        :show-replay="false"
+        :aria-label="holidayDrawing.label"
+      />
     </div>
 
     <div class="home-actions">
@@ -60,6 +74,10 @@ function openLearn() {
   min-height: calc(100dvh - 64px);
   padding-bottom: max(8px, env(safe-area-inset-bottom));
   gap: 32px;
+}
+
+.home--holiday {
+  gap: 20px;
 }
 
 .icon-button {
@@ -93,6 +111,15 @@ function openLearn() {
 
 .home-head {
   margin-top: max(48px, 8vh);
+}
+
+.home--holiday .home-head {
+  margin-top: max(28px, 4vh);
+}
+
+.home-holiday {
+  width: min(100%, 360px);
+  margin: 0 auto;
 }
 
 .home-actions {

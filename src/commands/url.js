@@ -48,6 +48,7 @@ export function specs(deps = {}) {
           session.rule.to = to
           session.rule.returnTo = 'learn'
           session.rule.ruleScrollTop = null
+          session.rule.scrollToExample = false
           session.rule.readerScrollTop = null
           session.rule.readerRestore = null
           session.rule.demoReplay = 0

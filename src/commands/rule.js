@@ -24,6 +24,7 @@ export function specs(deps = {}) {
         session.rule.returnTo = 'learn'
         // A fresh entry from 學習目錄 starts at the top of the explanation.
         session.rule.ruleScrollTop = null
+        session.rule.scrollToExample = false
         session.rule.readerScrollTop = null
         session.rule.readerRestore = null
         session.rule.demoReplay = 0

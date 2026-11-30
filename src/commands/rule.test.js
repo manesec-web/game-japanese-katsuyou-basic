@@ -43,12 +43,14 @@ function onLearnSession() {
 describe('rule.open', () => {
   it('opens 變形說明 from 學習目錄 with 從 default ます形', () => {
     const { registry, session } = onLearnSession()
+    session.rule.scrollToExample = true
     const result = registry.dispatch(session, 'rule.open', { to: 'ta-form' })
     expect(result.ok).toBe(true)
     expect(session.screen).toBe('rule')
     expect(session.rule.from).toBe('masu-form')
     expect(session.rule.to).toBe('ta-form')
     expect(session.rule.example).toBeNull()
+    expect(session.rule.scrollToExample).toBe(false)
   })
 
   it('uses 辭書形 as 從 when the pressed form is ます形', () => {

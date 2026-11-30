@@ -119,6 +119,7 @@ describe('url.open', () => {
     expect(session.rule.to).toBe('te-form')
     expect(session.rule.example).toEqual({ lesson: 2, index: 1 })
     expect(session.rule.returnTo).toBe('learn')
+    expect(session.rule.scrollToExample).toBe(false)
   })
 
   it('opens 變形說明 with no example when no verb is named', () => {

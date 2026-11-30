@@ -4765,6 +4765,7 @@ try {
   await page.locator('.learn-row', { hasText: 'て形' }).click()
   await page.waitForSelector('.rule-map-line', { timeout: 5000 })
   check('變形說明 opens on 從 ます形 到 て形', (await page.locator('.rule-title').textContent()).trim() === '從 ます形 到 て形 的變形如下')
+  check('變形說明 from 學習目錄 starts at top', (await page.evaluate(() => window.scrollY)) === 0)
   check('ます形 → て形 shows い、ち、り → って', (await page.locator('.rule-map-line').first().textContent()).trim() === 'い、ち、り → って')
   check('the 音便 rows are labelled', (await page.locator('.rule-map-note').first().textContent()).includes('促音便'))
   check('the four verb-class blocks are shown', (await page.locator('.rule-section').count()) === 4)
@@ -4791,7 +4792,7 @@ try {
   await page.waitForSelector('.example-pair', { timeout: 5000 })
   check('例如 resolves the two real forms', (await page.locator('.example-pair').textContent()).trim() === '買う → 買わない')
   check('例如 always shows a reason', (await page.locator('.example-reason').textContent()).includes('因為'))
-  check('例如 shows 原理', (await page.locator('.example-principle').count()) === 1)
+  check('例如 omits duplicate 原理 text block', (await page.locator('.example-principle').count()) === 0)
   await page.locator('.rule-example .whiteboard').scrollIntoViewIfNeeded()
   await wait(550)
   const ruleWbInfo = await page.evaluate(() => {
@@ -4906,14 +4907,46 @@ try {
   check('變形原理 sets 從 ます形 到 ない形', (await page.locator('.rule-title').textContent()).trim() === '從 ます形 到 ない形 的變形如下')
   check('變形原理 preselects the current word in 例如', (await page.locator('.example-pick').textContent()).includes(readerWord), `${readerWord} / ${await page.locator('.example-pick').textContent()}`)
   check('變形原理 shows the two real forms', (await page.locator('.example-pair').textContent()).includes(' → '))
+  await page.waitForSelector('.rule-example .whiteboard', { timeout: 5000 })
+  await wait(550)
+  check('變形原理 omits duplicate 原理 text block', (await page.locator('.example-principle').count()) === 0)
+  const ruleJumpInfo = await page.evaluate(() => {
+    const header = document.querySelector('.rule .bar--sticky')
+    const example = document.querySelector('.rule-example')
+    const wb = document.querySelector('.rule-example .whiteboard')
+    const paths = [...document.querySelectorAll('.rule-example .whiteboard-svg path')]
+    if (!header || !example || !wb) return null
+    const headerRect = header.getBoundingClientRect()
+    const exampleRect = example.getBoundingClientRect()
+    const wbRect = wb.getBoundingClientRect()
+    return {
+      scrollY: window.scrollY,
+      exampleTop: exampleRect.top,
+      headerBottom: headerRect.bottom,
+      wbTop: wbRect.top,
+      wbBottom: wbRect.bottom,
+      vh: window.innerHeight,
+      pathCount: paths.length,
+    }
+  })
+  check(
+    '變形原理 jumps straight to 例如 with whiteboard visible and playing',
+    Boolean(ruleJumpInfo) &&
+      ruleJumpInfo.scrollY > 0 &&
+      ruleJumpInfo.exampleTop >= ruleJumpInfo.headerBottom - 2 &&
+      ruleJumpInfo.wbTop >= ruleJumpInfo.headerBottom - 2 &&
+      ruleJumpInfo.wbBottom <= ruleJumpInfo.vh + 2 &&
+      ruleJumpInfo.pathCount > 0,
+    JSON.stringify(ruleJumpInfo),
+  )
   await page.locator('.rule .icon-button[aria-label="返回"]').click()
   await page.waitForSelector('.reader-body', { timeout: 5000 })
   const readerScrollAfter = await page.evaluate(() => window.scrollY)
   check('returning from 變形說明 restores the reader scroll', readerScrollBefore > 100 && Math.abs(readerScrollAfter - readerScrollBefore) < 5, `${readerScrollBefore} → ${readerScrollAfter}`)
 
   // 例如 regression: ます → ました must not cut into the shared ま and invent
-  // 「洗いますす / す → し / ＋ した」. The 原理 line reads 洗います with only
-  // ます struck, and the result is 洗いました.
+  // 「洗いますす / す → し / ＋ した」. The whiteboard shows 洗います with only
+  // ます struck, 去「ます」, ＋ ました, and 洗いました.
   await page.goto(BASE, { waitUntil: 'load' })
   await page.waitForSelector('.home-actions', { timeout: 30000 })
   await page.locator('.home-actions button', { hasText: '學習' }).click()
@@ -4924,16 +4957,19 @@ try {
   await page.locator('button[aria-label="搜尋"]').click()
   await page.locator('.example-search-input').fill('洗います')
   await page.locator('.example-row').first().click()
-  await page.waitForSelector('.example-principle', { timeout: 5000 })
-  const principleWord = (await page.locator('.principle-word').innerText()).replace(/\s+/g, '')
-  const principleResult = (await page.locator('.principle-result').innerText()).replace(/\s+/g, '')
-  check('原理 shows 洗います with no duplicated す', principleWord === '洗います', principleWord)
-  check('原理 strikes only ます', (await page.locator('.principle-struck').innerText()) === 'ます')
-  check('原理 invents no kana change for ます → ました', (await page.locator('.principle-change').count()) === 0)
-  check('原理 result is 洗いました', principleResult === '洗いました', principleResult)
+  await page.waitForSelector('.rule-example .whiteboard', { timeout: 5000 })
+  await page.locator('.rule-example .whiteboard').scrollIntoViewIfNeeded()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('.rule-example .whiteboard-replay').click()
+  await wait(40)
+  const masuPastWbTexts = await page.locator('.rule-example .whiteboard-svg text').allTextContents()
+  await page.emulateMedia({ reducedMotion: null })
+  check('例如 omits duplicate 原理 text block for 洗います → 洗いました', (await page.locator('.example-principle').count()) === 0)
+  check('whiteboard shows 洗います with no duplicated す', masuPastWbTexts.includes('洗い') && masuPastWbTexts.includes('ます') && !masuPastWbTexts.includes('す → し'), JSON.stringify(masuPastWbTexts))
+  check('whiteboard removes ます and adds ました', masuPastWbTexts.includes('去「ます」') && masuPastWbTexts.includes('＋ ました') && masuPastWbTexts.includes('ました'), JSON.stringify(masuPastWbTexts))
   check('reason names the two 語尾', (await page.locator('.example-reason').innerText()).includes('去掉「ます」，直接加「ました」'))
 
-  // Regression: 泳ぎます → 泳ぐ shows 「ぎ → ぐ」 but no redundant 「＋ ぐ」.
+  // Regression: 泳ぎます → 泳ぐ shows 「ぎ → ぐ」 on the whiteboard with no redundant 「＋ ぐ」.
   await page.locator('.form-select').first().click()
   await page.locator('.form-option', { hasText: '辭書形' }).click()
   await page.locator('.form-select').nth(1).click()
@@ -4947,10 +4983,17 @@ try {
   await page.locator('button[aria-label="搜尋"]').click()
   await page.locator('.example-search-input').fill('泳ぎます')
   await page.locator('.example-row').first().click()
-  await page.waitForSelector('.example-principle', { timeout: 5000 })
-  check('泳ぎます → 泳ぐ shows ぎ → ぐ', (await page.locator('.principle-change').innerText()).includes('ぎ → ぐ'))
-  check('泳ぎます → 泳ぐ has no redundant ＋ ぐ line', (await page.locator('.principle-add-line').count()) === 0)
-  check('泳ぎます → 泳ぐ result is 泳ぐ', (await page.locator('.principle-result').innerText()).replace(/\s+/g, '') === '泳ぐ')
+  await page.waitForSelector('.rule-example .whiteboard', { timeout: 5000 })
+  await page.locator('.rule-example .whiteboard').scrollIntoViewIfNeeded()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('.rule-example .whiteboard-replay').click()
+  await wait(40)
+  const oyoguWbTexts = await page.locator('.rule-example .whiteboard-svg text').allTextContents()
+  await page.emulateMedia({ reducedMotion: null })
+  check('泳ぎます → 泳ぐ reason shows ぎ → ぐ', (await page.locator('.example-reason').innerText()).includes('ぎ → ぐ'))
+  check('泳ぎます → 泳ぐ whiteboard shows ぎ → ぐ', oyoguWbTexts.includes('ぎ → ぐ'), JSON.stringify(oyoguWbTexts))
+  check('泳ぎます → 泳ぐ whiteboard has no redundant ＋ ぐ', !oyoguWbTexts.includes('＋ ぐ'), JSON.stringify(oyoguWbTexts))
+  check('泳ぎます → 泳ぐ whiteboard result ends in ぐ', oyoguWbTexts.includes('泳') && oyoguWbTexts.includes('ぐ'), JSON.stringify(oyoguWbTexts))
 
   // Irregular verb (する) also renders the 例如 whiteboard without a red strikethrough.
   await page.locator('.example-pick').click()
@@ -5158,6 +5201,123 @@ try {
     darkThemePage.url(),
   )
   await darkThemeContext.close()
+
+  // Date-triggered Home holiday whiteboard checks: hidden on ordinary days,
+  // auto-revealed on Gregorian and Chinese lunar holidays in light and dark mode.
+  const mockDateScript = (iso) => {
+    const fixedTime = new Date(iso).getTime()
+    const OriginalDate = Date
+    class MockDate extends OriginalDate {
+      constructor(...args) {
+        super(...(args.length === 0 ? [fixedTime] : args))
+      }
+      static now() {
+        return fixedTime
+      }
+    }
+    window.Date = MockDate
+  }
+
+  const nonHolidayContext = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  await nonHolidayContext.addInitScript(mockDateScript, '2026-11-30T12:00:00')
+  const nonHolidayPage = await nonHolidayContext.newPage()
+  await nonHolidayPage.goto(BASE, { waitUntil: 'load' })
+  await nonHolidayPage.waitForSelector('.home-actions', { timeout: 40000 })
+  check(
+    'home omits the holiday whiteboard on a non-holiday date',
+    (await nonHolidayPage.locator('.home-holiday').count()) === 0,
+  )
+  await nonHolidayContext.close()
+
+  const christmasContext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    colorScheme: 'light',
+  })
+  await christmasContext.addInitScript(mockDateScript, '2026-12-25T12:00:00')
+  const christmasPage = await christmasContext.newPage()
+  await christmasPage.goto(BASE, { waitUntil: 'load' })
+  await christmasPage.waitForSelector('.home-holiday .whiteboard', { timeout: 40000 })
+  await wait(200)
+  const xmasInitialPaths = await christmasPage.locator('.home-holiday .whiteboard-svg path').count()
+  await wait(1100)
+  const xmasAfterPaths = await christmasPage.locator('.home-holiday .whiteboard-svg path').count()
+  const xmasWbInfo = await christmasPage.evaluate(() => {
+    const wb = document.querySelector('.home-holiday .whiteboard')
+    const svg = wb?.querySelector('.whiteboard-svg')
+    if (!wb || !svg) return null
+    const cs = getComputedStyle(wb)
+    const rect = wb.getBoundingClientRect()
+    return {
+      bg: cs.backgroundColor,
+      bgImage: cs.backgroundImage,
+      borderWidth: cs.borderTopWidth,
+      shadow: cs.boxShadow,
+      viewBox: svg.getAttribute('viewBox'),
+      aspectOk: Math.abs(rect.width / rect.height - 4 / 3) < 0.05,
+      textCount: svg.querySelectorAll('text').length,
+      replayBtns: wb.querySelectorAll('.whiteboard-replay').length,
+      label: svg.getAttribute('aria-label'),
+    }
+  })
+  check(
+    'home holiday whiteboard auto-shows on Christmas, borderless, transparent, 400x300, text-free',
+    Boolean(xmasWbInfo) &&
+      xmasWbInfo.bg === 'rgba(0, 0, 0, 0)' &&
+      xmasWbInfo.bgImage === 'none' &&
+      xmasWbInfo.borderWidth === '0px' &&
+      xmasWbInfo.shadow === 'none' &&
+      xmasWbInfo.viewBox === '0 0 400 300' &&
+      xmasWbInfo.aspectOk &&
+      xmasWbInfo.textCount === 0 &&
+      xmasWbInfo.replayBtns === 0 &&
+      (xmasWbInfo.label ?? '').includes('聖誕節'),
+    JSON.stringify(xmasWbInfo),
+  )
+  check(
+    'home holiday whiteboard reveals strokes gradually over time',
+    xmasAfterPaths > xmasInitialPaths,
+    `initial=${xmasInitialPaths}, after=${xmasAfterPaths}`,
+  )
+  await christmasPage.emulateMedia({ reducedMotion: 'reduce' })
+  await christmasPage.reload({ waitUntil: 'load' })
+  await christmasPage.waitForSelector('.home-holiday .whiteboard', { timeout: 40000 })
+  await wait(40)
+  const xmasReducedPaths = await christmasPage.locator('.home-holiday .whiteboard-svg path').count()
+  check(
+    'home holiday whiteboard draws all steps immediately under reduced motion',
+    xmasReducedPaths > xmasAfterPaths,
+    `after=${xmasAfterPaths}, reduced=${xmasReducedPaths}`,
+  )
+  await christmasContext.close()
+
+  const lunarHolidayContext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    colorScheme: 'dark',
+  })
+  await lunarHolidayContext.addInitScript(mockDateScript, '2026-02-17T12:00:00')
+  const lunarHolidayPage = await lunarHolidayContext.newPage()
+  await lunarHolidayPage.goto(BASE, { waitUntil: 'load' })
+  await lunarHolidayPage.waitForSelector('.home-holiday .whiteboard', { timeout: 40000 })
+  await wait(300)
+  const lunarInfo = await lunarHolidayPage.evaluate(() => {
+    const wb = document.querySelector('.home-holiday .whiteboard')
+    const svg = wb?.querySelector('.whiteboard-svg')
+    if (!wb || !svg) return null
+    return {
+      bg: getComputedStyle(wb).backgroundColor,
+      label: svg.getAttribute('aria-label'),
+      pathCount: svg.querySelectorAll('path').length,
+    }
+  })
+  check(
+    'home holiday whiteboard auto-shows on Chinese lunar Spring Festival and stays transparent in dark mode',
+    Boolean(lunarInfo) &&
+      lunarInfo.bg === 'rgba(0, 0, 0, 0)' &&
+      (lunarInfo.label ?? '').includes('春節') &&
+      lunarInfo.pathCount > 0,
+    JSON.stringify(lunarInfo),
+  )
+  await lunarHolidayContext.close()
 
 
 } catch (error) {

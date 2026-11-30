@@ -77,6 +77,7 @@ describe('rule.openFromReader', () => {
     expect(session.rule.to).toBe('nai-form')
     expect(session.rule.example).toEqual({ lesson: 2, index: 0 })
     expect(session.rule.returnTo).toBe('reader')
+    expect(session.rule.scrollToExample).toBe(true)
     expect(session.rule.readerScrollTop).toBe(812)
   })
 
@@ -110,12 +111,15 @@ describe('rule.rememberScroll / nav.go chain', () => {
   it('keeps the 選字 scroll position across the screen swap', () => {
     const { registry, session } = readerSession()
     registry.dispatch(session, 'rule.openFromReader', { to: 'nai-form', scrollTop: 600 })
+    expect(session.rule.scrollToExample).toBe(true)
     expect(registry.dispatch(session, 'rule.rememberScroll', { scrollTop: 430 }).ok).toBe(true)
+    expect(session.rule.scrollToExample).toBe(false)
     registry.dispatch(session, 'nav.go', { screen: 'example' })
     const selected = registry.dispatch(session, 'rule.selectExample', { lesson: 2, index: 1 })
     expect(selected.ok).toBe(true)
     expect(session.screen).toBe('rule')
     expect(session.rule.ruleScrollTop).toBe(430)
+    expect(session.rule.scrollToExample).toBe(false)
   })
 
   it('returns to the dictionary reader and hands over the reader scroll', () => {

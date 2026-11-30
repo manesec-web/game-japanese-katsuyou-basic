@@ -66,6 +66,7 @@ export function specs(deps = {}) {
         session.rule.example = resolved.example
         session.rule.returnTo = 'reader'
         session.rule.ruleScrollTop = null
+        session.rule.scrollToExample = true
         session.rule.readerScrollTop = Number.isFinite(params.scrollTop) ? Math.max(0, params.scrollTop) : null
         session.rule.readerRestore = null
         session.rule.demoReplay = 0
@@ -83,6 +84,7 @@ export function specs(deps = {}) {
         session.screen === 'rule' && Number.isFinite(params.scrollTop) && params.scrollTop >= 0,
       run: (session, params) => {
         session.rule.ruleScrollTop = params.scrollTop
+        session.rule.scrollToExample = false
         return { scrollTop: session.rule.ruleScrollTop }
       },
     },

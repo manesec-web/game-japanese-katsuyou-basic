@@ -54,7 +54,7 @@ Screens: `loading`, `home`, `picker`, `reader`, `toc`, `card`, `quiz`, `settings
 - `boot`: `{ checked, total, done, error, running, download: { base, loaded, total, done } }`; `download` feeds the pure loading-bar rule in `src/ui/boot-progress.js`.
 - `quizSkipped`: `error_usage` items held out of the live quiz queue.
 - `audio`: `{ verified, states, hint }` — per-page-session sha256 checks, per-target visual states, transient failure hint.
-- `rule`: `{ from, to, example, returnTo, ruleScrollTop, readerScrollTop, readerRestore }` — transient 變形說明 / 選字 / reader-link state, not persisted.
+- `rule`: `{ from, to, example, returnTo, ruleScrollTop, scrollToExample, readerScrollTop, readerRestore, demoReplay }` — transient 變形說明 / 選字 / reader-link state, not persisted.
 - `theme`: `{ value, source }`; `source` is `user` (stored choice) or `system` (OS preference).
 
 Commands own transitions; nothing derived is stored twice. `src/dict/library.js` holds verified data in memory, injected into commands; the session keeps only the small lesson summary the picker renders.

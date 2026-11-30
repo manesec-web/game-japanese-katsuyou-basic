@@ -13,6 +13,8 @@ const props = defineProps({
   replayCommand: { type: String, default: 'drawing.replay' },
   ariaLabel: { type: String, default: '' },
   playOnVisible: { type: Boolean, default: false },
+  frameless: { type: Boolean, default: false },
+  showReplay: { type: Boolean, default: true },
 })
 
 const store = inject('store')
@@ -89,7 +91,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="rootEl" class="whiteboard">
+  <div ref="rootEl" class="whiteboard" :class="{ 'whiteboard--frameless': frameless }">
     <svg
       ref="svgEl"
       class="whiteboard-svg"
@@ -98,7 +100,7 @@ onBeforeUnmount(() => {
       :aria-label="boardLabel"
     ></svg>
     <button
-      v-if="active"
+      v-if="active && showReplay"
       class="whiteboard-replay"
       type="button"
       aria-label="重播"
@@ -123,6 +125,15 @@ onBeforeUnmount(() => {
   background-size: 20px 20px;
   box-shadow: var(--wb-shadow);
   overflow: hidden;
+}
+
+.whiteboard--frameless {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  margin: 0;
 }
 
 .whiteboard-svg {
