@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ArrowLeft, ChevronDown } from 'lucide-vue-next'
 import { FORMS, formName, groupLabel } from '../dict/forms.js'
 import { RULE_CONTENT } from '../data/rule-content.js'
@@ -8,6 +8,12 @@ import { deriveChange } from '../study/rule-demo.js'
 import { buildRuleWhiteboard } from '../study/rule-whiteboard.js'
 import ScrollThumb from '../components/ScrollThumb.vue'
 import { useElementThumb } from '../ui/element-thumb.js'
+import {
+  prefersReducedMotion,
+  SCROLL_JUMP_DELAY_MS,
+  SCROLL_JUMP_DURATION_MS,
+  smoothScrollTo,
+} from '../ui/motion.js'
 import CopyLink from '../components/CopyLink.vue'
 import WordWhiteboard from '../components/WordWhiteboard.vue'
 
@@ -105,30 +111,59 @@ function pickExample() {
   store.send('nav.go', { screen: 'example' })
 }
 
+let cancelScroll = null
+
+function exampleScrollTarget() {
+  if (!exampleRef.value) return null
+  const max = Math.max(0, (document.documentElement?.scrollHeight ?? 0) - window.innerHeight)
+  const headerHeight = headerRef.value?.getBoundingClientRect().height ?? 48
+  const rawTop = exampleRef.value.getBoundingClientRect().top + window.scrollY - headerHeight - 8
+  return Math.max(0, Math.min(rawTop, max))
+}
+
 // One-shot scroll restore. On a fresh entry from 學習目錄 `ruleScrollTop` is
 // null and `scrollToExample` is false, so the page starts at the top. After
 // 選字, `ruleScrollTop` restores the previous scroll position; when opened from
 // the dictionary reader's 變形原理 (`rule.openFromReader`), `scrollToExample`
-// jumps straight to 例如 clear of the sticky top bar.
+// starts at the top while the screen fades in, then smoothly glides down to
+// 例如 clear of the sticky top bar.
 function restoreRuleScroll() {
+  cancelScroll?.()
+  cancelScroll = null
   const top = session.rule.ruleScrollTop
   const jumpToExample = Boolean(session.rule.scrollToExample)
   session.rule.ruleScrollTop = null
   session.rule.scrollToExample = false
-  // The rule page is long; wait for the tables to mount before scrolling, and
-  // clamp to the document's real maximum. nextTick covers the fade-in swap.
-  nextTick(() => {
-    const max = Math.max(0, (document.documentElement?.scrollHeight ?? 0) - window.innerHeight)
-    if (Number.isFinite(top)) {
+  if (Number.isFinite(top)) {
+    // The rule page is long; wait for the tables to mount before scrolling, and
+    // clamp to the document's real maximum. nextTick covers the fade-in swap.
+    nextTick(() => {
+      const max = Math.max(0, (document.documentElement?.scrollHeight ?? 0) - window.innerHeight)
       window.scrollTo({ top: Math.min(top, max), behavior: 'auto' })
+    })
+    return
+  }
+  if (jumpToExample) {
+    if (prefersReducedMotion()) {
+      nextTick(() => {
+        const target = exampleScrollTarget()
+        if (Number.isFinite(target)) {
+          window.scrollTo({ top: target, behavior: 'auto' })
+        }
+      })
       return
     }
-    if (jumpToExample && exampleRef.value) {
-      const headerHeight = headerRef.value?.getBoundingClientRect().height ?? 48
-      const rawTop = exampleRef.value.getBoundingClientRect().top + window.scrollY - headerHeight - 8
-      window.scrollTo({ top: Math.max(0, Math.min(rawTop, max)), behavior: 'auto' })
-      return
-    }
+    // Reset to top synchronously before first paint / IntersectionObserver check
+    // so the screen fades in at the top and WordWhiteboard waits until scrolled
+    // into view, then glide smoothly down to 例如.
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    cancelScroll = smoothScrollTo(exampleScrollTarget, {
+      delayMs: SCROLL_JUMP_DELAY_MS,
+      durationMs: SCROLL_JUMP_DURATION_MS,
+    })
+    return
+  }
+  nextTick(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   })
 }
@@ -137,6 +172,11 @@ function restoreRuleScroll() {
 // `rule.openFromReader` resets it, so leaving for home cannot leave a stale
 // restore behind. 選字 deliberately keeps it until this view mounts again.
 onMounted(restoreRuleScroll)
+
+onBeforeUnmount(() => {
+  cancelScroll?.()
+  cancelScroll = null
+})
 
 // One segment of a coloured example cell: 'change' paints purple, 'removed'
 // paints red with a double underline, anything else is plain text.
