@@ -252,9 +252,15 @@ Top bar: back returns to 學習目錄 (or to the dictionary reader, at its saved
 2. `從` — one single-choice dropdown of the 15 forms, default `ます形`, the same control as the picker's 從 (36px button, `ChevronDown`, list with drawn thumb).
 3. `到` — one single-choice dropdown of the 15 forms except the current 從, default `辭書形`. Changing 從 to the current 到 moves 到 to the fallback target — `辭書形`, or `ます形` when 從 is already `辭書形` — so the two are never equal.
 4. A drawn 1px `.hrule` above the heading `從 {從名} 到 {到名} 的變形如下` (using the two forms' on-screen names). The same drawn rule separates 例如 and 小提示 from the content above them; it is its own element, never a border on a neighbour.
-5. The authored explanation for that ordered pair (see 學習內容): four blocks in reading order — 第一類動詞（五段）, 第二類動詞（一段）, 第三類動詞（不規則）, 例外. The 第一類 and 第二類 tables read `從形 | 變形 | 到形`; in a row the changing kana and the added suffix are painted purple (`--highlight`) and the removed suffix is painted red with a double strikethrough (紅色雙刪除線、紅色字體). The 第三類 and 例外 tables keep two columns. Each 第一類 block opens with a 段 / 音便 mapping that **changes with 從 and 到**: `辭書形 → ます形` reads `う → い　く → き　ぐ → ぎ …`, `ます形 → て形` reads `い、ち、り → って …`, `ない形 → て形` reads `わ、た、ら → って …`, and a reverse pair flips the arrow (`って → い、ち、り`). The label is `變形的音變如下：` for た形/て形 pairs and `假名對應如下：` otherwise; the five 音便 rows are labelled 促音便 / 撥音便 / イ音便 / す行不變音 and note the 濁音 だ／で. Pairs whose 從 and 到 sit on the same 段 (for example `ます形 → ません形`) show no mapping. A `小提醒` list under each table prints the pair's special cases: う → わ (not あ), 行く → 行った／行って, ある → ない, する → できる, を → が, 帰る 等看似二類的一類動詞, ら抜き, and the 段 口訣. Warnings are red, tips accent-coloured. The 第一類 example rows are grouped in 音便 order for た形/て形 pairs.
+5. The authored explanation for that ordered pair (see 學習內容):
+   - A compact `速覽` overview card (`rule-overview`) summarizing 第一類, 第二類, and 第三類 (`する` / `来る`) at a glance with colored class badges, step formula chips, and sample pairs.
+   - Four elevated, tone-accented verb-class cards in reading order — 第一類動詞（五段動詞）, 第二類動詞（一段動詞）, 第三類動詞（カ變・サ變）, 例外:
+     - Each card opens with a colored class badge, heading, subtitle, and a visual `step-flow` pill formula (`去…` red with double strikethrough, 段/音便 shift purple, `＋…` blue, unchanged neutral, `同形` green, or `整組記憶` amber).
+     - 第一類 adds a 5-slot `あ・い・う・え・お` vowel strip (`從` / `到`) whenever the pair shifts 段, plus either a 3×3 `假名對應` tile grid (flagging `う → わ` with `非あ` and a warning note) or five structured `音便對應` / `た／て 對應` chip rows labelled `促音便` / `撥音便` / `イ音便` / `不變音` and `濁音` (omitted when both forms sit on the same 段).
+     - 第三類 adds two `サ變` / `カ變` hero cards showing `する` and `来る` with their kana readings underneath whenever the reading differs from the kanji spelling.
+     - Each card keeps its rounded conjugation table (`從形 | 變形 | 到形` for 第一類 and 第二類, `從形 | 到形` for 第三類 and 例外; changing kana and added suffix in purple `--highlight`, removed suffix in red with double strikethrough) and ends with deduplicated icon callout cards (`warn` / `tip`) scoped to that verb class.
 6. `例如` — the interactive example (below), with no extra 小提醒 notes; the special cases belong to the class tables only.
-7. `小提示` — the global teaching notes (below), rendered as a numbered list `1. … / 2. …`.
+7. `小提示` — the global visual cheat-sheet cards (below), rendered as a numbered `<ol>` list (`1. … / 2. …`).
 
 從, 到 and the chosen example word are transient screen state, not saved settings. `rule.returnTo` remembers whether 變形說明 was opened from 學習目錄 or from the dictionary reader. Opening from 學習目錄 starts at the top of the page; opening from the dictionary reader's 變形原理 sets a one-shot jump flag (`rule.scrollToExample`) so 變形說明 starts at the top while the screen fades in and then smoothly scrolls down to `例如` (clear of the sticky top bar), revealing the conjugation whiteboard drawing in (cancelling on manual user interaction, and jumping immediately without scroll animation under `prefers-reduced-motion: reduce`). Opening 選字 records the 變形說明 scroll position (`rule.rememberScroll`), and returning from 選字 restores it instead of jumping to the top; opening 變形原理 records the reader's scroll position and `nav.go reader` restores it.
 
@@ -263,26 +269,31 @@ Top bar: back returns to 學習目錄 (or to the dictionary reader, at its saved
 The explanations live in `src/data/rule-content.js` as a flat list, one entry per ordered pair with 從 ≠ 到 (15 × 14 = 210 entries):
 
 ```
-{ from: 'masu-form', to: 'dictionary-form', sections: [ … ] }
+{ from: 'masu-form', to: 'dictionary-form', overview: [ … ], sections: [ … ] }
 ```
 
 - `from` and `to` are form ids from the Data table; the pair is ordered, so ます形 → 辭書形 and 辭書形 → ます形 are two entries.
-- `sections` is the list of four verb-class blocks in reading order: 第一類動詞, 第二類動詞, 第三類動詞, 例外. Each block is `{ heading, rule, map?, columns, rows, notes }`:
-  - `heading` is the block heading, for example `第一類動詞（五段動詞／動一）`.
-  - `rule` is the explanation line, phrased for the pair: which 語尾 is removed, whether the last kana moves to another 段 or follows 音便, and which 語尾 is added. It must not name one example verb's kana as if it applied to every ending.
-  - `map` is the optional `{ label, rows: [{ line, note }] }` 段 / 音便 mapping. The `line` depends on 從 and 到 (see 變形說明 above); `note` labels the 音便 type or flags う → わ. Pairs on the same 段 have `map: null`.
+- `overview` is the 3-row quick summary (`godan`, `ichidan`, `irregular`) rendered in the top `速覽` card.
+- `sections` is the list of four verb-class blocks in reading order: 第一類動詞, 第二類動詞, 第三類動詞, 例外. Each block is `{ id, badge, heading, subtitle, tone, rule, steps, vowelShift?, map?, highlights?, columns, rows, notes }`:
+  - `id`, `badge`, `heading`, `subtitle`, `tone` identify the verb class (`一類` / `二類` / `三類` / `例外`) for the card header and color accent.
+  - `steps` is the structured pill-flow formula (`remove` / `shift` / `add` / `keep` / `same` / `memorize`); `rule` stays as a concise text summary.
+  - `vowelShift` is `{ from, to, fromLabel, toLabel }` for 第一類 pairs that shift 段, driving the 5-dan vowel strip (`あ・い・う・え・お`); `null` for 音便 or same-段 pairs.
+  - `map` is the optional structured 段 / 音便 mapping (`kind: 'row'` with 9 `{ from, to, warn, tag }` items and optional `note`, or `kind: 'onbin'` with 5 `{ from, to, line, tag, voiced }` rows). Pairs on the same 段 have `map: null`.
+  - `highlights` is the 第三類 pair of `{ tag, from, to, fromReading, toReading }` hero cards for `する` and `来る`.
   - `columns` are the table headers; `rows` are `{ from, change?, to }` triples, each a list of `{ t, c }` segments where `c` is `change` (purple) or `removed` (red double strikethrough). The 第三類 and 例外 blocks have no `change` and two columns.
-  - `notes` is a `{ t, c }` list of special-case annotations (`c` is `warn` or `tip`), printed after the table.
-  - Content is pedagogical, not minimal: supplementary explanation, extra real example rows and additional notes are welcome — the more detailed the better for a teaching app. The 例外 block heading is simply `例外`; it does not restate the data's internal `group 0` label, and notes that merely repeat another block's note are left out.
+  - `notes` is a `{ c, title, body, example? }` list of scoped special-case callouts (`c` is `warn` or `tip`), printed after the table without cross-section repetition.
+  - Content is pedagogical and scannable: the 例外 block heading is simply `例外`; it does not restate the data's internal `group 0` label, and notes that merely repeat another block's note are left out.
 - Example rows use real verbs from `vol/`, picked by the generator. Every `from` and `to` cell is byte-identical to that verb's stored `vol` for the pair's forms; a cell that is not a real dictionary word is a data error. The generator refuses to write an entry whose okurigana/reading alignment is inconsistent, and its test regenerates all 210 entries and compares them with the shipped file.
 - The tables and notes come from pure modules — `src/study/rule-conjugation.js` holds the 段 / 音便 tables and the special cases, `src/study/rule-content-builder.js` builds the entries from real verbs — and `scripts/generate-rule-content.mjs` only writes the file. A pure lookup (`src/study/rule.js`) finds the entry for a (from, to) pair. Every one of the 210 pairs has an entry; the lookup's test asserts completeness, and an absent pair is a data error that must not ship.
 
-The 小提示 block is global copy shown on every pair, not per-entry data: a plain string list rendered as a numbered list (`1. …`, `2. …`) that explains **how the mechanism works and what to watch for**, not just a study suggestion:
+The 小提示 block is global visual cheat-sheet copy shown on every pair, not per-entry data: a list of 6 structured card objects (`title`, `kind: 'rows' | 'chips' | 'text'`, plus `rows` / `chips` / `body`) rendered inside a numbered `<ol>` list (`1. …`, `2. …`) that summarizes **how the mechanism works and what to watch for** without walls of text:
 
-- how to read the page (認 從/到 → 看段/音便對應 → 用例如對照原理);
-- the 五段 段 口訣 (`辭書形 う段、ます形 い段、ない形 あ段、可能／命令／ば形 え段、意向形 お段`), that 第二類 only swaps the 語尾, and that 第三類 must be memorised as a whole;
-- the three common traps (う → わ not あ, 行く → 行った／行って, 濁音 だ／で), the る-ending 第一類 verbs (帰る、切る、知る…), ある → ない, 名詞＋する → できる, and を → が;
-- that a reverse pair is read backwards, and that 音便 cannot be reconstructed from the written form alone, so the dictionary form must be memorised.
+- 五段「五個段」速記 (`あ段` / `い段` / `う段` / `え段` / `お段`);
+- 三類動詞一句分清 (`一類` / `二類` / `三類`);
+- 三大高頻陷阱 (`う → わ`, `行く → 行った／行って`, `濁音 だ／で`);
+- 看似二類的一類動詞 (`帰る、切る、知る、入る、要る、走る、減る、滑る`);
+- 兩個必記特例 (`ある → ない`, `名詞＋する → できる`, `を → が`);
+- 反向還原技巧 (restoring 音便 via 辭書形).
 
 #### 例如（互動示範）
 

@@ -1,9 +1,10 @@
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { ArrowLeft, ChevronDown } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, AlertTriangle, ChevronDown, Lightbulb } from 'lucide-vue-next'
 import { FORMS, formName, groupLabel } from '../dict/forms.js'
 import { RULE_CONTENT } from '../data/rule-content.js'
 import { RULE_TIPS, exampleVerb, findRule, ruleTitle, targetFormIds } from '../study/rule.js'
+import { VOWEL_ROWS } from '../study/rule-conjugation.js'
 import { deriveChange } from '../study/rule-demo.js'
 import { buildRuleWhiteboard } from '../study/rule-whiteboard.js'
 import ScrollThumb from '../components/ScrollThumb.vue'
@@ -274,42 +275,169 @@ function segClass(seg) {
       <h2 class="rule-title">{{ title }}</h2>
 
       <template v-if="content">
-        <section v-for="(section, sectionIndex) in content.sections" :key="sectionIndex" class="rule-section">
-          <h3 class="rule-section-heading">{{ section.heading }}</h3>
-          <p v-if="section.rule" class="rule-line">{{ section.rule }}</p>
+        <div v-if="content.overview && content.overview.length" class="rule-overview" aria-label="變形速覽">
+          <p class="rule-overview-title">速覽</p>
+          <div class="rule-overview-rows">
+            <div
+              v-for="item in content.overview"
+              :key="item.id"
+              class="rule-overview-row"
+              :class="'rule-overview-row--' + item.tone"
+            >
+              <span class="class-badge" :class="'class-badge--' + item.tone">{{ item.badge }}</span>
+              <div v-if="item.steps" class="rule-overview-main">
+                <div class="step-flow step-flow--compact">
+                  <template v-for="(step, sIdx) in item.steps" :key="sIdx">
+                    <ArrowRight v-if="sIdx > 0" :size="12" class="step-arrow" aria-hidden="true" />
+                    <span class="step-pill step-pill--compact" :class="'step-pill--' + step.kind">
+                      <span v-if="step.prefix" class="step-prefix">{{ step.prefix }}</span>
+                      <span class="step-text">{{ step.text }}</span>
+                    </span>
+                  </template>
+                </div>
+                <span class="overview-sample" lang="ja">{{ item.sample }}</span>
+              </div>
+              <div v-else-if="item.pairs" class="overview-pairs">
+                <span v-for="(pair, pIdx) in item.pairs" :key="pIdx" class="overview-pair-pill" lang="ja">
+                  {{ pair.from }} → {{ pair.to }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section
+          v-for="(section, sectionIndex) in content.sections"
+          :key="section.id ?? sectionIndex"
+          class="rule-section"
+          :class="section.tone ? 'rule-section--' + section.tone : ''"
+        >
+          <div class="rule-section-head">
+            <span v-if="section.badge" class="class-badge" :class="'class-badge--' + section.tone">{{ section.badge }}</span>
+            <h3 class="rule-section-heading">{{ section.heading }}</h3>
+            <span v-if="section.subtitle" class="rule-section-sub">{{ section.subtitle }}</span>
+          </div>
+
+          <div v-if="section.steps && section.steps.length" class="step-flow">
+            <template v-for="(step, stepIdx) in section.steps" :key="stepIdx">
+              <ArrowRight v-if="stepIdx > 0" :size="14" class="step-arrow" aria-hidden="true" />
+              <span class="step-pill" :class="'step-pill--' + step.kind">
+                <span v-if="step.prefix" class="step-prefix">{{ step.prefix }}</span>
+                <span class="step-text">{{ step.text }}</span>
+              </span>
+            </template>
+          </div>
+
+          <div v-if="section.vowelShift" class="vowel-strip" role="group" aria-label="五段母音切換">
+            <div
+              v-for="row in VOWEL_ROWS"
+              :key="row.id"
+              class="vowel-slot"
+              :class="{
+                'vowel-slot--from': section.vowelShift.from === row.id,
+                'vowel-slot--to': section.vowelShift.to === row.id,
+              }"
+            >
+              <span v-if="section.vowelShift.from === row.id" class="vowel-tag vowel-tag--from">從</span>
+              <span v-else-if="section.vowelShift.to === row.id" class="vowel-tag vowel-tag--to">到</span>
+              <span v-else class="vowel-tag vowel-tag--empty" aria-hidden="true"></span>
+              <span class="vowel-kana" lang="ja">{{ row.kana }}</span>
+              <span class="vowel-label">{{ row.label }}</span>
+            </div>
+          </div>
+
           <!-- The 段 / 音便 mapping follows 變形設置: 字典→ます shows う→い,
                while ます→て shows い、ち、り→って. Reverse pairs flip it. -->
           <div v-if="section.map" class="rule-map">
             <p class="rule-map-label">{{ section.map.label }}</p>
-            <div v-for="(item, itemIndex) in section.map.rows" :key="itemIndex" class="rule-map-row">
-              <span class="rule-map-line" lang="ja">{{ item.line }}</span>
-              <span v-if="item.note" class="rule-map-note">{{ item.note }}</span>
+            <template v-if="section.map.kind === 'row'">
+              <div class="rule-kana-grid">
+                <div
+                  v-for="(item, itemIndex) in section.map.items"
+                  :key="itemIndex"
+                  class="kana-tile"
+                  :class="{ 'kana-tile--warn': item.warn }"
+                >
+                  <span class="kana-tile-pair" lang="ja">
+                    <span class="kana-tile-from">{{ item.from }}</span>
+                    <span class="kana-tile-arrow" aria-hidden="true">→</span>
+                    <span class="kana-tile-to">{{ item.to }}</span>
+                  </span>
+                  <span v-if="item.tag" class="kana-tile-tag">{{ item.tag }}</span>
+                </div>
+              </div>
+              <p v-if="section.map.note" class="rule-map-note">{{ section.map.note }}</p>
+            </template>
+            <div v-else-if="section.map.kind === 'onbin'" class="onbin-list">
+              <div v-for="(row, rowIndex) in section.map.rows" :key="rowIndex" class="onbin-row">
+                <div class="onbin-main">
+                  <span class="onbin-group">
+                    <span v-for="(ch, chIdx) in row.from" :key="chIdx" class="kana-chip" lang="ja">{{ ch }}</span>
+                  </span>
+                  <ArrowRight :size="14" class="onbin-arrow" aria-hidden="true" />
+                  <span class="onbin-group">
+                    <span v-for="(ch, chIdx) in row.to" :key="chIdx" class="kana-chip kana-chip--to" lang="ja">{{ ch }}</span>
+                  </span>
+                </div>
+                <div class="onbin-tags">
+                  <span v-if="row.voiced" class="onbin-tag onbin-tag--voiced">濁音</span>
+                  <span v-if="row.tag" class="onbin-tag">{{ row.tag }}</span>
+                </div>
+              </div>
             </div>
           </div>
-          <table class="rule-table">
-            <thead>
-              <tr>
-                <th v-for="col in section.columns" :key="col">{{ col }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(row, rowIndex) in section.rows" :key="rowIndex">
-                <td class="rule-cell">
-                  <span v-for="(seg, segIndex) in row.from" :key="segIndex" :class="segClass(seg)">{{ seg.t }}</span>
-                </td>
-                <td v-if="row.change" class="rule-cell rule-cell--change">
-                  <span v-for="(seg, segIndex) in row.change" :key="segIndex" :class="segClass(seg)">{{ seg.t }}</span>
-                </td>
-                <td class="rule-cell">
-                  <span v-for="(seg, segIndex) in row.to" :key="segIndex" :class="segClass(seg)">{{ seg.t }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+
+          <div v-if="section.highlights && section.highlights.length" class="hero-pair-grid">
+            <div v-for="(item, hIdx) in section.highlights" :key="hIdx" class="hero-pair-card">
+              <span class="hero-pair-tag">{{ item.tag }}</span>
+              <div class="hero-pair-word" lang="ja">{{ item.from }} → {{ item.to }}</div>
+              <div
+                v-if="item.fromReading !== item.from || item.toReading !== item.to"
+                class="hero-pair-reading"
+                lang="ja"
+              >
+                {{ item.fromReading }} → {{ item.toReading }}
+              </div>
+            </div>
+          </div>
+
+          <div class="rule-table-wrap">
+            <table class="rule-table">
+              <thead>
+                <tr>
+                  <th v-for="col in section.columns" :key="col">{{ col }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(row, rowIndex) in section.rows" :key="rowIndex">
+                  <td class="rule-cell">
+                    <span v-for="(seg, segIndex) in row.from" :key="segIndex" :class="segClass(seg)">{{ seg.t }}</span>
+                  </td>
+                  <td v-if="row.change" class="rule-cell rule-cell--change">
+                    <span v-for="(seg, segIndex) in row.change" :key="segIndex" :class="segClass(seg)">{{ seg.t }}</span>
+                  </td>
+                  <td class="rule-cell">
+                    <span v-for="(seg, segIndex) in row.to" :key="segIndex" :class="segClass(seg)">{{ seg.t }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <!-- Special cases (う→わ, 行く, ある, する→できる, …) printed as
-               warnings and tips after the table. Pure data from the builder. -->
+               compact callout cards after the table. Pure data from the builder. -->
           <ul v-if="section.notes && section.notes.length" class="rule-notes">
-            <li v-for="(note, noteIndex) in section.notes" :key="noteIndex" :class="['rule-note', 'rule-note--' + note.c]">{{ note.t }}</li>
+            <li v-for="(note, noteIndex) in section.notes" :key="noteIndex" :class="['rule-note', 'rule-note--' + note.c]">
+              <AlertTriangle v-if="note.c === 'warn'" :size="15" class="rule-note-icon" aria-hidden="true" />
+              <Lightbulb v-else :size="15" class="rule-note-icon" aria-hidden="true" />
+              <div class="rule-note-content">
+                <div class="rule-note-head">
+                  <span class="rule-note-title">{{ note.title }}</span>
+                  <span v-if="note.example" class="rule-note-example" lang="ja">{{ note.example }}</span>
+                </div>
+                <p class="rule-note-body">{{ note.body }}</p>
+              </div>
+            </li>
           </ul>
         </section>
       </template>
@@ -351,7 +479,24 @@ function segClass(seg) {
       <section class="rule-tips">
         <p class="section-label">小提示</p>
         <ol class="tips-list">
-          <li v-for="(tip, tipIndex) in RULE_TIPS" :key="tipIndex">{{ tip }}</li>
+          <li v-for="(tip, tipIndex) in RULE_TIPS" :key="tipIndex" class="tip-card">
+            <div class="tip-card-inner">
+              <p class="tip-card-title">{{ tip.title }}</p>
+              <div v-if="tip.kind === 'rows'" class="tip-rows">
+                <div v-for="(row, rIdx) in tip.rows" :key="rIdx" class="tip-row">
+                  <span class="tip-badge" :class="'tip-badge--' + row.tone" lang="ja">{{ row.badge }}</span>
+                  <span class="tip-row-text">{{ row.text }}</span>
+                </div>
+              </div>
+              <div v-else-if="tip.kind === 'chips'" class="tip-chips-block">
+                <div class="tip-chips">
+                  <span v-for="chip in tip.chips" :key="chip" class="tip-chip" lang="ja">{{ chip }}</span>
+                </div>
+                <p v-if="tip.caption" class="tip-caption">{{ tip.caption }}</p>
+              </div>
+              <p v-else-if="tip.body" class="tip-body">{{ tip.body }}</p>
+            </div>
+          </li>
         </ol>
       </section>
     </div>
@@ -533,90 +678,589 @@ function segClass(seg) {
 }
 
 .rule-title {
-  margin: 14px 0 14px;
-  font-size: 1.15rem;
-  font-weight: 600;
+  margin: 14px 0 12px;
+  font-size: 1.12rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.rule-section {
-  margin-bottom: 22px;
+/* At-a-glance overview card: one compact summary before the 4 full tables. */
+.rule-overview {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
 }
 
-.rule-section-heading {
-  margin: 0 0 6px;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.rule-line {
+.rule-overview-title {
   margin: 0 0 10px;
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   color: var(--ink-soft);
 }
 
-/* The 段 / 音便 mapping: one centred line per group, with its optional note. */
+.rule-overview-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rule-overview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.rule-overview-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rule-overview-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.overview-sample {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.overview-pairs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.overview-pair-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-amber-border);
+  background: var(--rule-amber-bg);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Class badges shared by overview, section cards, and tips. */
+.class-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+
+.class-badge--godan {
+  color: var(--rule-purple);
+  background: var(--rule-purple-bg);
+  border-color: var(--rule-purple-border);
+}
+
+.class-badge--ichidan {
+  color: var(--rule-blue);
+  background: var(--rule-blue-bg);
+  border-color: var(--rule-blue-border);
+}
+
+.class-badge--irregular {
+  color: var(--rule-amber);
+  background: var(--rule-amber-bg);
+  border-color: var(--rule-amber-border);
+}
+
+.class-badge--exception {
+  color: var(--rule-red);
+  background: var(--rule-red-bg);
+  border-color: var(--rule-red-border);
+}
+
+/* Verb-class card */
+.rule-section {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.rule-section--godan {
+  border-left-color: var(--rule-purple);
+}
+
+.rule-section--ichidan {
+  border-left-color: var(--rule-blue);
+}
+
+.rule-section--irregular {
+  border-left-color: var(--rule-amber);
+}
+
+.rule-section--exception {
+  border-left-color: var(--rule-red);
+}
+
+.rule-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rule-section-heading {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.rule-section-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Visual step formula pills */
+.step-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.step-flow--compact {
+  gap: 4px;
+  margin: 0;
+}
+
+.step-arrow {
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.step-pill--compact {
+  padding: 2px 8px;
+  font-size: 0.76rem;
+}
+
+.step-pill--remove {
+  color: var(--rule-red);
+  background: var(--rule-red-bg);
+  border-color: var(--rule-red-border);
+}
+
+.step-pill--remove .step-text {
+  text-decoration: line-through;
+  text-decoration-style: double;
+}
+
+.step-pill--shift {
+  color: var(--rule-purple);
+  background: var(--rule-purple-bg);
+  border-color: var(--rule-purple-border);
+}
+
+.step-pill--add {
+  color: var(--rule-blue);
+  background: var(--rule-blue-bg);
+  border-color: var(--rule-blue-border);
+}
+
+.step-pill--keep {
+  color: var(--ink-soft);
+  background: var(--surface-strong);
+  border-color: var(--line);
+}
+
+.step-pill--same {
+  color: var(--rule-green);
+  background: var(--rule-green-bg);
+  border-color: var(--rule-green-border);
+}
+
+.step-pill--memorize {
+  color: var(--rule-amber);
+  background: var(--rule-amber-bg);
+  border-color: var(--rule-amber-border);
+}
+
+/* 5-Dan vowel strip */
+.vowel-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.vowel-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-strong);
+  color: var(--muted);
+}
+
+.vowel-slot--from {
+  border-color: var(--rule-purple-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.vowel-slot--to {
+  border-color: var(--rule-purple);
+  background: var(--rule-purple-bg);
+  color: var(--rule-purple);
+}
+
+.vowel-tag {
+  min-height: 16px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.vowel-tag--from {
+  color: var(--ink-soft);
+  background: var(--tint);
+}
+
+.vowel-tag--to {
+  color: var(--accent-ink);
+  background: var(--rule-purple);
+}
+
+.vowel-tag--empty {
+  visibility: hidden;
+}
+
+.vowel-kana {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vowel-label {
+  font-size: 0.68rem;
+}
+
+/* The 段 / 音便 mapping: 3x3 kana grid or structured 音便 rows. */
 .rule-map {
-  margin: 2px 0 12px;
+  margin: 0 0 12px;
   padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-strong);
+}
+
+.rule-map-label {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.rule-kana-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kana-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 5px 4px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
 }
 
-.rule-map-label {
-  margin: 0 0 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
+.kana-tile--warn {
+  border-color: var(--rule-amber-border);
+  background: var(--rule-amber-bg);
+}
+
+.kana-tile-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.kana-tile-from {
   color: var(--ink-soft);
 }
 
-.rule-map-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  margin: 6px 0;
+.kana-tile-arrow {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
-.rule-map-line {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--highlight);
-  letter-spacing: 0.04em;
+.kana-tile-to {
+  color: var(--rule-purple);
+}
+
+.kana-tile--warn .kana-tile-to {
+  color: var(--rule-amber);
+}
+
+.kana-tile-tag {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--rule-red-bg);
+  color: var(--rule-red);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 15px;
 }
 
 .rule-map-note {
+  margin: 8px 0 0;
   font-size: 0.78rem;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--rule-amber);
+  text-align: center;
 }
 
-/* Special cases: warnings in the error colour, tips in the soft ink. */
+.onbin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onbin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.onbin-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.onbin-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kana-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kana-chip--to {
+  border-color: var(--rule-purple-border);
+  background: var(--rule-purple-bg);
+  color: var(--rule-purple);
+}
+
+.onbin-arrow {
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.onbin-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.onbin-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.onbin-tag--voiced {
+  color: var(--rule-red);
+  background: var(--rule-red-bg);
+  border-color: var(--rule-red-border);
+}
+
+/* Section 3 irregular hero cards */
+.hero-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.hero-pair-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  border: 1px solid var(--rule-amber-border);
+  border-radius: 12px;
+  background: var(--rule-amber-bg);
+  text-align: center;
+}
+
+.hero-pair-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--rule-amber);
+  letter-spacing: 0.06em;
+}
+
+.hero-pair-word {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-pair-reading {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+/* Special cases: compact callout cards with icons */
 .rule-notes {
   list-style: none;
   margin: 12px 0 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .rule-note {
-  padding: 8px 12px;
-  margin: 6px 0;
-  border-left: 3px solid var(--line);
-  border-radius: 0 8px 8px 0;
-  background: var(--surface);
-  font-size: 0.86rem;
-  line-height: 1.65;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-strong);
+  font-size: 0.84rem;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 
 .rule-note--warn {
-  border-left-color: var(--error);
-  color: var(--error);
+  border-color: var(--rule-red-border);
+  background: var(--rule-red-bg);
+  color: var(--rule-red);
 }
 
 .rule-note--tip {
-  border-left-color: var(--accent);
+  border-color: var(--rule-purple-border);
+  background: var(--rule-purple-bg);
+  color: var(--ink);
+}
+
+.rule-note-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.rule-note--tip .rule-note-icon {
+  color: var(--rule-purple);
+}
+
+.rule-note-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.rule-note-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rule-note-title {
+  font-weight: 700;
+}
+
+.rule-note-example {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.rule-note-body {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
 }
 
 /* The middle 變形 column reads as a short centred annotation. */
@@ -628,6 +1272,7 @@ function segClass(seg) {
    double strikethrough (紅色雙刪除線、紅色字體). */
 .seg--change {
   color: var(--highlight);
+  font-weight: 600;
 }
 
 .seg--removed {
@@ -636,10 +1281,21 @@ function segClass(seg) {
   text-decoration-style: double;
 }
 
+.rule-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
 .rule-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.rule-table thead {
+  background: var(--surface-strong);
 }
 
 .rule-table th,
@@ -651,9 +1307,9 @@ function segClass(seg) {
 }
 
 .rule-table th {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink-soft);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   letter-spacing: 0.06em;
 }
 
@@ -717,17 +1373,137 @@ function segClass(seg) {
   padding-top: 0;
 }
 
-/* 小提示 is a numbered list: 1. … 2. … */
+/* 小提示 is a numbered list of cheat-sheet cards: 1. … 2. … */
 .tips-list {
   margin: 0;
-  padding-left: 1.4em;
-  font-size: 0.9rem;
-  line-height: 1.7;
+  padding-left: 1.5em;
+  font-size: 0.88rem;
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
-.tips-list li {
-  margin: 6px 0;
-  padding-left: 0.2em;
+.tip-card {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.tip-card::marker {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.tip-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tip-card-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.tip-badge {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tip-badge--purple {
+  color: var(--rule-purple);
+  background: var(--rule-purple-bg);
+  border-color: var(--rule-purple-border);
+}
+
+.tip-badge--godan {
+  color: var(--rule-purple);
+  background: var(--rule-purple-bg);
+  border-color: var(--rule-purple-border);
+}
+
+.tip-badge--ichidan {
+  color: var(--rule-blue);
+  background: var(--rule-blue-bg);
+  border-color: var(--rule-blue-border);
+}
+
+.tip-badge--irregular {
+  color: var(--rule-amber);
+  background: var(--rule-amber-bg);
+  border-color: var(--rule-amber-border);
+}
+
+.tip-badge--warn {
+  color: var(--rule-red);
+  background: var(--rule-red-bg);
+  border-color: var(--rule-red-border);
+}
+
+.tip-badge--tip {
+  color: var(--rule-blue);
+  background: var(--rule-blue-bg);
+  border-color: var(--rule-blue-border);
+}
+
+.tip-row-text {
+  color: var(--ink-soft);
+  min-width: 0;
+}
+
+.tip-chips-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tip-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-amber-border);
+  background: var(--rule-amber-bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tip-caption {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.tip-body {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
 }
 </style>

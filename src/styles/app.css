@@ -77,6 +77,22 @@
   --wb-fill-red: #fee2e2;
   --wb-fill-green: #dcfce7;
   --wb-fill-purple: #ede9fe;
+  /* Visual 變形說明 cards, step pills, vowel strip and callout tokens. */
+  --rule-purple: #6d28d9;
+  --rule-purple-bg: rgba(124, 58, 237, 0.1);
+  --rule-purple-border: rgba(124, 58, 237, 0.28);
+  --rule-red: #dc2626;
+  --rule-red-bg: rgba(220, 38, 38, 0.09);
+  --rule-red-border: rgba(220, 38, 38, 0.28);
+  --rule-blue: #2563eb;
+  --rule-blue-bg: rgba(37, 99, 235, 0.09);
+  --rule-blue-border: rgba(37, 99, 235, 0.26);
+  --rule-amber: #b45309;
+  --rule-amber-bg: rgba(217, 119, 6, 0.11);
+  --rule-amber-border: rgba(217, 119, 6, 0.3);
+  --rule-green: #15803d;
+  --rule-green-bg: rgba(22, 163, 74, 0.1);
+  --rule-green-border: rgba(22, 163, 74, 0.28);
   /* Decelerating: the entrance of a turn and the return of a release that
      never crossed the threshold. Its speed at the start is set close to the
      speed an exit carries into the handover, so the pace does not change
@@ -166,6 +182,21 @@
     --wb-fill-red: rgba(248, 113, 113, 0.24);
     --wb-fill-green: rgba(74, 222, 128, 0.24);
     --wb-fill-purple: rgba(196, 181, 253, 0.22);
+    --rule-purple: #c4b5fd;
+    --rule-purple-bg: rgba(196, 181, 253, 0.15);
+    --rule-purple-border: rgba(196, 181, 253, 0.32);
+    --rule-red: #fca5a5;
+    --rule-red-bg: rgba(248, 113, 113, 0.14);
+    --rule-red-border: rgba(248, 113, 113, 0.32);
+    --rule-blue: #93c5fd;
+    --rule-blue-bg: rgba(96, 165, 250, 0.15);
+    --rule-blue-border: rgba(96, 165, 250, 0.32);
+    --rule-amber: #fcd34d;
+    --rule-amber-bg: rgba(251, 191, 36, 0.15);
+    --rule-amber-border: rgba(251, 191, 36, 0.32);
+    --rule-green: #86efac;
+    --rule-green-bg: rgba(74, 222, 128, 0.14);
+    --rule-green-border: rgba(74, 222, 128, 0.32);
   }
 }
 
@@ -229,6 +260,21 @@
   --wb-fill-red: rgba(248, 113, 113, 0.24);
   --wb-fill-green: rgba(74, 222, 128, 0.24);
   --wb-fill-purple: rgba(196, 181, 253, 0.22);
+  --rule-purple: #c4b5fd;
+  --rule-purple-bg: rgba(196, 181, 253, 0.15);
+  --rule-purple-border: rgba(196, 181, 253, 0.32);
+  --rule-red: #fca5a5;
+  --rule-red-bg: rgba(248, 113, 113, 0.14);
+  --rule-red-border: rgba(248, 113, 113, 0.32);
+  --rule-blue: #93c5fd;
+  --rule-blue-bg: rgba(96, 165, 250, 0.15);
+  --rule-blue-border: rgba(96, 165, 250, 0.32);
+  --rule-amber: #fcd34d;
+  --rule-amber-bg: rgba(251, 191, 36, 0.15);
+  --rule-amber-border: rgba(251, 191, 36, 0.32);
+  --rule-green: #86efac;
+  --rule-green-bg: rgba(74, 222, 128, 0.14);
+  --rule-green-border: rgba(74, 222, 128, 0.32);
 }
 
 * {

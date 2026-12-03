@@ -106,6 +106,14 @@ export const ROW_LABEL = {
   ta: '音便（た形）', te: '音便（て形）',
 }
 
+export const VOWEL_ROWS = [
+  { id: 'a', kana: 'あ', label: 'あ段' },
+  { id: 'i', kana: 'い', label: 'い段' },
+  { id: 'u', kana: 'う', label: 'う段' },
+  { id: 'e', kana: 'え', label: 'え段' },
+  { id: 'o', kana: 'お', label: 'お段' },
+]
+
 // 一段: the 語幹 never changes; only the 語尾 is swapped.
 export const ICHIDAN_SUFFIX = {
   'dictionary-form': 'る',
@@ -253,7 +261,151 @@ export function mappingLines(from, to) {
 }
 
 export function mappingLabel(from, to) {
-  return (isOnbin(from) || isOnbin(to)) ? '變形的音變如下：' : '假名對應如下：'
+  return (isOnbin(from) || isOnbin(to)) ? '變形的音便如下：' : '假名對應如下：'
+}
+
+const ONBIN_SHORT_TAG = {
+  っ: '促音便',
+  ん: '撥音便',
+  い: 'イ音便',
+  し: '不變音',
+}
+
+// Structured mapping data for the visual grid / 音便 cards in 變形說明.
+export function mappingData(from, to) {
+  const fOnbin = isOnbin(from)
+  const tOnbin = isOnbin(to)
+  const fRow = GODAN_ROW[from]
+  const tRow = GODAN_ROW[to]
+  if (!fOnbin && !tOnbin && fRow === tRow) return null
+
+  if (!fOnbin && !tOnbin) {
+    const waWarning = fRow === 'a' || tRow === 'a'
+    const items = GODAN_ENDINGS.map((ending) => {
+      const f = godanParts(from, ending)
+      const t = godanParts(to, ending)
+      const warn = ending === 'う' && waWarning
+      return { from: f.kana, to: t.kana, warn, tag: warn ? '非あ' : '' }
+    })
+    return {
+      kind: 'row',
+      label: '假名對應',
+      items,
+      note: waWarning ? 'う 結尾走「わ」，不是「あ」' : '',
+    }
+  }
+
+  const groups = new Map()
+  for (const ending of ONBIN_ORDER) {
+    const f = godanParts(from, ending)
+    const t = godanParts(to, ending)
+    const voiced = VOICED_ENDINGS.has(ending)
+    let key, member, tag
+    if (tOnbin && !fOnbin) {
+      key = t.kana + t.suffix
+      member = f.kana
+      tag = ONBIN_SHORT_TAG[t.kana] ?? ''
+    } else if (fOnbin && !tOnbin) {
+      key = f.kana + f.suffix
+      member = t.kana
+      tag = ONBIN_SHORT_TAG[f.kana] ?? ''
+    } else {
+      key = t.kana + t.suffix
+      member = f.kana + f.suffix
+      tag = ONBIN_SHORT_TAG[t.kana] ?? ''
+    }
+    if (!groups.has(key)) groups.set(key, { members: [], tag, voiced })
+    const group = groups.get(key)
+    if (!group.members.includes(member)) group.members.push(member)
+    if (voiced) group.voiced = true
+  }
+
+  const reverse = fOnbin && !tOnbin
+  return {
+    kind: 'onbin',
+    label: (fOnbin && tOnbin) ? 'た／て 對應' : '音便對應',
+    rows: [...groups.entries()].map(([key, group]) => ({
+      from: reverse ? [key] : group.members,
+      to: reverse ? group.members : [key],
+      line: reverse
+        ? `${key} → ${group.members.join('、')}`
+        : `${group.members.join('、')} → ${key}`,
+      tag: group.tag,
+      voiced: group.voiced,
+    })),
+  }
+}
+
+export function godanVowelShift(from, to) {
+  const fRow = GODAN_ROW[from]
+  const tRow = GODAN_ROW[to]
+  if (isOnbin(from) || isOnbin(to) || fRow === tRow) return null
+  return {
+    from: fRow,
+    to: tRow,
+    fromLabel: ROW_LABEL[fRow],
+    toLabel: ROW_LABEL[tRow],
+  }
+}
+
+export function godanSteps(from, to) {
+  const fRow = GODAN_ROW[from]
+  const tRow = GODAN_ROW[to]
+  const fSuffix = GODAN_SUFFIX[from]
+  const tSuffix = GODAN_SUFFIX[to]
+  const fOnbin = isOnbin(from)
+  const tOnbin = isOnbin(to)
+
+  if (fOnbin && tOnbin) {
+    return [
+      { kind: 'keep', text: '音便詞幹不變' },
+      { kind: 'shift', text: from === 'ta-form' ? 'た→て・だ→で' : 'て→た・で→だ' },
+    ]
+  }
+  if (fOnbin && !tOnbin) {
+    const steps = [{ kind: 'shift', text: `音便還原 → ${ROW_LABEL[tRow]}` }]
+    if (tSuffix) steps.push({ kind: 'add', prefix: '＋', text: suffixLabel(to) })
+    return steps
+  }
+  if (!fOnbin && tOnbin) {
+    const steps = []
+    if (fSuffix) steps.push({ kind: 'remove', prefix: '去', text: suffixLabel(from) })
+    steps.push({ kind: 'shift', text: '依音便換尾' })
+    steps.push({ kind: 'add', prefix: '＋', text: suffixLabel(to) })
+    return steps
+  }
+  if (fRow === tRow) {
+    const steps = [{ kind: 'keep', text: `維持 ${ROW_LABEL[fRow]}` }]
+    if (fSuffix) steps.push({ kind: 'remove', prefix: '去', text: suffixLabel(from) })
+    if (tSuffix) steps.push({ kind: 'add', prefix: '＋', text: suffixLabel(to) })
+    return steps
+  }
+  const steps = []
+  if (fSuffix) steps.push({ kind: 'remove', prefix: '去', text: suffixLabel(from) })
+  steps.push({ kind: 'shift', text: `${ROW_LABEL[fRow]} → ${ROW_LABEL[tRow]}` })
+  if (tSuffix) steps.push({ kind: 'add', prefix: '＋', text: suffixLabel(to) })
+  return steps
+}
+
+export function ichidanSteps(from, to) {
+  const fs = ICHIDAN_SUFFIX[from]
+  const ts = ICHIDAN_SUFFIX[to]
+  if (fs === ts) {
+    return [{ kind: 'same', text: `同形・不用變（皆為 ${fs}）` }]
+  }
+  return [
+    { kind: 'keep', text: '語幹不動' },
+    { kind: 'remove', prefix: '去', text: fs },
+    { kind: 'add', prefix: '＋', text: ts },
+  ]
+}
+
+export function irregularSteps() {
+  return [{ kind: 'memorize', text: '不套用規律・整組記憶' }]
+}
+
+export function exceptionSteps() {
+  return [{ kind: 'memorize', text: '個別記憶・勿套用常規' }]
 }
 
 // A generic rule line for a 五段 pair. The old generator used 読む as the only
@@ -266,13 +418,20 @@ export function godanRule(from, to) {
   const tSuffix = GODAN_SUFFIX[to]
   const fOnbin = isOnbin(from)
   const tOnbin = isOnbin(to)
+  if (fOnbin && tOnbin) {
+    return `音便詞幹不變，把語尾的「${suffixLabel(from)}」換成「${suffixLabel(to)}」。`
+  }
+  if (fOnbin && !tOnbin) {
+    const base = `先將音便還原成 ${ROW_LABEL[tRow]}`
+    return tSuffix ? `${base}，再接上「${suffixLabel(to)}」。` : `${base}，後面不再加語尾。`
+  }
   const steps = []
 
   if (fSuffix) {
     steps.push(`去掉語尾「${suffixLabel(from)}」`)
   }
-  if (fOnbin || tOnbin) {
-    steps.push('把最後一個假名按下面的音便表換過來（音便是特例，不照 段 走）')
+  if (tOnbin) {
+    steps.push('把最後一個假名依音便表轉換')
   } else if (fRow !== tRow) {
     steps.push(`把最後一個假名由 ${ROW_LABEL[fRow]} 改成 ${ROW_LABEL[tRow]}`)
   } else {
@@ -298,6 +457,8 @@ export function ichidanRule(from, to) {
 // --- Special annotations ---------------------------------------------------
 // Every note carries the pair condition that makes it relevant, so a 變形說明
 // page only prints the special cases that actually apply to its 從 / 到.
+// Notes are scoped strictly to their own verb class so blocks don't repeat
+// each other.
 
 const A_ROW_FORMS = new Set(['nai-form', 'nakatta-form', 'passive-form', 'causative-form'])
 const MASU_FORMS = new Set(['masu-form', 'masu-form-negative', 'masu-form-past', 'masu-form-past-negative'])
@@ -306,111 +467,104 @@ const LOOK_FORMS = new Set(['dictionary-form', 'masu-form', 'nai-form', 'ta-form
 const NOTES = [
   {
     c: 'warn',
-    t: '⚠️ あ段 的唯一例外：う 結尾不能接「あ」，要改成「わ」。買う → 買わない／買わせる／買われる，不是「買あない」。',
+    title: 'う 結尾改「わ」',
+    body: '不接「あ」',
+    example: '買う → 買わない',
     when: (f, t) => A_ROW_FORMS.has(f) || A_ROW_FORMS.has(t),
   },
   {
-    c: 'warn',
-    t: '⚠️ 行く（含 持って行く、連れて行く）是 か行 的唯一例外：走促音便，行く → 行った／行って，不是「行いた／行いて」。',
+    c: 'tip',
+    title: 'ぐ・む・ぶ・ぬ 接濁音',
+    body: '音便後面用 だ／で，其餘用 た／て',
+    example: '読む → 読んだ／読んで',
     when: (f, t) => isOnbin(f) || isOnbin(t),
   },
   {
-    c: 'warn',
-    t: '⚠️ 問う／請う 等「〜う」走 う音便：問う → 問うた／問うて（現代較常用 質問した／頼んだ）。本教材未收這些詞。',
-    when: (f, t) => isOnbin(f) || isOnbin(t),
+    c: 'tip',
+    title: 'ます形家族同在 い段',
+    body: '只需替換禮貌語尾',
+    example: 'ます → ません／ました',
+    when: (f, t) => MASU_FORMS.has(f) && MASU_FORMS.has(t),
   },
   {
     c: 'warn',
-    t: '⚠️ ある 的否定不是「あらない」，而是直接用 ない／なかった；但ます形仍是 あります。',
-    when: (f, t) => f === 'nai-form' || t === 'nai-form' || f === 'nakatta-form' || t === 'nakatta-form',
-  },
-  {
-    c: 'warn',
-    t: '⚠️ 「名詞＋する」的可能形是 できる（勉強する → 勉強できる），不是「〜される」或「〜しられる」。',
-    when: (f, t) => f === 'potential-form' || t === 'potential-form',
-  },
-  {
-    c: 'warn',
-    t: '⚠️ 「〜をする」變可能形時，助詞一起改：無理をする → 無理ができる、世話をする → 世話ができる。',
-    when: (f, t) => f === 'potential-form' || t === 'potential-form',
-  },
-  {
-    c: 'warn',
-    t: '⚠️ 帰る／切る／知る／入る／要る／走る／減る／滑る 雖是「〜る」，卻是 第一類：帰る → 帰ります／帰らない／帰って，不是 帰ます／帰ない／帰て。',
+    title: '看似二類的一類動詞',
+    body: '帰る・切る・知る・入る・要る・走る 等走五段',
+    example: '帰る → 帰ります／帰って',
     when: (f, t) => LOOK_FORMS.has(f) || LOOK_FORMS.has(t),
-  },
-  {
-    c: 'tip',
-    t: '💡 記憶口訣：辭書形在 う段、ます形在 い段、ない形在 あ段、可能形／命令形／ば形在 え段、意向形在 お段。',
-    when: () => true,
-  },
-  {
-    c: 'tip',
-    t: '💡 た形 與 て形 共用同一個音便語尾，只差最後的 た／て（濁音 だ／で）：買った／買って、読んだ／読んで。',
-    when: (f, t) => isOnbin(f) || isOnbin(t),
-  },
-  {
-    c: 'tip',
-    t: '💡 音便後面是否濁音，看原本的語尾：ぐ、む、ぶ、ぬ → いだ／んだ／いで／んで；其餘 → いた／った／いて／って。',
-    when: (f, t) => isOnbin(f) || isOnbin(t),
-  },
-  {
-    c: 'tip',
-    t: '💡 ます形 家族只是把禮貌語尾疊起來：ます → ません（否定）／ました（過去）／ませんでした（過去否定），語尾假名都在 い段。',
-    when: (f, t) => MASU_FORMS.has(f) || MASU_FORMS.has(t),
-  },
-  {
-    c: 'tip',
-    t: '💡 いらっしゃる／おっしゃる／なさる／くださる／ござる 的ます形是「〜います」而非「〜ります」；本教材未收，考試常考。',
-    when: (f, t) => MASU_FORMS.has(f) || MASU_FORMS.has(t),
-  },
-  {
-    c: 'tip',
-    t: '💡 第二類的 可能形 與 受身形 同形（食べられる）；口語常「ら抜き」成 食べれる，初學先記課本的 られる。',
-    when: (f, t) => f === 'potential-form' || t === 'potential-form' || f === 'passive-form' || t === 'passive-form',
-  },
-  {
-    c: 'tip',
-    t: '💡する 的三個易混形：使役 させる、受身 される、可能 できる，別把 さ／せ 混在一起。',
-    when: (f, t) => f === 'causative-form' || t === 'causative-form' || f === 'passive-form' || t === 'passive-form',
   },
 ]
 
 export function specialNotes(from, to) {
-  return NOTES.filter((note) => note.when(from, to)).map((note) => ({ t: note.t, c: note.c }))
+  return NOTES
+    .filter((note) => note.when(from, to))
+    .map(({ c, title, body, example }) => ({ c, title, body, ...(example ? { example } : {}) }))
 }
 
-// Notes for the 一段 block: the same pair, but phrased for the 語尾-only rule.
+// Notes for the 一段 block: scoped strictly to 一段 rules.
 export function ichidanNotes(from, to) {
-  const notes = [
-    { c: 'tip', t: '💡 第二類（一段）的語幹永遠不動，只換語尾：食べる → 食べます／食べない／食べて／食べられる。' },
-  ]
+  const notes = []
   if (ICHIDAN_SUFFIX[from] === ICHIDAN_SUFFIX[to]) {
-    notes.push({ c: 'warn', t: '⚠️ 這一對的兩個形剛好同形：可能形與受身形都是「〜られる」，不是漏寫。' })
-  }
-  if (from === 'imperative-form' || to === 'imperative-form') {
-    notes.push({ c: 'tip', t: '💡 命令形口語也用「〜よ」（食べよ／見よ）；課本先記「〜ろ」。' })
+    notes.push({
+      c: 'warn',
+      title: '兩形同形',
+      body: '可能形與受身形皆為 られる',
+      example: '食べられる',
+    })
   }
   if (from === 'potential-form' || to === 'potential-form') {
-    notes.push({ c: 'tip', t: '💡 口語的「ら抜き」（食べれる／見れる）很常見，但考試請寫 られる。' })
+    notes.push({
+      c: 'tip',
+      title: '口語「ら抜き」',
+      body: '口語常見 食べれる，課本與考試寫 られる',
+    })
+  }
+  if (from === 'imperative-form' || to === 'imperative-form') {
+    notes.push({
+      c: 'tip',
+      title: '書面語「〜よ」',
+      body: '除 〜ろ 外也常見 食べよ／見よ',
+    })
   }
   if (from === 'volitional-form' || to === 'volitional-form') {
-    notes.push({ c: 'tip', t: '💡 意向形 よう 表「～吧」；ます形 的 ましょう 是它的禮貌說法。' })
+    notes.push({
+      c: 'tip',
+      title: '禮貌對應',
+      body: '〜よう 的禮貌說法是 〜ましょう',
+    })
   }
   return notes
 }
 
 // Notes for the 不規則 / 例外 blocks.
 export function irregularNotes(from, to) {
-  const notes = [
-    { c: 'warn', t: '⚠️ する／来る 不套用 段 的規律，語幹的讀音也會變，請整組死記。' },
-  ]
+  const notes = []
   if (from === 'potential-form' || to === 'potential-form') {
-    notes.push({ c: 'warn', t: '⚠️ する → できる；「〜をする」→「〜ができる」（無理をする → 無理ができる）。' })
-    notes.push({ c: 'tip', t: '💡 来る 的可能形是 来られる（こられる），受身形也是 来られる，兩者同形。' })
+    notes.push({
+      c: 'warn',
+      title: 'する → できる',
+      body: '「〜をする」助詞一併改 が',
+      example: '無理をする → 無理ができる',
+    })
+    notes.push({
+      c: 'tip',
+      title: '来る 可能與受身同形',
+      body: '兩者皆為 来られる（こられる）',
+    })
+  }
+  if (from === 'causative-form' || to === 'causative-form' || from === 'passive-form' || to === 'passive-form') {
+    notes.push({
+      c: 'tip',
+      title: 'する 三形區分',
+      body: '使役 させる・受身 される・可能 できる',
+    })
   }
   if (from === 'imperative-form' || to === 'imperative-form') {
-    notes.push({ c: 'tip', t: '💡 する 的命令形有 しろ／せよ，来る 是 来い（こい）。' })
+    notes.push({
+      c: 'tip',
+      title: '命令形寫法',
+      body: 'する 有 しろ／せよ；来る 為 来い（こい）',
+    })
   }
   return notes
 }
@@ -418,13 +572,28 @@ export function irregularNotes(from, to) {
 export function exceptionNotes(from, to) {
   const notes = []
   if (isOnbin(from) || isOnbin(to)) {
-    notes.push({ c: 'warn', t: '⚠️ 行く 是 か行 例外：行った／行って（促音便），不是 行いた／行いて。' })
+    notes.push({
+      c: 'warn',
+      title: '行く 是 か行例外',
+      body: '走促音便，不是 行いた／行いて',
+      example: '行く → 行った／行って',
+    })
   }
   if (from === 'nai-form' || to === 'nai-form' || from === 'nakatta-form' || to === 'nakatta-form') {
-    notes.push({ c: 'warn', t: '⚠️ ある 的否定是 ない／なかった，沒有「あらない」。' })
+    notes.push({
+      c: 'warn',
+      title: 'ある 的否定特例',
+      body: '沒有「あらない」，直接用 ない／なかった',
+      example: 'ある → ない',
+    })
   }
   if (from === 'potential-form' || to === 'potential-form') {
-    notes.push({ c: 'warn', t: '⚠️ 無理をする → 無理ができる、世話をする → 世話ができる（を → が）。' })
+    notes.push({
+      c: 'warn',
+      title: '「〜をする」助詞改 が',
+      body: '可能形時 を 改為 が',
+      example: '世話をする → 世話ができる',
+    })
   }
   return notes
 }

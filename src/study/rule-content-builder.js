@@ -12,7 +12,9 @@ import {
   GODAN_ENDINGS, ONBIN_ORDER, GODAN_ROW, ROW_LABEL,
   ICHIDAN_SUFFIX, IRREGULAR_SUFFIX,
   godanParts, godanEnding, isOnbin, suffixLabel,
-  mappingLines, mappingLabel, godanRule, ichidanRule,
+  mappingData, godanVowelShift,
+  godanSteps, ichidanSteps, irregularSteps, exceptionSteps,
+  godanRule, ichidanRule,
   specialNotes, ichidanNotes, irregularNotes, exceptionNotes,
   orderedPairs,
 } from './rule-conjugation.js'
@@ -163,42 +165,115 @@ export function buildEntry(examples, from, to) {
     ? ONBIN_ORDER.map((ending) => EXAMPLE_GODAN.map((key) => examples[key]).find(({ verb }) => godanEndingOf(verb) === ending))
     : EXAMPLE_GODAN.map((key) => examples[key])
 
-  const map = mappingLines(from, to)
+  const kau = examples['買う'].verb
+  const taberu = examples['食べる'].verb
+  const suru = examples['する'].verb
+  const kuru = examples['来る'].verb
+
+  const overview = [
+    {
+      id: 'godan',
+      badge: '一類',
+      tone: 'godan',
+      steps: godanSteps(from, to),
+      sample: `${kau[from].vol} → ${kau[to].vol}`,
+    },
+    {
+      id: 'ichidan',
+      badge: '二類',
+      tone: 'ichidan',
+      steps: ichidanSteps(from, to),
+      sample: `${taberu[from].vol} → ${taberu[to].vol}`,
+    },
+    {
+      id: 'irregular',
+      badge: '三類',
+      tone: 'irregular',
+      pairs: [
+        { from: suru[from].vol, to: suru[to].vol },
+        { from: kuru[from].vol, to: kuru[to].vol },
+      ],
+    },
+  ]
+
   const sections = [
     {
-      heading: '1. 第一類動詞（五段動詞／動一）',
+      id: 'godan',
+      badge: '一類',
+      heading: '第一類動詞',
+      subtitle: '五段動詞',
+      tone: 'godan',
       rule: godanRule(from, to),
-      map: map ? { label: mappingLabel(from, to), rows: map } : null,
+      steps: godanSteps(from, to),
+      vowelShift: godanVowelShift(from, to),
+      map: mappingData(from, to),
+      highlights: null,
       columns: columns(from, to),
       rows: godanVerbs.filter(Boolean).map(({ verb }) => godanRow(verb, from, to)),
       notes: specialNotes(from, to),
     },
     {
-      heading: '2. 第二類動詞（一段動詞／動二）',
+      id: 'ichidan',
+      badge: '二類',
+      heading: '第二類動詞',
+      subtitle: '一段動詞',
+      tone: 'ichidan',
       rule: ichidanRule(from, to),
+      steps: ichidanSteps(from, to),
+      vowelShift: null,
       map: null,
+      highlights: null,
       columns: columns(from, to),
       rows: EXAMPLE_ICHIDAN.map((key) => ichidanRow(examples[key].verb, from, to)),
       notes: ichidanNotes(from, to),
     },
     {
-      heading: '3. 第三類動詞（カ變・サ變／不規則動詞）',
-      rule: '不套用 段 或 音便，整組記憶。注意 する 的可能形是 できる，来る 的讀音會跟著形改變。',
+      id: 'irregular',
+      badge: '三類',
+      heading: '第三類動詞',
+      subtitle: 'カ變・サ變',
+      tone: 'irregular',
+      rule: '不規則變化，整組記憶。',
+      steps: irregularSteps(),
+      vowelShift: null,
       map: null,
+      highlights: [
+        {
+          tag: 'サ變',
+          from: suru[from].vol,
+          to: suru[to].vol,
+          fromReading: suru[from].japanese,
+          toReading: suru[to].japanese,
+        },
+        {
+          tag: 'カ變',
+          from: kuru[from].vol,
+          to: kuru[to].vol,
+          fromReading: kuru[from].japanese,
+          toReading: kuru[to].japanese,
+        },
+      ],
       columns: columns(from, to, false),
       rows: EXAMPLE_IRREGULAR.map((key) => plainRow(examples[key].verb, from, to)),
       notes: irregularNotes(from, to),
     },
     {
-      heading: '4. 例外',
-      rule: '行く、ある、帰る、する、来る 等特殊動詞：下面列出它們在這一對形上的實際寫法。',
+      id: 'exception',
+      badge: '例外',
+      heading: '例外',
+      subtitle: '常見特例',
+      tone: 'exception',
+      rule: '以下特殊動詞請留意實際寫法。',
+      steps: exceptionSteps(),
+      vowelShift: null,
       map: null,
+      highlights: null,
       columns: columns(from, to, false),
       rows: EXAMPLE_EXCEPTION.map((key) => plainRow(examples[key].verb, from, to)),
       notes: exceptionNotes(from, to),
     },
   ]
-  return { from, to, sections }
+  return { from, to, overview, sections }
 }
 
 // All 210 ordered pairs.

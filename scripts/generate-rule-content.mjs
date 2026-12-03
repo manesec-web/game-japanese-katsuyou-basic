@@ -54,11 +54,11 @@ const header = `// Authored explanations for the 學習 (grammar reference) mode
   `// mappings and the special-case notes come from the pure rules in\n` +
   `// src/study/rule-conjugation.js and src/study/rule-content-builder.js.\n` +
   `//\n` +
-  `// Each entry is { from, to, sections: [{ heading, rule, map?, columns, rows,\n` +
-  `// notes }] }. A row is { from, change?, to } of { t, c } segments, where c is\n` +
-  `// 'change' (purple) or 'removed' (red double strikethrough). map is the\n` +
-  `// optional { label, rows: [{ line, note }] } kana mapping. notes are the\n` +
-  `// { t, c } special-case annotations printed after the table.\n\n`
+  `// Each entry is { from, to, overview, sections }. Each section holds\n` +
+  `// { id, badge, heading, subtitle, tone, rule, steps, vowelShift?, map?,\n` +
+  `// highlights?, columns, rows, notes }. A row is { from, change?, to } of\n` +
+  `// { t, c } segments, where c is 'change' (purple) or 'removed' (red double\n` +
+  `// strikethrough). notes are { c, title, body, example? } callouts.\n\n`
 
 const out = header + `export const RULE_CONTENT = ${JSON.stringify(content, null, 2)}\n`
 writeFileSync(new URL('../src/data/rule-content.js', import.meta.url), out, 'utf8')

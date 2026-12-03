@@ -138,18 +138,17 @@ describe('exampleRows / exampleGroups', () => {
 })
 
 describe('RULE_TIPS', () => {
-  it('explains the mechanism, the 段 mnemonic and the special cases', () => {
-    const text = RULE_TIPS.join(' ')
-    expect(text).toContain('原理')
-    expect(text).toContain('一個語幹，五個段')
-    expect(text).toContain('買う → 買わない')
+  it('explains the 段 mnemonic, three verb classes, and special cases', () => {
+    const text = JSON.stringify(RULE_TIPS)
+    expect(text).toContain('五個段')
+    expect(text).toContain('買わない')
     expect(text).toContain('行った／行って')
     expect(text).toContain('帰る')
-    expect(text).toContain('勉強できる')
+    expect(text).toContain('できる')
   })
 
-  it('is a plain numbered list of strings', () => {
-    expect(RULE_TIPS.length).toBe(7)
-    expect(RULE_TIPS.every((tip) => typeof tip === 'string')).toBe(true)
+  it('is a list of 6 structured cheat-sheet cards', () => {
+    expect(RULE_TIPS.length).toBe(6)
+    expect(RULE_TIPS.every((tip) => typeof tip.title === 'string' && typeof tip.kind === 'string')).toBe(true)
   })
 })

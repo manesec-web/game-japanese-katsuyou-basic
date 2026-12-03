@@ -4,17 +4,58 @@
 import { FORM_IDS, FORMS } from '../dict/forms.js'
 import { highlightSegments, matchFormRanges } from './toc.js'
 
-// Global tips shown as a numbered list at the bottom of every 變形說明 page.
-// Plain strings: the view renders them as 1. / 2. / … so the reader can work
-// through the mechanism step by step.
+// Global visual cheat-sheet cards shown as a numbered list at the bottom of
+// every 變形說明 page. Pure data: the view renders each item's rows, word
+// chips, or concise line without deriving grammar rules.
 export const RULE_TIPS = [
-  '先認「從」和「到」兩個形，再看第一類的段／音便對應，最後用「例如」挑一個單詞，對著原理把紅色語尾劃掉、換上紫色假名。',
-  '五段的口訣是「一個語幹，五個段」：辭書形 う段、ます形 い段、ない形 あ段、可能／命令／ば形 え段、意向形 お段。語尾（ます、ない、た……）只是再接上去，先找到最後一個假名就不會亂。',
-  '第二類（一段）語幹完全不動，只換語尾（食べる → 食べます／食べない／食べて）；第三類只有 する 與 来る，連語幹讀音都會變，整組背起來反而快。',
-  '三個最常錯的地方：① う 結尾接 あ段 要寫「わ」不是「あ」（買う → 買わない）；② 行く 是 か行 例外，走促音便 行った／行って；③ た／て 前面是 ぐ・む・ぶ・ぬ 時要濁音 だ／で（読んだ、泳いで）。',
-  '「看似二類，其實一類」的 る 結尾動詞要個別記：帰る、切る、知る、入る、要る、走る、減る、滑る → 帰ります／帰らない／帰って（不是 帰ます／帰ない／帰て）。',
-  'ある 的否定直接是 ない／なかった（沒有「あらない」）；「名詞＋する」的可能形是 できる（勉強する → 勉強できる），「〜をする」還要把 を 改成 が（無理をする → 無理ができる）。',
-  '反向也一樣：把「到」當起點倒推回去即可。例如 行って → 行く 要先還原促音便（って → う／つ／る），再靠單詞本身判斷是哪一個；音便無法單靠字形反推，所以辭書形一定要記。',
+  {
+    title: '五段「五個段」速記',
+    kind: 'rows',
+    rows: [
+      { badge: 'あ段', tone: 'purple', text: 'ない形・受身・使役（買わない）' },
+      { badge: 'い段', tone: 'purple', text: 'ます形家族（買います・ません）' },
+      { badge: 'う段', tone: 'purple', text: '辭書形（買う）' },
+      { badge: 'え段', tone: 'purple', text: '可能・命令・ば形（買える・買え）' },
+      { badge: 'お段', tone: 'purple', text: '意向形（買おう）' },
+    ],
+  },
+  {
+    title: '三類動詞一句分清',
+    kind: 'rows',
+    rows: [
+      { badge: '一類', tone: 'godan', text: '先換段或音便，再接語尾' },
+      { badge: '二類', tone: 'ichidan', text: '語幹完全不動，只換 る 後的語尾' },
+      { badge: '三類', tone: 'irregular', text: '僅 する／来る 兩詞，整組記憶' },
+    ],
+  },
+  {
+    title: '三大高頻陷阱',
+    kind: 'rows',
+    rows: [
+      { badge: 'う → わ', tone: 'warn', text: '買う → 買わない（不是「買あない」）' },
+      { badge: '行く', tone: 'warn', text: '行った／行って（走促音便，非「行いた」）' },
+      { badge: '濁音', tone: 'warn', text: 'ぐ・む・ぶ・ぬ 音便後用 だ／で（読んだ・泳いで）' },
+    ],
+  },
+  {
+    title: '看似二類的一類動詞',
+    kind: 'chips',
+    chips: ['帰る', '切る', '知る', '入る', '要る', '走る', '減る', '滑る'],
+    caption: '皆走五段變化（帰ります・帰らない・帰って）',
+  },
+  {
+    title: '兩個必記特例',
+    kind: 'rows',
+    rows: [
+      { badge: 'ある', tone: 'warn', text: '否定直接用 ない／なかった（沒有「あらない」）' },
+      { badge: '〜する', tone: 'tip', text: '可能形是 できる；「〜をする」助詞改 が' },
+    ],
+  },
+  {
+    title: '反向還原技巧',
+    kind: 'text',
+    body: '從 た／て 倒推時，先還原音便（って → う／つ／る），再靠記住的辭書形判斷原字尾。',
+  },
 ]
 
 // The heading above the explanation: 從 {from} 到 {to} 的變形如下.

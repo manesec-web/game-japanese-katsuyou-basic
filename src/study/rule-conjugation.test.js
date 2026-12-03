@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { RULE_CONTENT } from '../data/rule-content.js'
 import { FORM_IDS } from '../dict/forms.js'
 import {
-  GODAN_ENDINGS, IRREGULAR_SUFFIX, ICHIDAN_SUFFIX,
+  GODAN_ENDINGS, IRREGULAR_SUFFIX, ICHIDAN_SUFFIX, VOWEL_ROWS,
   godanParts, godanEnding, isOnbin, mappingLines, mappingLabel,
+  mappingData, godanVowelShift, godanSteps, ichidanSteps,
+  irregularSteps, exceptionSteps,
   specialNotes, ichidanNotes, irregularNotes, exceptionNotes,
   orderedPairs,
 } from './rule-conjugation.js'
@@ -112,29 +114,78 @@ describe('段 / 音便 mapping follows 變形設置', () => {
 
   it('same-段 pairs (ます形 → ません形) need no kana mapping', () => {
     expect(mappingLines('masu-form', 'masu-form-negative')).toBeNull()
-    expect(mappingLabel('dictionary-form', 'te-form')).toBe('變形的音變如下：')
+    expect(mappingData('masu-form', 'masu-form-negative')).toBeNull()
+    expect(mappingLabel('dictionary-form', 'te-form')).toBe('變形的音便如下：')
     expect(mappingLabel('dictionary-form', 'masu-form')).toBe('假名對應如下：')
+  })
+
+  it('builds structured 3x3 kana grid and 5-dan vowel shift for 段 shifts', () => {
+    expect(VOWEL_ROWS.map((r) => r.id)).toEqual(['a', 'i', 'u', 'e', 'o'])
+    expect(godanVowelShift('dictionary-form', 'masu-form')).toEqual({
+      from: 'u',
+      to: 'i',
+      fromLabel: 'う段',
+      toLabel: 'い段',
+    })
+    expect(godanVowelShift('masu-form', 'masu-form-negative')).toBeNull()
+    expect(godanVowelShift('masu-form', 'te-form')).toBeNull()
+
+    const grid = mappingData('dictionary-form', 'nai-form')
+    expect(grid.kind).toBe('row')
+    expect(grid.items).toHaveLength(9)
+    expect(grid.items[0]).toEqual({ from: 'う', to: 'わ', warn: true, tag: '非あ' })
+    expect(grid.items.slice(1).every((item) => !item.warn)).toBe(true)
+    expect(grid.note).toContain('不是「あ」')
+  })
+
+  it('builds structured 音便 rows with voiced flags', () => {
+    const onbin = mappingData('masu-form', 'te-form')
+    expect(onbin.kind).toBe('onbin')
+    expect(onbin.label).toBe('音便對應')
+    expect(onbin.rows).toHaveLength(5)
+    expect(onbin.rows[0]).toEqual({
+      from: ['い', 'ち', 'り'],
+      to: ['って'],
+      line: 'い、ち、り → って',
+      tag: '促音便',
+      voiced: false,
+    })
+    expect(onbin.rows[1].voiced).toBe(true)
+    expect(onbin.rows[1].tag).toBe('撥音便')
+    expect(onbin.rows[2].voiced).toBe(false)
+    expect(onbin.rows[3].voiced).toBe(true)
+    expect(onbin.rows[4].voiced).toBe(false)
+    expect(mappingData('te-form', 'ta-form').label).toBe('た／て 對應')
+  })
+
+  it('builds visual formula steps for every verb class', () => {
+    expect(godanSteps('masu-form', 'te-form').map((s) => s.kind)).toEqual(['remove', 'shift', 'add'])
+    expect(godanSteps('masu-form', 'masu-form-negative')[0]).toEqual({ kind: 'keep', text: '維持 い段' })
+    expect(ichidanSteps('potential-form', 'passive-form')[0].kind).toBe('same')
+    expect(ichidanSteps('dictionary-form', 'masu-form').map((s) => s.kind)).toEqual(['keep', 'remove', 'add'])
+    expect(irregularSteps()[0].kind).toBe('memorize')
+    expect(exceptionSteps()[0].kind).toBe('memorize')
   })
 })
 
 describe('special cases are annotated', () => {
-  const all = (notes) => notes.map((n) => n.t).join(' ')
+  const all = (notes) => notes.map((n) => `${n.title} ${n.body} ${n.example ?? ''}`).join(' ')
 
   it('warns about う → わ on あ段 pairs', () => {
     expect(all(specialNotes('dictionary-form', 'nai-form'))).toContain('買う → 買わない')
-    expect(all(specialNotes('dictionary-form', 'causative-form'))).toContain('不是「買あない」')
+    expect(all(specialNotes('dictionary-form', 'causative-form'))).toContain('不接「あ」')
   })
 
-  it('warns about 行く and 濁音 on た／て pairs', () => {
+  it('warns about 濁音 on た／て pairs and keeps notes scoped to 第一類', () => {
     const t = all(specialNotes('dictionary-form', 'te-form'))
-    expect(t).toContain('行く → 行った／行って')
-    expect(t).toContain('ぐ、む、ぶ、ぬ')
+    expect(t).toContain('ぐ・む・ぶ・ぬ')
+    expect(t).not.toContain('行いた')
   })
 
-  it('warns about ある, する → できる and を → が', () => {
-    expect(all(specialNotes('dictionary-form', 'nai-form'))).toContain('ある 的否定')
-    expect(all(specialNotes('dictionary-form', 'potential-form'))).toContain('勉強できる')
-    expect(all(specialNotes('dictionary-form', 'potential-form'))).toContain('無理ができる')
+  it('warns about ある, する → できる and を → が in their own blocks', () => {
+    expect(all(exceptionNotes('dictionary-form', 'nai-form'))).toContain('ある 的否定特例')
+    expect(all(irregularNotes('dictionary-form', 'potential-form'))).toContain('無理ができる')
+    expect(all(exceptionNotes('dictionary-form', 'potential-form'))).toContain('世話ができる')
   })
 
   it('warns about る-ending 第一類 verbs and ら抜き', () => {
@@ -147,12 +198,14 @@ describe('special cases are annotated', () => {
     expect(all(exceptionNotes('dictionary-form', 'te-form'))).toContain('行った／行って')
   })
 
-  it('marks warnings and tips, and drops the duplicated group-0 framing', () => {
-    expect(specialNotes('dictionary-form', 'te-form').some((n) => n.c === 'warn')).toBe(true)
+  it('marks warnings and tips with structured fields and drops group-0 framing', () => {
+    const notes = specialNotes('dictionary-form', 'nai-form')
+    expect(notes.some((n) => n.c === 'warn')).toBe(true)
+    expect(notes.every((n) => typeof n.title === 'string' && typeof n.body === 'string')).toBe(true)
     const framed = JSON.stringify(RULE_CONTENT).includes('本教材把')
     expect(framed).toBe(false)
     expect(JSON.stringify(RULE_CONTENT)).not.toContain('group 0')
-    expect(exceptionNotes('dictionary-form', 'nai-form').map((n) => n.t).join(' ')).not.toContain('帰る／切る')
+    expect(all(exceptionNotes('dictionary-form', 'nai-form'))).not.toContain('帰る')
   })
 })
 
@@ -194,19 +247,26 @@ describe('generated 變形說明 content', () => {
     }
   })
 
-  it('shows the 段 / 音便 table and the special notes on every pair', () => {
+  it('shows the overview, step pills, vowel strip, mapping, and irregular highlights', () => {
     for (const entry of RULE_CONTENT) {
+      expect(entry.overview).toHaveLength(3)
       const section = entry.sections[0]
       expect(section.heading).toContain('第一類動詞')
+      expect(section.steps.length).toBeGreaterThan(0)
       expect(section.rule.length).toBeGreaterThan(0)
-      expect(section.notes.length).toBeGreaterThan(0)
       if (isOnbin(entry.from) || isOnbin(entry.to)) {
-        expect(section.map.label).toBe('變形的音變如下：')
+        expect(section.map.kind).toBe('onbin')
         expect(section.map.rows.length).toBe(5)
+        expect(section.vowelShift).toBeNull()
       } else if (section.map) {
-        expect(section.map.label).toBe('假名對應如下：')
+        expect(section.map.kind).toBe('row')
+        expect(section.map.items).toHaveLength(9)
+        expect(section.vowelShift).not.toBeNull()
       }
       expect(section.columns).toHaveLength(3)
+      const irregular = entry.sections[2]
+      expect(irregular.highlights).toHaveLength(2)
+      expect(irregular.highlights[1].fromReading).toBeTruthy()
     }
   })
 
@@ -224,8 +284,8 @@ describe('generated 變形說明 content', () => {
     const rule = findRule(RULE_CONTENT, 'masu-form', 'te-form')
     expect(rule.sections[0].map.rows[0].line).toBe('い、ち、り → って')
     const nai = findRule(RULE_CONTENT, 'dictionary-form', 'nai-form')
-    expect(nai.sections[0].map.rows[0].note).toContain('不是「あ」')
-    expect(nai.sections[0].notes.map((n) => n.t).join(' ')).toContain('買わない')
+    expect(nai.sections[0].map.note).toContain('不是「あ」')
+    expect(nai.sections[0].notes.map((n) => n.example).join(' ')).toContain('買わない')
   })
 })
 
@@ -281,15 +341,14 @@ describe('例如 derivation and 小提示', () => {
   })
 
   it('小提示 explains the method, the 段 mnemonic and the traps', () => {
-    const tips = RULE_TIPS.join(' ')
-    expect(RULE_TIPS.length).toBe(7)
-    expect(RULE_TIPS.every((tip) => typeof tip === 'string')).toBe(true)
-    expect(tips).toContain('原理')
-    expect(tips).toContain('一個語幹，五個段')
+    const tips = JSON.stringify(RULE_TIPS)
+    expect(RULE_TIPS.length).toBe(6)
+    expect(RULE_TIPS.every((tip) => typeof tip === 'object' && typeof tip.title === 'string')).toBe(true)
+    expect(tips).toContain('五個段')
     expect(tips).toContain('買う → 買わない')
     expect(tips).toContain('行った／行って')
     expect(tips).toContain('帰る')
-    expect(tips).toContain('勉強できる')
-    expect(tips).toContain('反向')
+    expect(tips).toContain('できる')
+    expect(tips).toContain('還原音便')
   })
 })
