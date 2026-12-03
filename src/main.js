@@ -11,6 +11,7 @@ import { idb } from './storage/idb.js'
 import { createSettingsStorage } from './storage/settings.js'
 import { createThemeStorage } from './storage/theme.js'
 import { createScrollGuard } from './ui/scroll-guard.js'
+import { createZoomGuard } from './ui/zoom-guard.js'
 import { systemTheme, themeState } from './ui/theme.js'
 import { applyTheme, watchSystemTheme } from './ui/theme-root.js'
 import { createGtm } from './analytics/gtm.js'
@@ -90,11 +91,14 @@ const stopWatchingSystem = watchSystemTheme(systemQuery, (value) => {
 const app = createApp(App).provide('store', store)
 const scrollGuard = createScrollGuard()
 scrollGuard.attach()
+const zoomGuard = createZoomGuard()
+zoomGuard.attach()
 app.mount('#app')
 
 // Vite's dev reload must not leave a second non-passive document listener.
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
+    zoomGuard.detach()
     scrollGuard.detach()
     stopWatchingSystem()
     app.unmount()
