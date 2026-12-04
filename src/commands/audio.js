@@ -4,6 +4,7 @@
 // and plays it. Failures raise `audio-unavailable`, which the reader shows as
 // 「該音頻暫時無法播放」.
 import audioManifest from '../data/audio-manifest.json'
+import { audioResourceUrl } from '../config/resources.js'
 import { CommandError } from '../engine/errors.js'
 import { ensureAudioBin, AudioError } from '../dict/audio-bin.js'
 import { sha256Hex } from '../dict/hash.js'
@@ -14,14 +15,10 @@ import { playEntry } from '../dict/audio-player.js'
 const UNAVAILABLE_HINT = '該音頻暫時無法播放'
 const HINT_MS = 2200
 
-// The bins ship same-origin under /dict/resource/ (the build downloads them
-// from the release into dict/resource/ and Pages serves them), because GitHub
-// release assets do not allow cross-origin fetch.
+// Audio bins are fetched directly from the external resource URL configured in
+// src/config/resources.js rather than bundled under dict/resource/.
 async function defaultFetchBin(lesson, file) {
-  const url =
-    typeof document !== 'undefined'
-      ? new URL(`dict/resource/${file}`, document.baseURI).href
-      : `dict/resource/${file}`
+  const url = audioResourceUrl(file)
   const response = await fetch(url, { cache: 'no-cache' })
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${file}`)
   return new Uint8Array(await response.arrayBuffer())

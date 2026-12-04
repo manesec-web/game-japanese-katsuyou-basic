@@ -2,7 +2,7 @@
 Updated for revision 40 (Google Analytics). Wiring only: [`spec.md`](spec.md) is the behavior authority; dated revisions live in `changelog.md` / `roadmap.md`. The old per-revision implementation notes are replaced by that pointer.
 
 ## Shape of the app
-One static Vue 3.5 SPA built with Vite 7 (Vitest 3). No router, backend, MCP or model calls. Runtime fetches same-origin `dict/vol.bin` once on boot and lazily fetches `dict/resource/lessonX.bin` per lesson when audio is requested; two third-party scripts are requested at start — the Google Tag Manager container and the GA4 measurement tag that reports the page views — see Analytics.
+One static Vue 3.5 SPA built with Vite 7 (Vitest 3). No router, backend, MCP or model calls. Runtime fetches same-origin `dict/vol.bin` once on boot and lazily fetches `lessonX.bin` from the external resource URL configured in `src/config/resources.js` when audio is requested; two third-party scripts are requested at start — the Google Tag Manager container and the GA4 measurement tag that reports the page views — see Analytics.
 Three layers: `src/engine/` (framework-free command registry + plain session), `src/commands/` (one module per area exporting `specs()`), and `src/views/` + `src/components/` (thin Vue: render state, call `dispatch`, own no rules; `.vue` files hold templates and styles only). `src/ui/store.js` wraps the session in `reactive()` with `send(id, params)`; `src/main.js` mounts, resolves the start theme, starts analytics, then runs `bootstrap(store)`.
 Scale: 11 screens, 3 modes, 15 forms, 24 command ids, 210 變形說明 pairs, 50 lessons, 386 verbs, 5,790 forms (5,599 usable, 191 `error_usage`), 16,797 example pairs; lessons 1, 3, 8, 12 have no verbs.
 
@@ -98,8 +98,8 @@ database was empty — the legacy database is deleted. If the copy fails and the
 new store is still empty while the legacy store had records, the old database is
 left for a later retry. Test databases with custom names do not auto-migrate.
 
-The Vite plugin names (`katsuyou-dictionary`, `katsuyou-audio-resource`) and the
-fetch User-Agent strings (`katsuyou-audio-fetch`, `katsuyou-audio-manifest`) were
+The Vite plugin name (`katsuyou-dictionary`) and the
+manifest User-Agent string (`katsuyou-audio-manifest`) were
 not renamed.
 
 ## File map
@@ -109,10 +109,11 @@ docs/                 spec.md (authority), architecture/development/serving/prog
 vol/                  50 lesson JSON files; read-only dictionary source
 scripts/              write-sha256 + write-audio-manifest (generate, --check),
                       zip, vol-archive, write-vol-archive, res-archive,
-                      write-res-archive, fetch-audio, generate-rule-content,
+                      write-res-archive, generate-rule-content,
                       check-conjugation, browser-check, motion-probe,
                       strike-probe; colocated Vitest tests
 src/config/analytics.js  GTM_ID / GA4_ID (repo config; empty disables)
+src/config/resources.js  AUDIO_RESOURCE_BASE_URL / audioResourceUrl (repo config)
 src/main.js           entry: store, settings/theme start, analytics, mount, bootstrap
 src/App.vue           screen switch + shared shell
 src/engine/           registry.js (dispatch), settle.js, errors.js, session.js
@@ -134,10 +135,9 @@ src/components/       SiteHead, BuildFooter, AboutSheet, ThemeToggle, RubyWord,
                       CompletePanel, PageScrollBar, ScrollThumb; Lucide icons
 src/styles/app.css    design tokens (light + dark), layout, motion, breakpoints
 src/data/             dict-manifest.json, audio-manifest.json, rule-content.js
-dict/resource/        gitignored local cache of 46 lessonX.bin files
 index.html            title, theme-color meta, relative logo icon links
-vite.config.js        base, outDir "output", dictionary + audio plugins
-output/               gitignored build output (index.html, assets/, dict/)
+vite.config.js        base, outDir "output", dictionary plugin
+output/               gitignored build output (index.html, assets/, dict/vol.bin)
 ```
 
 ## Dictionary delivery
@@ -149,8 +149,8 @@ output/               gitignored build output (index.html, assets/, dict/)
 Live Pages site verified 2026-11-14: HTTP 200; `vol.bin` answers `application/octet-stream`. Loading-screen copy and retry: `spec.md`.
 
 ## Audio delivery
-- **Build**: `prebuild` runs `scripts/fetch-audio.mjs`, downloading 46 `lessonX.bin` files from the `res-miles` GitHub release into gitignored `dict/resource/`, sha256-verifying each against the release asset `digest` and regenerating `src/data/audio-manifest.json`. Release assets have no CORS, so same-origin build-time delivery is required. A Vite plugin copies the bins to `output/dict/resource/` and serves them in dev.
-- **Runtime**: `audio.play` lazily fetches `dict/resource/lessonX.bin`, sha256-verifies once per page session, caches it in `game-japanese-katsuyou-basic-audio` IndexedDB, decompresses the single `<md5-mid16>.opus` entry (`src/dict/md5.js`, `audio-name.js`) and plays it through a Blob URL and `<audio>`. Any failure shows 「該音頻暫時無法播放」. Modules: `audio-bin.js`, `audio-entry.js`, `audio-player.js`, `study/reader-audio.js`, `commands/audio.js`. Targets, hover/playback states and copy: `spec.md`.
+- **Config & build**: `src/config/resources.js` exports `AUDIO_RESOURCE_BASE_URL` (`https://data-004.0012349.xyz/file/manesec-web01/game-japanese-katsuyou-basic/`) and `audioResourceUrl(file)`. Audio `.bin` files are no longer downloaded at build time or published inside `output/`. `prebuild` only validates `src/data/audio-manifest.json` via `write-audio-manifest.mjs --check`.
+- **Runtime**: `audio.play` lazily fetches `<AUDIO_RESOURCE_BASE_URL>lessonX.bin`, sha256-verifies once per page session, caches it in `game-japanese-katsuyou-basic-audio` IndexedDB, decompresses the single `<md5-mid16>.opus` entry (`src/dict/md5.js`, `audio-name.js`) and plays it through a Blob URL and `<audio>`. Any failure shows 「該音頻暫時無法播放」. Modules: `src/config/resources.js`, `audio-bin.js`, `audio-entry.js`, `audio-player.js`, `study/reader-audio.js`, `commands/audio.js`. Targets, hover/playback states and copy: `spec.md`.
 
 ## Analytics (revision 40)
 | Layer | Responsibility |
@@ -190,14 +190,13 @@ Every colour is a token in `src/styles/app.css` (ink, column, accent, highlight,
 - Not covered: real iOS/Android devices, real IMEs, Firefox/Safari, screenshot visual review. See `development.md` / `progress.md`.
 
 ## Build
-`prebuild` order: `write-sha256.mjs --check` → `write-audio-manifest.mjs --check` → `generate-rule-content.mjs` (210 entries) → `fetch-audio.mjs` (network access to `res-miles` release) → `vite build`. Node `^20.19.0` or `>=22.12.0` (Vite 7); verified here with v26.13.1 / npm 12.2.2.
+`prebuild` order: `write-sha256.mjs --check` → `write-audio-manifest.mjs --check` → `generate-rule-content.mjs` (210 entries) → `vite build`. Node `^20.19.0` or `>=22.12.0` (Vite 7); verified here with v26.13.1 / npm 12.2.2.
 ```text
 output/index.html
 output/assets/          1 JS (~1.45 MB), 1 CSS, 4 hashed logo icons
 output/dict/vol.bin     50-entry ZIP, 561,815 bytes (~549 KB), application/octet-stream
-output/dict/resource/   46 lessonX.bin audio bins
 ```
-`base = '/game-japanese-katsuyou-basic/'` in `vite.config.js`, matching `SITE_BASE` in `scripts/browser-check.mjs`. No `public/` directory: icons come from `docs/logo/` (see `logo/README.md`). `output/` and `dict/resource/` are gitignored. Live site: https://manesec-web.github.io/game-japanese-katsuyou-basic/.
+`base = '/game-japanese-katsuyou-basic/'` in `vite.config.js`, matching `SITE_BASE` in `scripts/browser-check.mjs`. No `public/` directory: icons come from `docs/logo/` (see `logo/README.md`). `output/` is gitignored. Live site: https://manesec-web.github.io/game-japanese-katsuyou-basic/.
 
 ## Styling and motion
 Motion/geometry rules are pure (`src/ui/swipe.js`, `drag.js`, `window.js`, `scrollbar.js`, `motion.js`, `tooltip.js`); DOM adapters are `page-scrollbar.js`, `element-thumb.js`, `paging-window.js`, `scroll-guard.js`; `scripts/motion-probe.mjs` traces frames. Column width, breakpoints, `prefers-reduced-motion` branch and all Look and motion rules: `spec.md`. Do not restate product behavior here.

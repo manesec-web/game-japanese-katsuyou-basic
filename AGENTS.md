@@ -33,7 +33,7 @@ vol/                      50 lesson_1..50.json; dictionary source, DO NOT EDIT
 docs/spec.md              behavior authority; changelog/progress/roadmap; screenshot-draft/; logo/
 scripts/                  write-sha256.mjs, write-audio-manifest.mjs (manifest --check),
                           zip.mjs, vol-archive.mjs, write-vol-archive.mjs,
-                          generate-rule-content.mjs, fetch-audio.mjs, browser-check.mjs, *.test.js
+                          generate-rule-content.mjs, browser-check.mjs, *.test.js
 src/main.js               boot → settings/theme/analytics → Vue mount
 src/engine/               registry.js (dispatch), session.js (plain state/transitions)
 src/commands/*.js         one specs() file per area
@@ -43,16 +43,16 @@ src/study/                item lists, shuffle, highlight, results, toc, romaji, 
                           rule.js, rule-demo.js, rule-conjugation.js, rule-content-builder.js
 src/analytics/            page-view.js (pure rules), gtm.js (GTM + gtag.js adapters)
 src/config/analytics.js    GTM_ID / GA4_ID — edit here to change Analytics IDs
+src/config/resources.js    AUDIO_RESOURCE_BASE_URL / audioResourceUrl — external audio host
 src/data/                 dict-manifest.json, audio-manifest.json, rule-content.js (generated)
 src/storage/              idb.js, audio-idb.js, settings.js, theme.js
 src/ui/                   store.js, bootstrap.js, boot-progress.js, theme.js, theme-root.js, tooltip.js
 src/views/ src/components/ src/styles/app.css
 index.html                title 大家の動詞轉型練習 + relative logo icon links
-vite.config.js            outDir output, base /game-japanese-katsuyou-basic/, dict + audio plugins
-dict/resource/            46 lessonX.bin, gitignored local cache
-output/                   build output, NOT committed; output/dict/vol.bin + output/dict/resource/
+vite.config.js            outDir output, base /game-japanese-katsuyou-basic/, dict plugin
+output/                   build output, NOT committed; output/dict/vol.bin (no audio bins)
 ```
-No `public/` directory. `vol/` is packed into `output/dict/vol.bin` and served in dev by a Vite plugin; logo icons come from `docs/logo/` via relative `link` tags. `prebuild` runs both manifest checks, `scripts/generate-rule-content.mjs` and `scripts/fetch-audio.mjs`, so a build needs release network access (GitHub release assets are not CORS-fetchable; the 46 bins are downloaded and sha256-verified at build time, then shipped same-origin).
+No `public/` directory. `vol/` is packed into `output/dict/vol.bin` and served in dev by a Vite plugin; logo icons come from `docs/logo/` via relative `link` tags. `prebuild` runs both manifest checks and `scripts/generate-rule-content.mjs` (offline); the 46 audio `lessonX.bin` files are fetched at runtime from the external URL configured in `src/config/resources.js` instead of being downloaded into `output/`.
 
 ## Commands (25 ids; all via `dispatch`)
 

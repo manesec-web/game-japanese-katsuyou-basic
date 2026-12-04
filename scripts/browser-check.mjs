@@ -9,6 +9,7 @@ import { CONFETTI_EMOJI, PRACTICE_EMOJI, SCORE_BANDS } from '../src/study/result
 import { FORMS, groupLabel } from '../src/dict/forms.js'
 import { LIST_SCROLLBAR, SCROLLBAR } from '../src/ui/scrollbar.js'
 import { GA4_ID, GTM_ID } from '../src/config/analytics.js'
+import { AUDIO_RESOURCE_BASE_URL, audioResourceUrl } from '../src/config/resources.js'
 
 const PORT = Number(process.env.PORT || 5199)
 
@@ -892,14 +893,14 @@ try {
   )
   const dictDir = fs.readdirSync(path.resolve('output/dict'))
   check(
-    'output/dict holds vol.bin and the audio resource dir',
-    dictDir.length === 2 && dictDir.includes('vol.bin') && dictDir.includes('resource'),
+    'output/dict holds only vol.bin',
+    dictDir.length === 1 && dictDir[0] === 'vol.bin',
     dictDir.join(','),
   )
-  const audioBins = fs
-    .readdirSync(path.resolve('output/dict/resource'))
-    .filter((name) => name.endsWith('.bin'))
-  check('output/dict/resource holds the 46 audio bins', audioBins.length === 46, `bins=${audioBins.length}`)
+  check(
+    'output/dict/resource is no longer published',
+    !fs.existsSync(path.resolve('output/dict/resource')),
+  )
 
   const column = await page.locator('.column').boundingBox()
   check('column is at most 480px wide', column.width <= 480.5, `width=${column.width}`)
@@ -1559,6 +1560,31 @@ try {
   check('no form block is inset with negative margins', blockFormat.margins.every((margin) => margin === '0px|0px'), blockFormat.margins.join(','))
   check('the 群組 and 第N課 pills render twice in total', blockFormat.tags === 2, String(blockFormat.tags))
   check('only the first block carries the pills', blockFormat.taggedBlocks === 1 && blockFormat.firstHasTags)
+  const audioRequests = []
+  const sameOriginAudioRequests = []
+  const externalAudioPattern = `${AUDIO_RESOURCE_BASE_URL}**`
+  await page.route(externalAudioPattern, async (route) => {
+    audioRequests.push(route.request().url())
+    await route.fulfill({ status: 404, body: '' })
+  })
+  await page.route('**/dict/resource/*.bin', async (route) => {
+    sameOriginAudioRequests.push(route.request().url())
+    await route.abort()
+  })
+  await page.locator('.reader-page--current .form-block--default .word').click()
+  await wait(250)
+  check(
+    'reader requests lesson audio bin from configured external resource URL',
+    audioRequests.includes(audioResourceUrl('lesson5.bin')),
+    audioRequests.join(','),
+  )
+  check(
+    'reader does not request audio bins from same-origin dict/resource',
+    sameOriginAudioRequests.length === 0,
+    sameOriginAudioRequests.join(','),
+  )
+  await page.unroute(externalAudioPattern)
+  await page.unroute('**/dict/resource/*.bin')
   const highlight = await page.evaluate(() => {
     const block = document.querySelector('.reader-page--current .form-block')
     const hits = [...block.querySelectorAll('.sentence-hit')]

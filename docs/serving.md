@@ -6,7 +6,7 @@ Updated for revision 39 (dark theme). Behavior rules: [`spec.md`](spec.md); wiri
 npm run dev       # http://localhost:5173/game-japanese-katsuyou-basic/
 npm run preview   # http://localhost:4173/game-japanese-katsuyou-basic/ (after npm run build)
 ```
-`vite.config.js` pins `base = '/game-japanese-katsuyou-basic/'`, so open the subpath, not the server root. Dev builds `dict/vol.bin` from `vol/`; preview serves `output/`. Both also serve the 46 `dict/resource/*.bin` audio bins.
+`vite.config.js` pins `base = '/game-japanese-katsuyou-basic/'`, so open the subpath, not the server root. Dev builds `dict/vol.bin` from `vol/`; preview serves `output/`. Audio `lessonX.bin` files are fetched directly from the external resource URL configured in `src/config/resources.js`.
 A plain Python server works only if `output/` is mounted at that subpath:
 ```bash
 npm run build
@@ -30,22 +30,22 @@ Boot checks lesson 1 first, so any pre-dictionary problem appears there; the loa
 | Cause | Fix |
 |---|---|
 | Wrong directory / subpath | serve `output/` at `/game-japanese-katsuyou-basic/`; `curl -I http://localhost:8000/game-japanese-katsuyou-basic/dict/vol.bin` must be 200 |
-| Stale or partial build | `npm run build`; confirm `output/index.html`, `output/dict/vol.bin` and 46 bins in `output/dict/resource/` |
+| Stale or partial build | `npm run build`; confirm `output/index.html` and `output/dict/vol.bin` |
 | Insecure origin | localhost, HTTPS tunnel or GitHub Pages (Web Crypto required) |
 | Blocked IndexedDB (`game-japanese-katsuyou-basic-dict`) | unblock storage / clear site data |
 | Corrupt cache still failing after two archive downloads | clear site data (or delete `game-japanese-katsuyou-basic-dict`) and retry |
-| Missing / corrupt audio bin | 「該音頻暫時無法播放」 on tap, not a boot failure; run `node scripts/fetch-audio.mjs` (or `npm run build`) with network access; clear `game-japanese-katsuyou-basic-audio` if cached |
+| Missing / corrupt audio bin | 「該音頻暫時無法播放」 on tap, not a boot failure; check `src/config/resources.js` and network access to the external audio host; clear `game-japanese-katsuyou-basic-audio` if cached |
 
-`prebuild` regenerates the 210 變形說明 entries and fetches the audio bins, so `npm run build` needs network access to the `res-miles` release; a stale manifest fails `predev` / `pretest` / `prebuild` and the archive build.
+`prebuild` regenerates the 210 變形說明 entries and checks both manifests; a stale manifest fails `predev` / `pretest` / `prebuild` and the archive build.
 
 ## Check the build before blaming the server
 ```bash
 node scripts/write-sha256.mjs --check
 node scripts/write-audio-manifest.mjs --check
 npm run build
-ls output/dict                 # vol.bin + resource/ (46 .bin files)
+ls output/dict                 # vol.bin only
 ```
-`node scripts/browser-check.mjs` runs `vite preview` + headless Chromium over loading (cold boot, cache reuse, simulated storage failure), all screens and audio: 671 checks / 0 failures here (±1 with the seeded quiz item); it also asserts one `vol.bin` request, binary Content-Type, a 50-entry ZIP and 46 audio bins. If it passes, suspect the origin or server, not the build. Env: `PORT` (default 5199), `CHROMIUM_PATH`, `SHOT_DIR`, `--screenshots`.
+`node scripts/browser-check.mjs` runs `vite preview` + headless Chromium over loading (cold boot, cache reuse, simulated storage failure), all screens and audio: it also asserts one `vol.bin` request, binary Content-Type, a 50-entry ZIP, no `output/dict/resource/`, and external audio bin requests against `src/config/resources.js`. If it passes, suspect the origin or server, not the build. Env: `PORT` (default 5199), `CHROMIUM_PATH`, `SHOT_DIR`, `--screenshots`.
 
 ## GitHub Pages
 Pages serves HTTPS, so Web Crypto and IndexedDB work. Publish the contents of `output/` (gitignored) at the root of the Pages branch/folder; Pages adds the subpath and `dict/vol.bin` is fetched relative to the page URL. Live site: https://manesec-web.github.io/game-japanese-katsuyou-basic/ (verified 2026-11-14: HTTP 200; `vol.bin` answers `application/octet-stream`). Renaming the repo means changing `base` in `vite.config.js` and `SITE_BASE` in `scripts/browser-check.mjs`.

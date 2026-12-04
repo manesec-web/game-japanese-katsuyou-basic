@@ -156,4 +156,35 @@ describe('audio.play', () => {
     expect(result.ok).toBe(false)
     expect(result.error.code).toBe('command-disabled')
   })
+
+  it('fetches audio bins from the configured external resource URL by default', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      arrayBuffer: async () => encoder.encode('bin').buffer,
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    try {
+      const deps = makeDeps()
+      delete deps.fetchBin
+      const registry = createRegistry()
+      registry.registerAll(audioSpecs(deps))
+      const session = createSession()
+      session.screen = 'reader'
+      session.items = [{ mode: 'dict', lesson: 10, verb: {} }]
+
+      const result = await registry.dispatch(session, 'audio.play', {
+        target: 'w',
+        lesson: 10,
+        text: 'x',
+      })
+      expect(result.ok).toBe(true)
+      expect(fetchMock).toHaveBeenCalledWith(
+        'https://data-004.0012349.xyz/file/manesec-web01/game-japanese-katsuyou-basic/lesson10.bin',
+        { cache: 'no-cache' },
+      )
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })
